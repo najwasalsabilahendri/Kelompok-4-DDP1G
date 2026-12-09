@@ -14,8 +14,7 @@ from database import (
 )
 
 app = Flask(__name__)
-
-app.secret_key = os.environ.get("SECRET_KEY") or secrets.token_hex(32)
+app.secret_key = os.environ.get("SECRET_KEY") or "kunci-rahasia-kelompok4-ddp1"
 app.config.update(
     SESSION_COOKIE_HTTPONLY=True,
     SESSION_COOKIE_SAMESITE="Lax",
