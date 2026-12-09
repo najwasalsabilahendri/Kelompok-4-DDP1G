@@ -1,18 +1,28 @@
+from __future__ import annotations
+
+import csv
+import io
+import logging
 import os
 import re
+import secrets
 import time
 from collections import defaultdict, deque
 from datetime import date
 
-from flask import Flask, jsonify, render_template, request, session
+from flask import Flask, Response, jsonify, render_template, request, session
+from werkzeug.exceptions import HTTPException
 from werkzeug.security import check_password_hash, generate_password_hash
 
 from database import (
     ambil_log_harian,
+    ambil_log_rentang,
     ambil_pengguna_by_email,
     ambil_pengguna_by_id,
     ambil_profil_gizi,
     ambil_semua_menu_kustom,
+    ambil_tanggal_tercatat,
+    ambil_total_harian,
     buat_pengguna,
     catat_login,
     hapus_log_harian,
@@ -24,20 +34,46 @@ from database import (
     tambah_menu_kustom,
 )
 from nutrition_logic import hitung_imt_dan_target, hitung_penukar_dbmp
+from reports import PERIODE_HARI, ke_csv_baris, rentang_tanggal, ringkas_laporan
+
+logger = logging.getLogger("nutritrack")
 
 app = Flask(__name__)
-app.secret_key = os.environ.get("SECRET_KEY") or "kunci-rahasia-kelompok4-ddp1"
+
+
+def _load_secret_key() -> str:
+    """Secret key dari environment. Tanpa itu, buat kunci acak per proses.
+
+    Kunci tidak boleh ditulis di kode sumber karena repositori ini publik:
+    siapa pun yang tahu kuncinya dapat memalsukan cookie sesi.
+    """
+    key = os.environ.get("SECRET_KEY")
+    if key:
+        return key
+    logger.warning(
+        "SECRET_KEY belum diatur: memakai kunci acak sementara. "
+        "Sesi login akan hilang setiap server restart. Atur SECRET_KEY untuk produksi."
+    )
+    return secrets.token_hex(32)
+
+
+app.secret_key = _load_secret_key()
 app.config.update(
     SESSION_COOKIE_HTTPONLY=True,
     SESSION_COOKIE_SAMESITE="Lax",
-    SESSION_COOKIE_SECURE=os.environ.get("SESSION_COOKIE_SECURE", "1") == "1",
+    # Cookie 'Secure' hanya terkirim lewat HTTPS, jadi aktif otomatis di Vercel
+    # dan bisa dipaksa lewat SESSION_COOKIE_SECURE=1/0.
+    SESSION_COOKIE_SECURE=os.environ.get("SESSION_COOKIE_SECURE", "1" if os.environ.get("VERCEL") else "0") == "1",
+    MAX_CONTENT_LENGTH=64 * 1024,
 )
 
 EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
-DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 MIN_PASSWORD_LEN = 8
+MAX_PASSWORD_LEN = 128
 MAX_FAILED_LOGINS = 5
 LOCKOUT_SECONDS = 300
+MAX_NAMA_MAKANAN = 100
+MAX_KALORI_ENTRI = 10000
 
 _DUMMY_HASH = generate_password_hash("kata-sandi-palsu")
 _failed_logins: dict[tuple[str, str], deque] = defaultdict(deque)
@@ -45,12 +81,18 @@ _failed_logins: dict[tuple[str, str], deque] = defaultdict(deque)
 init_db()
 
 
+# ---------- Helper ----------
+
 def _public_user(user: dict) -> dict:
     return {"id": user["id"], "email": user["email"], "nama": user["nama"]}
 
 
 def _auth_error(message: str, status: int, **extra):
     return jsonify(error=message, **extra), status
+
+
+def _api_error(message: str, status: int = 400):
+    return jsonify({"status": "error", "message": message}), status
 
 
 def _read_json() -> dict | None:
@@ -69,10 +111,44 @@ def _current_user() -> dict | None:
     return user
 
 
-def _resolve_date(raw_date: str | None) -> str:
-    if raw_date and DATE_RE.match(str(raw_date)):
-        return str(raw_date)
-    return date.today().isoformat()
+def _parse_date(raw) -> date | None:
+    """Parse 'YYYY-MM-DD' yang benar-benar valid (menolak 2026-13-45)."""
+    if not raw or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(raw)):
+        return None
+    try:
+        return date.fromisoformat(str(raw))
+    except ValueError:
+        return None
+
+
+def _resolve_date(raw_date) -> str:
+    parsed = _parse_date(raw_date)
+    return parsed.isoformat() if parsed else date.today().isoformat()
+
+
+def _angka(data: dict, key: str, *, minimum: float = 0.0, maximum: float | None = None, default=None) -> float:
+    """Ambil angka dari JSON dengan validasi; melempar ValueError berpesan jelas."""
+    raw = data.get(key, default)
+    if raw is None or isinstance(raw, bool):
+        raise ValueError(f"Field '{key}' wajib berupa angka.")
+    try:
+        nilai = float(raw)
+    except (TypeError, ValueError):
+        raise ValueError(f"Field '{key}' wajib berupa angka.") from None
+    if nilai != nilai or nilai in (float("inf"), float("-inf")):
+        raise ValueError(f"Field '{key}' tidak valid.")
+    if nilai < minimum:
+        raise ValueError(f"Field '{key}' tidak boleh kurang dari {minimum:g}.")
+    if maximum is not None and nilai > maximum:
+        raise ValueError(f"Field '{key}' tidak boleh lebih dari {maximum:g}.")
+    return nilai
+
+
+def _teks(data: dict, key: str, max_len: int, *, wajib: bool = True, default: str = "") -> str:
+    nilai = str(data.get(key) or default).strip()
+    if wajib and not nilai:
+        raise ValueError(f"Field '{key}' wajib diisi.")
+    return nilai[:max_len]
 
 
 def _user_bundle(user: dict, log_date: str | None = None) -> dict:
@@ -101,43 +177,80 @@ def _start_session(user: dict) -> None:
     session.permanent = False
 
 
+# ---------- Header keamanan & penanganan error ----------
+
+@app.after_request
+def _security_headers(response: Response) -> Response:
+    response.headers.setdefault("X-Content-Type-Options", "nosniff")
+    response.headers.setdefault("X-Frame-Options", "DENY")
+    response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
+    if request.path.startswith("/api/"):
+        response.headers["Cache-Control"] = "no-store"
+    return response
+
+
+@app.errorhandler(HTTPException)
+def _http_error(err: HTTPException):
+    if request.path.startswith("/api/"):
+        return jsonify({"status": "error", "message": err.description or err.name}), err.code
+    return err
+
+
+@app.errorhandler(Exception)
+def _unhandled_error(err: Exception):
+    logger.exception("Kesalahan tak terduga pada %s", request.path)
+    if request.path.startswith("/api/"):
+        return jsonify({"status": "error", "message": "Terjadi kesalahan pada server."}), 500
+    return "Terjadi kesalahan pada server.", 500
+
+
+# ---------- Halaman ----------
+
 @app.route("/")
 def home():
     return render_template("index.html")
 
 
+@app.get("/api/health")
+def api_health():
+    return jsonify(status="ok")
+
+
 # ---------- Perhitungan Gizi & Penukar DBMP (nutrition_logic.py) ----------
 
-@app.route("/api/hitung-gizi", methods=["POST"])
+@app.post("/api/hitung-gizi")
 def api_hitung_gizi():
+    data = _read_json() or {}
     try:
-        data = _read_json() or {}
         hasil = hitung_imt_dan_target(
-            usia=int(data["usia"]),
-            bb=float(data["bb"]),
-            tb=float(data["tb"]),
-            gender=data["gender"],
-            aktivitas=float(data["aktivitas"]),
-            tujuan=data["tujuan"],
+            usia=int(_angka(data, "usia")),
+            bb=_angka(data, "bb"),
+            tb=_angka(data, "tb"),
+            gender=str(data.get("gender", "")),
+            aktivitas=_angka(data, "aktivitas"),
+            tujuan=str(data.get("tujuan", "")),
         )
-        return jsonify({"status": "success", "data": hasil})
-    except (ValueError, KeyError, TypeError) as e:
-        return jsonify({"status": "error", "message": str(e)}), 400
+    except ValueError as e:
+        return _api_error(str(e))
+    return jsonify({"status": "success", "data": hasil})
 
 
-@app.route("/api/penukar-dbmp", methods=["POST"])
+@app.post("/api/penukar-dbmp")
 def api_penukar_dbmp():
+    data = _read_json() or {}
+    f1, f2 = data.get("f1"), data.get("f2")
+    if not isinstance(f1, dict) or not isinstance(f2, dict):
+        return _api_error("Data makanan asal (f1) dan pengganti (f2) wajib berupa objek.")
     try:
-        data = _read_json() or {}
         hasil = hitung_penukar_dbmp(
-            f1=data["f1"],
-            f2=data["f2"],
-            multiplier=float(data["multiplier"]),
-            kriteria=data["kriteria"],
+            f1=f1,
+            f2=f2,
+            multiplier=_angka(data, "multiplier"),
+            kriteria=str(data.get("kriteria", "")),
         )
-        return jsonify({"status": "success", "data": hasil})
-    except (KeyError, ValueError, TypeError, ZeroDivisionError) as e:
-        return jsonify({"status": "error", "message": str(e)}), 400
+    except (ValueError, ZeroDivisionError) as e:
+        return _api_error(str(e))
+    return jsonify({"status": "success", "data": hasil})
 
 
 # ---------- Profil Gizi Tersimpan Per Akun ----------
@@ -153,27 +266,29 @@ def api_profile():
 
     data = _read_json() or {}
     try:
-        usia = int(data["usia"])
-        bb = float(data["bb"])
-        tb = float(data["tb"])
-        gender = str(data["gender"])
-        aktivitas = float(data["aktivitas"])
-        tujuan = str(data["tujuan"])
+        usia = int(_angka(data, "usia"))
+        bb = _angka(data, "bb")
+        tb = _angka(data, "tb")
+        gender = str(data.get("gender", ""))
+        aktivitas = _angka(data, "aktivitas")
+        tujuan = str(data.get("tujuan", ""))
         hasil = hitung_imt_dan_target(
             usia=usia, bb=bb, tb=tb, gender=gender, aktivitas=aktivitas, tujuan=tujuan
         )
-    except (ValueError, KeyError, TypeError) as e:
-        return jsonify({"status": "error", "message": str(e)}), 400
+        nama_panggilan = _teks(data, "nama_panggilan", 60, wajib=False, default=user["nama"])
+        fokus = _teks(data, "fokus", 100, wajib=False, default="Jurnal Nutrisi Harian (URT)")
+    except ValueError as e:
+        return _api_error(str(e))
 
     profil_lengkap = {
-        "nama_panggilan": str(data.get("nama_panggilan") or user["nama"]).strip()[:60],
+        "nama_panggilan": nama_panggilan,
         "gender": gender,
         "usia": usia,
         "bb": bb,
         "tb": tb,
         "aktivitas": aktivitas,
         "tujuan": tujuan,
-        "fokus": str(data.get("fokus") or "Jurnal Nutrisi Harian (URT)").strip()[:100],
+        "fokus": fokus,
         **hasil,
     }
     saved = simpan_profil_gizi(user["id"], profil_lengkap)
@@ -182,19 +297,46 @@ def api_profile():
 
 # ---------- Menu Kustom Per Akun ----------
 
+KATEGORI_VALID = ("Makanan Pokok", "Lauk Hewani", "Lauk Nabati", "Sayuran", "Buah-buahan", "Minuman & Camilan")
+
+
+def _validasi_menu_kustom(data: dict) -> dict:
+    kategori = str(data.get("kategori", ""))
+    if kategori not in KATEGORI_VALID:
+        raise ValueError("Kategori tidak dikenal.")
+    gram = _angka(data, "gram", minimum=0.1, maximum=5000)
+    urt_jumlah = _angka(data, "urtJumlah", minimum=0.1, maximum=1000)
+    return {
+        "nama": _teks(data, "nama", MAX_NAMA_MAKANAN),
+        "kategori": kategori,
+        "gram": gram,
+        "unitSatuan": "ml" if data.get("unitSatuan") == "ml" else "g",
+        "urtJumlah": urt_jumlah,
+        "urtSatuan": _teks(data, "urtSatuan", 40),
+        "kalori": _angka(data, "kalori", minimum=0.1, maximum=MAX_KALORI_ENTRI),
+        "karbo": _angka(data, "karbo", maximum=2000),
+        "protein": _angka(data, "protein", maximum=2000),
+        "lemak": _angka(data, "lemak", maximum=2000),
+    }
+
+
 @app.route("/api/custom-foods", methods=["GET", "POST"])
 def api_custom_foods():
     user = _current_user()
-    uid = user["id"] if user else None
 
     if request.method == "POST":
-        data = _read_json() or {}
-        if not data.get("nama") or float(data.get("kalori", 0)) <= 0:
-            return jsonify({"status": "error", "message": "Nama dan kalori wajib valid."}), 400
-        item = tambah_menu_kustom(data, user_id=uid)
+        if not user:
+            return _auth_error("Silakan masuk terlebih dahulu untuk menyimpan menu kustom.", 401)
+        try:
+            bersih = _validasi_menu_kustom(_read_json() or {})
+        except ValueError as e:
+            return _api_error(str(e))
+        item = tambah_menu_kustom(bersih, user_id=user["id"])
         return jsonify({"status": "success", "item": item, "id": item["db_id"]}), 201
 
-    return jsonify({"status": "success", "data": ambil_semua_menu_kustom(uid)})
+    if not user:
+        return jsonify({"status": "success", "data": []})
+    return jsonify({"status": "success", "data": ambil_semua_menu_kustom(user["id"])})
 
 
 @app.delete("/api/custom-foods/<int:food_id>")
@@ -224,11 +366,20 @@ def api_daily_logs():
         return jsonify({"status": "success"})
 
     data = _read_json() or {}
-    if not data.get("nama") or float(data.get("kalori", 0)) <= 0:
-        return jsonify({"status": "error", "message": "Data makanan tidak valid."}), 400
+    try:
+        entri = {
+            "nama": _teks(data, "nama", MAX_NAMA_MAKANAN),
+            "urtJumlah": _angka(data, "urtJumlah", minimum=0.01, maximum=1000, default=1),
+            "urtSatuan": _teks(data, "urtSatuan", 40, wajib=False, default="porsi"),
+            "kalori": _angka(data, "kalori", minimum=0.1, maximum=MAX_KALORI_ENTRI),
+            "karbo": _angka(data, "karbo", maximum=2000, default=0),
+            "protein": _angka(data, "protein", maximum=2000, default=0),
+            "lemak": _angka(data, "lemak", maximum=2000, default=0),
+        }
+    except ValueError as e:
+        return _api_error(str(e))
 
-    log_date = _resolve_date(data.get("logDate"))
-    entry = tambah_log_harian(user["id"], data, log_date)
+    entry = tambah_log_harian(user["id"], entri, _resolve_date(data.get("logDate")))
     return jsonify({"status": "success", "entry": entry}), 201
 
 
@@ -239,6 +390,54 @@ def api_delete_daily_log(log_id: int):
         return _auth_error("Silakan masuk terlebih dahulu.", 401)
     deleted = hapus_log_harian(log_id, user["id"])
     return jsonify({"status": "success", "deleted": deleted})
+
+
+# ---------- Laporan Mingguan / Bulanan & Ekspor ----------
+
+@app.get("/api/reports")
+def api_reports():
+    """Laporan asupan: ?period=weekly|monthly&end=YYYY-MM-DD (end = hari terakhir, default hari ini)."""
+    user = _current_user()
+    if not user:
+        return _auth_error("Silakan masuk terlebih dahulu untuk melihat laporan.", 401)
+
+    periode = request.args.get("period", "weekly")
+    if periode not in PERIODE_HARI:
+        return _api_error("Parameter 'period' harus 'weekly' atau 'monthly'.")
+    akhir = _parse_date(request.args.get("end")) or date.today()
+
+    awal, akhir = rentang_tanggal(periode, akhir)
+    profil = ambil_profil_gizi(user["id"])
+    laporan = ringkas_laporan(
+        baris_harian=ambil_total_harian(user["id"], awal.isoformat(), akhir.isoformat()),
+        periode=periode,
+        akhir=akhir,
+        target_kalori=profil["target_kalori"] if profil else None,
+        tanggal_semua_catatan=ambil_tanggal_tercatat(user["id"]),
+    )
+    return jsonify({"status": "success", "report": laporan})
+
+
+@app.get("/api/export.csv")
+def api_export_csv():
+    """Unduh jurnal makanan sebagai CSV: ?period=weekly|monthly&end=YYYY-MM-DD."""
+    user = _current_user()
+    if not user:
+        return _auth_error("Silakan masuk terlebih dahulu untuk mengekspor data.", 401)
+
+    periode = request.args.get("period", "monthly")
+    if periode not in PERIODE_HARI:
+        return _api_error("Parameter 'period' harus 'weekly' atau 'monthly'.")
+    awal, akhir = rentang_tanggal(periode, _parse_date(request.args.get("end")) or date.today())
+
+    buffer = io.StringIO()
+    csv.writer(buffer).writerows(ke_csv_baris(ambil_log_rentang(user["id"], awal.isoformat(), akhir.isoformat())))
+    nama_file = f"nutritrack_{awal.isoformat()}_{akhir.isoformat()}.csv"
+    return Response(
+        "﻿" + buffer.getvalue(),  # BOM agar Excel membaca UTF-8 dengan benar
+        mimetype="text/csv",
+        headers={"Content-Disposition": f'attachment; filename="{nama_file}"'},
+    )
 
 
 # ---------- Autentikasi Login Email ----------
@@ -260,8 +459,8 @@ def api_register():
         return _auth_error("Nama wajib diisi (maksimal 60 karakter).", 400, field="nama")
     if len(password) < MIN_PASSWORD_LEN:
         return _auth_error(f"Kata sandi minimal {MIN_PASSWORD_LEN} karakter.", 400, field="password")
-    if len(password) > 128:
-        return _auth_error("Kata sandi maksimal 128 karakter.", 400, field="password")
+    if len(password) > MAX_PASSWORD_LEN:
+        return _auth_error(f"Kata sandi maksimal {MAX_PASSWORD_LEN} karakter.", 400, field="password")
 
     user = buat_pengguna(email, nama, generate_password_hash(password))
     if user is None:
@@ -287,6 +486,7 @@ def api_login():
         return _auth_error("Terlalu banyak percobaan gagal. Coba lagi dalam beberapa menit.", 429)
 
     user = ambil_pengguna_by_email(email)
+    # Selalu memeriksa hash (palsu jika email tak ada) agar waktu respons tidak membocorkan akun.
     password_ok = check_password_hash(user["password_hash"] if user else _DUMMY_HASH, password)
     if not user or not password_ok:
         _failed_logins[key].append(time.time())
@@ -313,4 +513,4 @@ def api_me():
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(debug=os.environ.get("FLASK_DEBUG", "0") == "1")
