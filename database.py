@@ -1,6 +1,8 @@
 import sqlite3
+import os
 
-DB_NAME = "nutritrack.db"
+
+DB_NAME = "/tmp/nutritrack.db" if os.environ.get("VERCEL") else "nutritrack.db"
 
 
 def get_connection():
