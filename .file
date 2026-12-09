@@ -1,4 +1,1 @@
-pip install -r requirements.txt
-export SECRET_KEY="isi-string-acak-panjang"
-export SESSION_COOKIE_SECURE=0
-python app.py
+
