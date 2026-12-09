@@ -101,6 +101,25 @@ nutritrack-indonesia/
 ├── package.json
 └── README.md
 ```
+Pengguna mendaftar dan masuk memakai email dan kata sandi. Kata sandi disimpan sebagai hash (Werkzeug), bukan teks asli, dan data akun disimpan di SQLite (`nutritrack.db`).
+
+| Rute | Fungsi |
+|------|--------|
+| `POST /api/register` | Daftar akun baru (`email`, `nama`, `password` minimal 8 karakter), langsung login |
+| `POST /api/login` | Masuk dengan `email` dan `password` (dibatasi 5 percobaan gagal per 5 menit) |
+| `POST /api/logout` | Keluar dan hapus sesi |
+| `GET /api/me` | Status login untuk frontend |
+
+Menjalankan:
+
+```
+pip install -r requirements.txt
+export SECRET_KEY="isi-string-acak-panjang"
+export SESSION_COOKIE_SECURE=0   # hanya untuk uji lokal lewat http
+python app.py
+```
+
+Catatan: email belum diverifikasi (tidak ada kiriman email konfirmasi), jadi login ini cocok untuk tugas dan demo, bukan untuk data sensitif di produksi.
 
 ---
 
