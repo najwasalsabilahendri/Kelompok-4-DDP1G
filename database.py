@@ -62,3 +62,35 @@ def ambil_semua_menu_kustom() -> list:
     with get_connection() as conn:
         rows = conn.execute("SELECT * FROM custom_foods ORDER BY id DESC").fetchall()
         return [dict(row) for row in rows]
+
+def buat_pengguna(email: str, nama: str, password_hash: str) -> dict | None:
+    """Buat pengguna baru. Mengembalikan None bila email sudah terdaftar."""
+    try:
+        with get_connection() as conn:
+            cursor = conn.execute(
+                "INSERT INTO users (email, nama, password_hash) VALUES (?, ?, ?)",
+                (email, nama, password_hash),
+            )
+            conn.commit()
+            row = conn.execute("SELECT * FROM users WHERE id = ?", (cursor.lastrowid,)).fetchone()
+    except sqlite3.IntegrityError:
+        return None
+    return dict(row)
+
+
+def ambil_pengguna_by_email(email: str) -> dict | None:
+    with get_connection() as conn:
+        row = conn.execute("SELECT * FROM users WHERE email = ?", (email,)).fetchone()
+    return dict(row) if row else None
+
+
+def ambil_pengguna_by_id(user_id: int) -> dict | None:
+    with get_connection() as conn:
+        row = conn.execute("SELECT * FROM users WHERE id = ?", (user_id,)).fetchone()
+    return dict(row) if row else None
+
+
+def catat_login(user_id: int) -> None:
+    with get_connection() as conn:
+        conn.execute("UPDATE users SET last_login = CURRENT_TIMESTAMP WHERE id = ?", (user_id,))
+        conn.commit()
