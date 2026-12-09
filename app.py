@@ -2,7 +2,7 @@ import os
 import re
 import secrets
 import time
-from collections import defaultdict, deque, session
+from collections import defaultdict, deque
 
 from flask import Flask, render_template, request, jsonify, session
 from werkzeug.security import check_password_hash, generate_password_hash
