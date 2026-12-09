@@ -41,6 +41,16 @@ def init_db():
                 created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
             )
         """)
+        conn.execute("""
+            CREATE TABLE IF NOT EXISTS users (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                email TEXT NOT NULL UNIQUE,
+                nama TEXT NOT NULL,
+                password_hash TEXT NOT NULL,
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                last_login TIMESTAMP
+            )
+        """)
         conn.commit()
 
 
@@ -62,6 +72,9 @@ def ambil_semua_menu_kustom() -> list:
     with get_connection() as conn:
         rows = conn.execute("SELECT * FROM custom_foods ORDER BY id DESC").fetchall()
         return [dict(row) for row in rows]
+
+
+# ---------- Pengguna (login email) ----------
 
 def buat_pengguna(email: str, nama: str, password_hash: str) -> dict | None:
     """Buat pengguna baru. Mengembalikan None bila email sudah terdaftar."""
