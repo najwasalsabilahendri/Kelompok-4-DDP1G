@@ -1,7 +1,20 @@
 import os
 import sqlite3
 
-DB_NAME = "/tmp/nutritrack.db" if os.environ.get("VERCEL") else "nutritrack.db"
+
+def db_path() -> str:
+    """Lokasi berkas SQLite.
+
+    Urutan prioritas: variabel NUTRITRACK_DB, /tmp saat berjalan di Vercel
+    (filesystem lain bersifat read-only), lalu nutritrack.db di folder kerja.
+    """
+    if os.environ.get("NUTRITRACK_DB"):
+        return os.environ["NUTRITRACK_DB"]
+    return "/tmp/nutritrack.db" if os.environ.get("VERCEL") else "nutritrack.db"
+
+
+# Path yang skemanya sudah dipastikan ada di proses ini (hindari DDL di tiap koneksi).
+_schema_ready: set[str] = set()
 
 CATEGORY_TO_DBMP = {
     "Makanan Pokok": ("I_Karbohidrat", "Golongan I: Karbohidrat"),
@@ -89,20 +102,28 @@ def _ensure_schema(conn: sqlite3.Connection) -> None:
     _ensure_column(conn, "custom_foods", "unit_satuan", "TEXT DEFAULT 'g'")
     _ensure_column(conn, "daily_logs", "user_id", "INTEGER")
     _ensure_column(conn, "daily_logs", "log_date", "TEXT")
+
+    # Indeks untuk query per pengguna dan per tanggal (laporan, jurnal harian).
+    conn.execute("CREATE INDEX IF NOT EXISTS idx_daily_logs_user_date ON daily_logs (user_id, log_date)")
+    conn.execute("CREATE INDEX IF NOT EXISTS idx_custom_foods_user ON custom_foods (user_id)")
     conn.commit()
 
 
 def get_connection() -> sqlite3.Connection:
-    conn = sqlite3.connect(DB_NAME)
+    path = db_path()
+    conn = sqlite3.connect(path)
     conn.row_factory = sqlite3.Row
-    _ensure_schema(conn)
+    conn.execute("PRAGMA foreign_keys = ON")
+    if path not in _schema_ready:
+        _ensure_schema(conn)
+        _schema_ready.add(path)
     return conn
 
 
 def init_db() -> None:
     """Membuat seluruh tabel SQLite jika belum ada."""
-    with get_connection() as conn:
-        _ensure_schema(conn)
+    with get_connection():
+        pass
 
 
 # ---------- Menu Kustom ----------
@@ -297,6 +318,46 @@ def hapus_log_harian(log_id: int, user_id: int) -> bool:
         )
         conn.commit()
         return cursor.rowcount > 0
+
+
+def ambil_total_harian(user_id: int, tanggal_awal: str, tanggal_akhir: str) -> list[dict]:
+    """Total kalori & makronutrien per hari (agregasi SQL) untuk rentang tanggal inklusif."""
+    with get_connection() as conn:
+        rows = conn.execute(
+            """SELECT log_date,
+                      SUM(kalori)  AS kalori,
+                      SUM(karbo)   AS karbo,
+                      SUM(protein) AS protein,
+                      SUM(lemak)   AS lemak
+               FROM daily_logs
+               WHERE user_id = ? AND log_date BETWEEN ? AND ?
+               GROUP BY log_date
+               ORDER BY log_date""",
+            (user_id, tanggal_awal, tanggal_akhir),
+        ).fetchall()
+        return [dict(row) for row in rows]
+
+
+def ambil_tanggal_tercatat(user_id: int) -> set[str]:
+    """Semua tanggal yang memiliki setidaknya satu catatan (untuk menghitung streak)."""
+    with get_connection() as conn:
+        rows = conn.execute(
+            "SELECT DISTINCT log_date FROM daily_logs WHERE user_id = ? AND log_date IS NOT NULL",
+            (user_id,),
+        ).fetchall()
+        return {row["log_date"] for row in rows}
+
+
+def ambil_log_rentang(user_id: int, tanggal_awal: str, tanggal_akhir: str) -> list[dict]:
+    """Seluruh catatan jurnal pada rentang tanggal inklusif, terurut kronologis."""
+    with get_connection() as conn:
+        rows = conn.execute(
+            """SELECT * FROM daily_logs
+               WHERE user_id = ? AND log_date BETWEEN ? AND ?
+               ORDER BY log_date, id""",
+            (user_id, tanggal_awal, tanggal_akhir),
+        ).fetchall()
+        return [_format_daily_log(row) for row in rows]
 
 
 def reset_log_harian(user_id: int, log_date: str) -> None:
