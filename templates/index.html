@@ -217,6 +217,12 @@
 
         <!-- Desktop CTAs -->
         <div class="hidden lg:flex items-center gap-3 shrink-0">
+          <!-- Status login (diisi oleh JS lewat /api/me) -->
+          <div id="auth-area-desktop" class="flex items-center gap-3">
+            <button type="button" onclick="openAuthModal('login')" class="px-4 py-2.5 text-sm font-semibold text-blue-700 bg-white border border-blue-200 hover:border-blue-400 hover:bg-blue-50 rounded-xl transition-colors whitespace-nowrap">
+              Masuk
+            </button>
+          </div>
           <button type="button" onclick="openOnboardingModal()" class="px-5 py-2.5 text-sm font-semibold text-white bg-gradient-to-r from-blue-600 to-red-600 hover:from-blue-700 hover:to-red-700 rounded-xl shadow-sm hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 whitespace-nowrap">
             Buat Profil Gizi
           </button>
@@ -237,6 +243,11 @@
       <a href="#untuk-siapa" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-700">Untuk Siapa</a>
       <a href="#faq" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-700">FAQ</a>
       <div class="pt-2 flex flex-col gap-2">
+        <div id="auth-area-mobile" class="flex flex-col gap-2">
+          <button type="button" onclick="closeMobileMenu(); openAuthModal('login');" class="w-full px-4 py-3 text-sm font-semibold text-center text-blue-700 bg-white border border-blue-200 hover:bg-blue-50 rounded-xl">
+            Masuk
+          </button>
+        </div>
         <button type="button" onclick="closeMobileMenu(); openOnboardingModal();" class="w-full px-4 py-3 text-sm font-semibold text-white bg-gradient-to-r from-blue-600 to-red-600 hover:from-blue-700 hover:to-red-700 shadow-sm rounded-xl">
           Buat Profil Gizi
         </button>
@@ -1514,6 +1525,55 @@
     </div>
   </div>
 
+  <!-- ==================== AUTH MODAL (MASUK / DAFTAR) ==================== -->
+  <div id="auth-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+    <div class="bg-white rounded-2xl border border-slate-200 max-w-md w-full p-6 sm:p-7 shadow-2xl relative">
+      <button type="button" onclick="closeAuthModal()" aria-label="Tutup jendela" class="absolute top-4 right-4 p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div class="flex items-center gap-2.5 mb-4">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 to-red-600 flex items-center justify-center text-white">
+          <i data-lucide="leaf" class="w-5 h-5"></i>
+        </div>
+        <span class="font-display font-extrabold text-lg text-slate-900">Nutri<span class="text-blue-600">Track</span> <span class="text-xs font-bold text-red-600">Fasilkom</span></span>
+      </div>
+
+      <!-- Tab Masuk / Daftar -->
+      <div class="inline-flex p-1 rounded-xl bg-slate-100 border border-slate-200 gap-1 mb-4 w-full" role="tablist">
+        <button type="button" id="auth-tab-login" onclick="switchAuthTab('login')" role="tab" class="flex-1 px-4 py-2 rounded-lg text-sm font-bold transition-all">Masuk</button>
+        <button type="button" id="auth-tab-register" onclick="switchAuthTab('register')" role="tab" class="flex-1 px-4 py-2 rounded-lg text-sm font-bold transition-all">Daftar</button>
+      </div>
+
+      <h3 id="auth-title" class="font-display font-extrabold text-xl text-slate-900">Masuk ke Akun Anda</h3>
+      <p id="auth-subtitle" class="text-xs sm:text-sm text-slate-500 mt-1 mb-5"></p>
+
+      <form id="auth-form" onsubmit="handleAuthSubmit(event)" class="space-y-4" novalidate>
+        <div id="auth-nama-wrap" class="hidden">
+          <label for="auth-nama" class="block text-xs font-bold text-slate-700 mb-1">Nama</label>
+          <input type="text" id="auth-nama" maxlength="60" autocomplete="name" placeholder="Contoh: Budi Santoso"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600" />
+        </div>
+        <div>
+          <label for="auth-email" class="block text-xs font-bold text-slate-700 mb-1">Email</label>
+          <input type="email" id="auth-email" autocomplete="email" placeholder="nama@email.com" required
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600" />
+        </div>
+        <div>
+          <label for="auth-password" class="block text-xs font-bold text-slate-700 mb-1">Kata Sandi</label>
+          <input type="password" id="auth-password" autocomplete="current-password" placeholder="Minimal 8 karakter" required
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600" />
+        </div>
+
+        <p id="auth-error" role="alert" class="hidden text-xs font-semibold text-red-700 bg-red-50 border border-red-200 rounded-lg px-3 py-2"></p>
+
+        <button type="submit" id="auth-submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-blue-600 to-red-600 hover:from-blue-700 hover:to-red-700 text-white font-bold text-sm shadow-sm transition-colors disabled:opacity-60">
+          Masuk
+        </button>
+      </form>
+    </div>
+  </div>
+
   <!-- ==================== INTERACTIVE JAVASCRIPT ==================== -->
   <script>
     // 1. Curated 16 Indonesian Foods & Drinks + Custom Menu Support (localStorage)
@@ -2378,8 +2438,139 @@
       document.getElementById('onboarding-success').classList.remove('hidden');
     }
 
+    // ==================== LOGIN EMAIL: MASUK / DAFTAR ====================
+    let authMode = 'login';
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function setAuthError(msg) {
+      const box = document.getElementById('auth-error');
+      box.textContent = msg || '';
+      box.classList.toggle('hidden', !msg);
+    }
+
+    function switchAuthTab(mode) {
+      authMode = mode;
+      const isRegister = mode === 'register';
+      const active = ['bg-white', 'text-blue-700', 'shadow-sm'];
+      const inactive = ['text-slate-600', 'hover:text-slate-900'];
+      [['login', 'auth-tab-login'], ['register', 'auth-tab-register']].forEach(([m, id]) => {
+        const btn = document.getElementById(id);
+        btn.classList.remove(...active, ...inactive);
+        btn.classList.add(...(m === mode ? active : inactive));
+        btn.setAttribute('aria-selected', m === mode ? 'true' : 'false');
+      });
+      document.getElementById('auth-nama-wrap').classList.toggle('hidden', !isRegister);
+      document.getElementById('auth-password').autocomplete = isRegister ? 'new-password' : 'current-password';
+      document.getElementById('auth-title').textContent = isRegister ? 'Buat Akun Baru' : 'Masuk ke Akun Anda';
+      document.getElementById('auth-subtitle').textContent = isRegister
+        ? 'Daftar dengan email untuk menyimpan profil gizi Anda.'
+        : 'Masuk dengan email dan kata sandi yang sudah terdaftar.';
+      document.getElementById('auth-submit').textContent = isRegister ? 'Daftar Sekarang' : 'Masuk';
+      setAuthError('');
+    }
+
+    function openAuthModal(mode) {
+      switchAuthTab(mode || 'login');
+      document.getElementById('auth-form').reset();
+      document.getElementById('auth-modal').classList.remove('hidden');
+      document.getElementById('auth-email').focus();
+    }
+
+    function closeAuthModal() {
+      document.getElementById('auth-modal').classList.add('hidden');
+    }
+
+    async function handleAuthSubmit(e) {
+      e.preventDefault();
+      const email = document.getElementById('auth-email').value.trim();
+      const password = document.getElementById('auth-password').value;
+      const nama = document.getElementById('auth-nama').value.trim();
+      const submitBtn = document.getElementById('auth-submit');
+
+      if (!email || !password || (authMode === 'register' && !nama)) {
+        setAuthError('Lengkapi semua kolom terlebih dahulu.');
+        return;
+      }
+
+      submitBtn.disabled = true;
+      setAuthError('');
+      try {
+        const res = await fetch(authMode === 'register' ? '/api/register' : '/api/login', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(authMode === 'register' ? { email, password, nama } : { email, password })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          setAuthError(data.error || 'Terjadi kesalahan. Coba lagi.');
+          return;
+        }
+        renderAuthState(data);
+        closeAuthModal();
+        if (typeof showToast === 'function') showToast(`Selamat datang, ${data.user.nama}!`);
+      } catch (err) {
+        setAuthError('Tidak dapat terhubung ke server. Coba lagi.');
+      } finally {
+        submitBtn.disabled = false;
+      }
+    }
+
+    async function handleLogout() {
+      try {
+        await fetch('/api/logout', { method: 'POST', credentials: 'same-origin' });
+      } catch (err) { /* abaikan: tampilan tetap dikembalikan ke keadaan keluar */ }
+      renderAuthState({ authenticated: false });
+    }
+
+    function renderAuthState(data) {
+      const desktop = document.getElementById('auth-area-desktop');
+      const mobile = document.getElementById('auth-area-mobile');
+      if (!desktop || !mobile) return;
+
+      if (!data || !data.authenticated) {
+        desktop.innerHTML = `
+          <button type="button" onclick="openAuthModal('login')" class="px-4 py-2.5 text-sm font-semibold text-blue-700 bg-white border border-blue-200 hover:border-blue-400 hover:bg-blue-50 rounded-xl transition-colors whitespace-nowrap">Masuk</button>`;
+        mobile.innerHTML = `
+          <button type="button" onclick="closeMobileMenu(); openAuthModal('login');" class="w-full px-4 py-3 text-sm font-semibold text-center text-blue-700 bg-white border border-blue-200 hover:bg-blue-50 rounded-xl">Masuk</button>`;
+        return;
+      }
+
+      const nama = escapeHtml(data.user.nama);
+      const email = escapeHtml(data.user.email);
+      desktop.innerHTML = `
+        <div class="text-right leading-tight">
+          <p class="text-sm font-bold text-slate-900 max-w-[180px] truncate">${nama}</p>
+          <p class="text-[11px] text-slate-500 max-w-[180px] truncate">${email}</p>
+        </div>
+        <button type="button" onclick="handleLogout()" class="px-3.5 py-2 text-xs font-semibold text-red-700 bg-red-50 border border-red-200 hover:bg-red-100 rounded-lg transition-colors">Keluar</button>`;
+      mobile.innerHTML = `
+        <div class="px-3 py-2 rounded-xl bg-blue-50 border border-blue-100">
+          <p class="text-sm font-bold text-slate-900 truncate">${nama}</p>
+          <p class="text-xs text-slate-500 truncate">${email}</p>
+        </div>
+        <button type="button" onclick="handleLogout()" class="w-full px-4 py-3 text-sm font-semibold text-center text-red-700 bg-red-50 border border-red-200 hover:bg-red-100 rounded-xl">Keluar</button>`;
+    }
+
+    async function loadAuthStatus() {
+      try {
+        const res = await fetch('/api/me', { credentials: 'same-origin' });
+        if (res.ok) renderAuthState(await res.json());
+      } catch (err) {
+        /* Gagal memuat status login: tombol "Masuk" tetap tampil. */
+      }
+    }
+
+    document.addEventListener('keydown', (ev) => {
+      if (ev.key === 'Escape') closeAuthModal();
+    });
+
     // Initialize everything on DOM load
     document.addEventListener('DOMContentLoaded', () => {
+      loadAuthStatus();
       loadCustomFoods();
       lucide.createIcons();
       initSwapper();
