@@ -1,9 +1,64 @@
-from flask import Flask, render_template, request, jsonify
+import os
+import re
+import secrets
+import time
+from collections import defaultdict, deque
+
+from flask import Flask, render_template, request, jsonify, session
+from werkzeug.security import check_password_hash, generate_password_hash
+
 from nutrition_logic import hitung_imt_dan_target, hitung_penukar_dbmp
-from database import init_db, tambah_menu_kustom, ambil_semua_menu_kustom
+from database import (
+    init_db, tambah_menu_kustom, ambil_semua_menu_kustom,
+    buat_pengguna, ambil_pengguna_by_email, ambil_pengguna_by_id, catat_login,
+)
 
 app = Flask(__name__)
+
+app.secret_key = os.environ.get("SECRET_KEY") or secrets.token_hex(32)
+app.config.update(
+    SESSION_COOKIE_HTTPONLY=True,
+    SESSION_COOKIE_SAMESITE="Lax",
+    SESSION_COOKIE_SECURE=os.environ.get("SESSION_COOKIE_SECURE", "1") == "1",
+)
+
+EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
+MIN_PASSWORD_LEN = 8
+MAX_FAILED_LOGINS = 5
+LOCKOUT_SECONDS = 300
+
+
+_DUMMY_HASH = generate_password_hash("kata-sandi-palsu")
+_failed_logins: dict[tuple[str, str], deque] = defaultdict(deque)
+
 init_db()
+
+
+def _public_user(user: dict) -> dict:
+    return {"id": user["id"], "email": user["email"], "nama": user["nama"]}
+
+
+def _auth_error(message: str, status: int, **extra):
+    return jsonify(error=message, **extra), status
+
+
+def _read_json() -> dict | None:
+    data = request.get_json(silent=True)
+    return data if isinstance(data, dict) else None
+
+
+def _is_locked(key: tuple[str, str]) -> bool:
+    attempts = _failed_logins[key]
+    cutoff = time.time() - LOCKOUT_SECONDS
+    while attempts and attempts[0] < cutoff:
+        attempts.popleft()
+    return len(attempts) >= MAX_FAILED_LOGINS
+
+
+def _start_session(user: dict) -> None:
+    session.clear()  # cegah session fixation
+    session["uid"] = user["id"]
+    session.permanent = False
 
 
 @app.route("/")
@@ -53,6 +108,9 @@ def api_custom_foods():
         return jsonify({"status": "success", "id": new_id}), 201
 
     return jsonify({"status": "success", "data": ambil_semua_menu_kustom()})
+
+
+# ---------- Login email ----------
 
 @app.post("/api/register")
 def api_register():
@@ -122,6 +180,7 @@ def api_me():
         session.clear()
         return jsonify(authenticated=False)
     return jsonify(authenticated=True, user=_public_user(user))
-    
+
+
 if __name__ == "__main__":
     app.run(debug=True)
