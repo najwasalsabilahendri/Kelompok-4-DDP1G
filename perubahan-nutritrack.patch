@@ -1,0 +1,2402 @@
+diff --git a/.env.example b/.env.example
+new file mode 100644
+index 0000000..8a40195
+--- /dev/null
++++ b/.env.example
+@@ -0,0 +1,8 @@
++# Salin menjadi .env (atau atur langsung di environment / dashboard Vercel).
++# String acak panjang; buat dengan: python -c "import secrets; print(secrets.token_hex(32))"
++SECRET_KEY=ganti-dengan-string-acak-panjang
++
++# Opsional
++# SESSION_COOKIE_SECURE=0     # 1 = cookie hanya lewat HTTPS (otomatis 1 di Vercel)
++# NUTRITRACK_DB=nutritrack.db # lokasi berkas SQLite
++# FLASK_DEBUG=1               # hanya untuk pengembangan lokal
+diff --git a/.file b/.file
+deleted file mode 100644
+index 8b13789..0000000
+--- a/.file
++++ /dev/null
+@@ -1 +0,0 @@
+-
+diff --git a/.github/workflows/tests.yml b/.github/workflows/tests.yml
+new file mode 100644
+index 0000000..85bfcbe
+--- /dev/null
++++ b/.github/workflows/tests.yml
+@@ -0,0 +1,21 @@
++name: Tests
++
++on:
++  push:
++    branches: [main]
++  pull_request:
++
++jobs:
++  pytest:
++    runs-on: ubuntu-latest
++    strategy:
++      matrix:
++        python-version: ["3.10", "3.12"]
++    steps:
++      - uses: actions/checkout@v4
++      - uses: actions/setup-python@v5
++        with:
++          python-version: ${{ matrix.python-version }}
++          cache: pip
++      - run: pip install -r requirements-dev.txt
++      - run: python -m pytest -q
+diff --git a/.gitignore b/.gitignore
+index 0980878..58fc1bb 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -1,22 +1,22 @@
+-# Virtual Environment
++# Virtual environment
+ .venv/
+ venv/
+ env/
+ 
+-# PyCharm & IDE
++# IDE
+ .idea/
+ .vscode/
+ 
+-# Python Cache
++# Python
+ __pycache__/
+ *.py[cod]
+-*$py.class
++.pytest_cache/
+ 
+-# Database Lokal Sementara & Environment
++# Database lokal & environment
+ *.db
+ *.sqlite3
+ .env
+ 
+-# File Sistem Operasi
++# Sistem operasi
+ .DS_Store
+-Thumbs.db
+\ No newline at end of file
++Thumbs.db
+diff --git a/.idea/.gitignore b/.idea/.gitignore
+deleted file mode 100644
+index b58b603..0000000
+--- a/.idea/.gitignore
++++ /dev/null
+@@ -1,5 +0,0 @@
+-# Default ignored files
+-/shelf/
+-/workspace.xml
+-# Editor-based HTTP Client requests
+-/httpRequests/
+diff --git a/.idea/Kelompok-4-DDP1G.iml b/.idea/Kelompok-4-DDP1G.iml
+deleted file mode 100644
+index 0e1dc36..0000000
+--- a/.idea/Kelompok-4-DDP1G.iml
++++ /dev/null
+@@ -1,10 +0,0 @@
+-<?xml version="1.0" encoding="UTF-8"?>
+-<module type="PYTHON_MODULE" version="4">
+-  <component name="NewModuleRootManager">
+-    <content url="file://$MODULE_DIR$">
+-      <excludeFolder url="file://$MODULE_DIR$/.venv" />
+-    </content>
+-    <orderEntry type="jdk" jdkName="Python 3.14 (Kelompok-4-DDP1G)" jdkType="Python SDK" />
+-    <orderEntry type="sourceFolder" forTests="false" />
+-  </component>
+-</module>
+\ No newline at end of file
+diff --git a/.idea/inspectionProfiles/profiles_settings.xml b/.idea/inspectionProfiles/profiles_settings.xml
+deleted file mode 100644
+index 105ce2d..0000000
+--- a/.idea/inspectionProfiles/profiles_settings.xml
++++ /dev/null
+@@ -1,6 +0,0 @@
+-<component name="InspectionProjectProfileManager">
+-  <settings>
+-    <option name="USE_PROJECT_PROFILE" value="false" />
+-    <version value="1.0" />
+-  </settings>
+-</component>
+\ No newline at end of file
+diff --git a/.idea/modules.xml b/.idea/modules.xml
+deleted file mode 100644
+index ae6225d..0000000
+--- a/.idea/modules.xml
++++ /dev/null
+@@ -1,8 +0,0 @@
+-<?xml version="1.0" encoding="UTF-8"?>
+-<project version="4">
+-  <component name="ProjectModuleManager">
+-    <modules>
+-      <module fileurl="file://$PROJECT_DIR$/.idea/Kelompok-4-DDP1G.iml" filepath="$PROJECT_DIR$/.idea/Kelompok-4-DDP1G.iml" />
+-    </modules>
+-  </component>
+-</project>
+\ No newline at end of file
+diff --git a/.idea/vcs.xml b/.idea/vcs.xml
+deleted file mode 100644
+index 35eb1dd..0000000
+--- a/.idea/vcs.xml
++++ /dev/null
+@@ -1,6 +0,0 @@
+-<?xml version="1.0" encoding="UTF-8"?>
+-<project version="4">
+-  <component name="VcsDirectoryMappings">
+-    <mapping directory="" vcs="Git" />
+-  </component>
+-</project>
+\ No newline at end of file
+diff --git a/README.md b/README.md
+index 264e8c0..1d2dffb 100644
+--- a/README.md
++++ b/README.md
+@@ -1,130 +1,142 @@
++# NutriTrack Pacilians
+ 
+-# NutriTrack Pacilians — Aplikasi Pelacak Nutrisi dan Kesetaraan Makanan
++**Aplikasi web pelacak nutrisi dan penukar pangan berbasis makanan Indonesia.**
++Proyek Kelompok 4 — Dasar-Dasar Pemrograman 1 (Kelas G), Fakultas Ilmu Komputer Universitas Indonesia, Semester Gasal 2026/2027.
+ 
+-Anggota Kelompok
+-- Blessing Bara Christian (NPM : 2606887582)
+-- Najwa Salsabila Hendri (NPM : 2606859881)
+-- Khayla Berries (NPM : 2606859433)
++| Anggota | NPM |
++|---|---|
++| Blessing Bara Christian | 2606887582 |
++| Najwa Salsabila Hendri | 2606859881 |
++| Khayla Berries | 2606859433 |
+ 
+-Aplikasi pelacak nutrisi dan kesetaraan makanan berbasis **React, Tailwind CSS, dan Recharts** yang membantu pengguna memantau asupan kalori, menghitung kebutuhan nutrisi harian, serta menemukan alternatif makanan Indonesia berdasarkan kandungan makronutrisi.
++![Tests](https://github.com/najwasalsabilahendri/Kelompok-4-DDP1G/actions/workflows/tests.yml/badge.svg)
+ 
+-### Latar Belakang Masalah
++---
+ 
+-Banyak orang masih kesulitan mengatur pola makan karena tidak mengetahui kebutuhan kalori dan nutrisi harian mereka. Selain itu, menghitung kandungan gizi makanan dan menentukan porsi yang sesuai sering kali membutuhkan waktu serta pengetahuan khusus.
++## 1. Masalah yang Diangkat
+ 
+-**NutriTrack Indonesia** hadir sebagai solusi untuk membantu pengguna memahami kebutuhan nutrisi tubuh, mencatat makanan yang dikonsumsi, serta memperoleh rekomendasi kesetaraan makanan berdasarkan kebutuhan Protein, Karbohidrat, Lemak, dan Serat. Dengan database makanan lokal Indonesia, pengguna dapat mengatur pola makan secara lebih praktis dan terukur.
++Banyak orang ingin makan lebih sehat, tetapi terbentur tiga hal yang sehari-hari kita temui:
+ 
+----
++1. **Tidak tahu kebutuhan tubuhnya sendiri.** Berapa kalori, protein, karbohidrat, dan lemak yang sebenarnya dibutuhkan per hari bergantung pada berat, tinggi, usia, gender, aktivitas, dan tujuan.
++2. **Aplikasi gizi populer berpusat pada makanan global.** Satuan seperti "1 piring nasi uduk", "1 potong tempe", atau "1 mangkuk soto" jarang tersedia, sehingga pengguna harus menebak-nebak.
++3. **Sulit mengganti makanan tanpa merusak target.** Jika bosan dengan nasi, berapa gram kentang atau ubi yang setara? Ahli gizi memakai **Daftar Bahan Makanan Penukar (DBMP)**, tetapi hitungannya manual dan jarang diketahui orang awam.
+ 
+-## Fitur Utama
++NutriTrack membantu pengguna **memahami kebutuhan gizi, mencatat asupan harian dengan takaran rumah tangga (URT) lokal, menukar makanan secara setara, dan memantau kepatuhan dari minggu ke minggu**.
+ 
+-### 1. Profil Pengguna & Kalkulator Kebutuhan Nutrisi
++## 2. Fitur
+ 
+-- **Profil Pengguna:** Input Berat Badan (kg), Tinggi Badan (cm), Umur, Gender, tingkat Aktivitas, dan Tujuan Diet.
+-- **Kalkulator BMI:** Menghitung Body Mass Index untuk mengetahui kategori berat badan berdasarkan tinggi dan berat badan.
+-- **Kalkulator TDEE:** Menghitung Total Daily Energy Expenditure menggunakan formula Mifflin-St Jeor.
+-- **Target Nutrisi Harian:** Menghitung kebutuhan Kalori, Protein, Karbohidrat, Lemak, dan Serat berdasarkan profil dan tujuan pengguna (Turun BB, Jaga BB, atau Naik BB).
++| Fitur | Penjelasan |
++|---|---|
++| **Kalkulator IMT & kebutuhan gizi** | IMT dengan kategori Kemenkes RI, BMR (Mifflin-St Jeor), TDEE, target kalori sesuai tujuan (turun / jaga / naik BB), dan target karbo-protein-lemak. Batas aman minimal 1.200 kkal saat diet. |
++| **Penukar pangan cerdas (DBMP)** | Menghitung berat dan URT makanan pengganti yang setara berdasarkan kalori, karbohidrat, atau protein. Otomatis beralih ke kalori bila makanan pengganti nyaris tanpa karbo/protein. |
++| **Database pangan Indonesia** | Makanan per kategori (pokok, lauk hewani/nabati, sayur, buah, camilan) dengan gizi per takaran URT, bisa dicari dan difilter. |
++| **Menu kustom** | Pengguna menambah makanan sendiri; tersimpan per akun. |
++| **Jurnal makanan harian** | Cincin kalori dan progres makro real-time; entri dapat dihapus atau direset. |
++| **Akun & keamanan** | Daftar/masuk dengan email; kata sandi di-hash, sesi bercookie `HttpOnly`, pembatasan percobaan login. |
++| **Laporan 7 / 30 hari** | Grafik kalori harian vs target, skor kepatuhan, streak pencatatan, distribusi makronutrien, dan saran otomatis berbasis aturan. |
++| **Ekspor CSV** | Unduh jurnal sebagai CSV (aman dari CSV injection, kompatibel Excel). |
+ 
+-### 2. Smart Food Equivalent Engine (Fitur Utama)
++## 3. Teknologi dan Konsep di Luar Materi Kelas
+ 
+-- **Database Makanan Indonesia:** Menyediakan lebih dari 25 jenis makanan dengan informasi kandungan nutrisi per 100 gram, seperti Dada Ayam, Telur, Tempe, Tahu, Ikan Kembung, Daging Sapi, Nasi Putih, Nasi Merah, Kentang, Oatmeal, Brokoli, Bayam, Alpukat, dan Kacang Almond.
+-- **Kesetaraan Makanan Otomatis:** Menghitung jumlah gram makanan yang dibutuhkan untuk memenuhi sisa target Protein, Karbohidrat, Lemak, atau Serat pengguna.
+-- **Perhitungan Dinamis:** Rekomendasi porsi diperbarui secara otomatis berdasarkan sisa kebutuhan nutrisi harian.
+-- **Informasi Makronutrisi:** Menampilkan kandungan Protein, Karbohidrat, Lemak, Serat, dan Kalori setiap makanan.
++Materi kelas mencakup dasar Python (variabel, kontrol alur, fungsi, list/dict, file, OOP dasar). Proyek ini memperluasnya dengan:
+ 
+-### 3. Food Checker & Daily Food Logger
++| Konsep / teknologi | Di mana dipakai |
++|---|---|
++| **Flask** (web framework, routing, session, error handler, `after_request`) | `app.py` |
++| **REST API & JSON** dengan kode status HTTP yang tepat (200/201/400/401/404/409/429) | `app.py` |
++| **SQLite via modul `sqlite3`**: skema relasional, `FOREIGN KEY`, indeks, migrasi kolom aman, `ON CONFLICT DO UPDATE` (upsert), agregasi `GROUP BY` | `database.py` |
++| **Hashing kata sandi** (Werkzeug scrypt/pbkdf2), pembanding waktu-konstan, pembatasan laju login dengan `deque` | `app.py` |
++| **Type hints**, `from __future__ import annotations`, validasi input berlapis | seluruh modul |
++| **Pemisahan logika murni dan I/O** agar mudah diuji | `nutrition_logic.py`, `reports.py` |
++| **Pengujian otomatis dengan pytest** (parametrize, fixture, Flask test client, DB sementara) + **GitHub Actions CI** | `tests/`, `.github/workflows/` |
++| **Modul `csv`, `io`, `datetime`, `secrets`, `re`** | `app.py`, `reports.py` |
++| **Frontend**: HTML, Tailwind CSS (CDN), JavaScript murni (`fetch`, async/await, SVG dibangkitkan lewat kode, IntersectionObserver), Lucide Icons | `templates/index.html` |
++| **Deployment serverless** (Vercel + `@vercel/python`) | `vercel.json` |
+ 
+-- **Pencarian Makanan:** Memungkinkan pengguna mencari makanan dari database yang tersedia.
+-- **Kustomisasi Porsi:** Pengguna dapat memasukkan jumlah makanan dalam satuan gram sesuai porsi yang dikonsumsi.
+-- **Kalkulasi Nutrisi Otomatis:** Menghitung Kalori dan seluruh makronutrisi berdasarkan berat makanan yang dimasukkan.
+-- **Jurnal Makanan Harian:** Menambahkan makanan ke dalam jurnal melalui tombol *Tambah ke Jurnal Hari Ini*.
+-- **Pelacakan Target Nutrisi:** Memperbarui progress bar Kalori, Protein, Karbohidrat, Lemak, dan Serat secara otomatis setelah makanan ditambahkan.
+-- **Pengurangan Sisa Target:** Seluruh makronutrisi dalam makanan ikut diperhitungkan, sehingga sisa kebutuhan harian selalu diperbarui secara akurat.
++## 4. Struktur Proyek
+ 
+-### 4. Laporan Kalori Mingguan & Bulanan
++```
++.
++├── app.py                 # Server Flask: halaman, REST API, autentikasi, laporan, CSV
++├── database.py            # Akses SQLite: skema, CRUD, query agregasi
++├── nutrition_logic.py     # IMT, BMR/TDEE, target makro, penukar DBMP (murni)
++├── reports.py             # Ringkasan laporan 7/30 hari, skor, streak, insight (murni)
++├── seed_demo.py           # Isi akun demo + data 30 hari untuk demo/video
++├── templates/index.html   # Antarmuka (Tailwind + JavaScript)
++├── tests/                 # Tes pytest (logika, laporan, API)
++├── docs/
++│   ├── ARSITEKTUR.md      # Alur data, skema DB, keputusan desain
++│   └── NASKAH_VIDEO.md    # Rencana video demonstrasi 15 menit
++├── requirements.txt       # Dependensi runtime
++├── requirements-dev.txt   # + pytest
++├── vercel.json            # Konfigurasi deployment
++└── .env.example           # Contoh variabel lingkungan
++```
+ 
+-- **Dashboard Laporan:** Menampilkan riwayat konsumsi kalori dan nutrisi pengguna.
+-- **Filter Periode:** Pilihan tampilan laporan Mingguan dan Bulanan.
+-- **Grafik Kalori:** Visualisasi perbandingan asupan kalori harian dengan target kalori menggunakan Bar Chart.
+-- **Distribusi Makronutrisi:** Pie Chart untuk menampilkan persentase Protein, Karbohidrat, dan Lemak.
+-- **Riwayat Konsumsi:** Tabel catatan makanan dan asupan kalori harian.
+-- **Data Awal:** Menyediakan data simulasi selama 30 hari terakhir agar grafik dan laporan dapat langsung ditampilkan ketika aplikasi pertama kali dibuka.
++## 5. Menjalankan Secara Lokal
+ 
+----
++Butuh **Python 3.10+**.
+ 
+-## Teknologi yang Digunakan
++```bash
++git clone https://github.com/najwasalsabilahendri/Kelompok-4-DDP1G.git
++cd Kelompok-4-DDP1G
+ 
+-- **Frontend:** React
+-- **Styling:** Tailwind CSS
+-- **Icons:** Lucide Icons
+-- **Data Visualization:** Recharts
+-- **Nutritional Calculation:** Mifflin-St Jeor Formula
+-- **Language:** JavaScript / JSX
++python -m venv .venv
++source .venv/bin/activate          # Windows: .venv\Scripts\activate
++pip install -r requirements-dev.txt
+ 
+----
++export SECRET_KEY="$(python -c 'import secrets; print(secrets.token_hex(32))')"   # Windows PowerShell: $env:SECRET_KEY="isi-string-acak"
++python app.py                      # buka http://127.0.0.1:5000
++```
+ 
+-## Struktur Proyek (Rancangan)
++Isi data contoh agar laporan langsung terlihat (opsional):
+ 
++```bash
++python seed_demo.py --reset        # masuk dengan demo@nutritrack.id / demo12345
+ ```
+-nutritrack-indonesia/
+-├── public/
+-│   └── assets/
+-│
+-├── src/
+-│   ├── components/
+-│   │   ├── Navbar.jsx
+-│   │   ├── ProfileForm.jsx
+-│   │   ├── BMICalculator.jsx
+-│   │   ├── NutritionProgress.jsx
+-│   │   ├── FoodEquivalent.jsx
+-│   │   ├── FoodChecker.jsx
+-│   │   ├── DailyJournal.jsx
+-│   │   └── NutritionCharts.jsx
+-│   │
+-│   ├── data/
+-│   │   └── foodDatabase.js
+-│   │
+-│   ├── utils/
+-│   │   ├── nutritionCalculator.js
+-│   │   ├── bmiCalculator.js
+-│   │   └── foodEquivalentCalculator.js
+-│   │
+-│   ├── pages/
+-│   │   ├── Dashboard.jsx
+-│   │   ├── FoodTracker.jsx
+-│   │   └── Reports.jsx
+-│   │
+-│   ├── App.jsx
+-│   ├── main.jsx
+-│   └── index.css
+-│
+-├── package.json
+-└── README.md
++
++Jalankan tes:
++
++```bash
++python -m pytest -q
+ ```
+-Pengguna mendaftar dan masuk memakai email dan kata sandi. Kata sandi disimpan sebagai hash (Werkzeug), bukan teks asli, dan data akun disimpan di SQLite (`nutritrack.db`).
+ 
+-| Rute | Fungsi |
+-|------|--------|
+-| `POST /api/register` | Daftar akun baru (`email`, `nama`, `password` minimal 8 karakter), langsung login |
+-| `POST /api/login` | Masuk dengan `email` dan `password` (dibatasi 5 percobaan gagal per 5 menit) |
+-| `POST /api/logout` | Keluar dan hapus sesi |
+-| `GET /api/me` | Status login untuk frontend |
++> Tanpa `SECRET_KEY`, aplikasi tetap jalan dengan kunci acak sementara (sesi login hilang tiap restart) dan menampilkan peringatan. Kunci rahasia sengaja **tidak** ditulis di kode karena repositori ini publik.
+ 
+-Menjalankan:
++## 6. Referensi API
+ 
+-```
+-pip install -r requirements.txt
+-export SECRET_KEY="isi-string-acak-panjang"
+-export SESSION_COOKIE_SECURE=0   # hanya untuk uji lokal lewat http
+-python app.py
+-```
++Semua respons berformat JSON. Endpoint bertanda 🔒 membutuhkan login (kode 401 bila belum).
+ 
+-Catatan: email belum diverifikasi (tidak ada kiriman email konfirmasi), jadi login ini cocok untuk tugas dan demo, bukan untuk data sensitif di produksi.
++| Metode & rute | Fungsi |
++|---|---|
++| `POST /api/register` | Daftar (`email`, `nama`, `password` ≥ 8 karakter) dan langsung masuk |
++| `POST /api/login` | Masuk; dibatasi 5 percobaan gagal per 5 menit per (IP, email) |
++| `POST /api/logout` · `GET /api/me` | Keluar · status sesi beserta profil, menu kustom, dan jurnal hari ini |
++| `POST /api/hitung-gizi` | IMT, BMR, TDEE, dan target makro dari data tubuh |
++| `POST /api/penukar-dbmp` | Berat/URT makanan pengganti setara (`f1`, `f2`, `multiplier`, `kriteria`) |
++| `GET/POST /api/profile` 🔒 | Ambil / simpan profil gizi (target dihitung ulang di server) |
++| `GET/POST /api/custom-foods` · `DELETE /api/custom-foods/<id>` 🔒 | Menu kustom per akun |
++| `GET/POST/DELETE /api/daily-logs` · `DELETE /api/daily-logs/<id>` 🔒 | Jurnal harian (`?date=YYYY-MM-DD`) |
++| `GET /api/reports?period=weekly\|monthly&end=YYYY-MM-DD` 🔒 | Laporan: deret harian, rata-rata, skor, streak, makro, saran |
++| `GET /api/export.csv?period=weekly\|monthly` 🔒 | Unduh jurnal CSV |
++| `GET /api/health` | Pemeriksaan status server |
+ 
+----
++## 7. Cara Kerja Singkat
++
++- **IMT** = BB / TB² (m). **BMR** (Mifflin-St Jeor) = 10·BB + 6,25·TB − 5·usia + 5 (laki-laki) atau −161 (perempuan). **TDEE** = BMR × faktor aktivitas.
++- **Target kalori**: TDEE − 500 (turun BB, minimal 1.200), TDEE (jaga), TDEE + 300 (naik). Distribusi energi 50% karbo / 20% protein / 30% lemak.
++- **Penukar**: berat pengganti = berat asal × (kandungan zat asal ÷ kandungan zat pengganti per gram), lalu dikonversi ke URT dan dibulatkan ke 0,25.
++- **Skor kepatuhan** = persentase hari tercatat dengan kalori 90–110% target.
++
++Penjelasan lebih dalam (alur data, skema tabel, keputusan desain) ada di [`docs/ARSITEKTUR.md`](docs/ARSITEKTUR.md).
++
++## 8. Keterbatasan yang Perlu Diketahui
+ 
+-## Tujuan Pengembangan
++- **Bukan alat medis.** Hasil bersifat estimasi umum dan tidak menggantikan konsultasi dokter atau ahli gizi, terutama untuk kondisi seperti diabetes atau gangguan makan.
++- **Email belum diverifikasi** dan belum ada fitur lupa kata sandi; cocok untuk demo dan tugas, bukan data sensitif produksi.
++- **Penyimpanan di Vercel bersifat sementara.** Filesystem Vercel hanya dapat ditulis di `/tmp` dan dapat dihapus kapan saja, sehingga SQLite di sana akan reset. Untuk penggunaan nyata, jalankan di server dengan disk persisten atau ganti ke database terkelola (mis. PostgreSQL); lapisan `database.py` sudah terpisah sehingga penggantian terlokalisasi.
++- Nilai gizi bersifat perkiraan per takaran URT dan dapat berbeda antar resep/produk.
+ 
+-NutriTrack Indonesia dirancang untuk membantu pengguna membangun kebiasaan makan yang lebih sehat melalui pemantauan nutrisi berbasis data. Aplikasi ini tidak hanya menghitung kalori, tetapi juga memberikan pemahaman mengenai kesetaraan makanan sehingga pengguna dapat memilih alternatif makanan lokal sesuai kebutuhan nutrisi tubuhnya.
++## 9. Pengembangan Lanjutan
+ 
+-**Catatan:** Struktur proyek di atas merupakan rancangan yang disesuaikan dengan fitur aplikasi, bukan klaim bahwa seluruh file sudah dibuat.
++Verifikasi email dan pemulihan kata sandi, impor data gizi lengkap (mis. Tabel Komposisi Pangan Indonesia), serta pemindaian barcode kemasan.
+diff --git a/app.py b/app.py
+index 0fb2673..9ae20af 100644
+--- a/app.py
++++ b/app.py
+@@ -1,18 +1,30 @@
++"""Server Flask NutriTrack Pacilians: halaman web, REST API, autentikasi, dan laporan."""
++
++from __future__ import annotations
++
++import csv
++import io
++import logging
+ import os
+ import re
++import secrets
+ import time
+ from collections import defaultdict, deque
+ from datetime import date
+ 
+-from flask import Flask, jsonify, render_template, request, session
++from flask import Flask, Response, jsonify, render_template, request, session
++from werkzeug.exceptions import HTTPException
+ from werkzeug.security import check_password_hash, generate_password_hash
+ 
+ from database import (
+     ambil_log_harian,
++    ambil_log_rentang,
+     ambil_pengguna_by_email,
+     ambil_pengguna_by_id,
+     ambil_profil_gizi,
+     ambil_semua_menu_kustom,
++    ambil_tanggal_tercatat,
++    ambil_total_harian,
+     buat_pengguna,
+     catat_login,
+     hapus_log_harian,
+@@ -24,20 +36,46 @@ from database import (
+     tambah_menu_kustom,
+ )
+ from nutrition_logic import hitung_imt_dan_target, hitung_penukar_dbmp
++from reports import PERIODE_HARI, ke_csv_baris, rentang_tanggal, ringkas_laporan
++
++logger = logging.getLogger("nutritrack")
+ 
+ app = Flask(__name__)
+-app.secret_key = os.environ.get("SECRET_KEY") or "kunci-rahasia-kelompok4-ddp1"
++
++
++def _load_secret_key() -> str:
++    """Secret key dari environment. Tanpa itu, buat kunci acak per proses.
++
++    Kunci tidak boleh ditulis di kode sumber karena repositori ini publik:
++    siapa pun yang tahu kuncinya dapat memalsukan cookie sesi.
++    """
++    key = os.environ.get("SECRET_KEY")
++    if key:
++        return key
++    logger.warning(
++        "SECRET_KEY belum diatur: memakai kunci acak sementara. "
++        "Sesi login akan hilang setiap server restart. Atur SECRET_KEY untuk produksi."
++    )
++    return secrets.token_hex(32)
++
++
++app.secret_key = _load_secret_key()
+ app.config.update(
+     SESSION_COOKIE_HTTPONLY=True,
+     SESSION_COOKIE_SAMESITE="Lax",
+-    SESSION_COOKIE_SECURE=os.environ.get("SESSION_COOKIE_SECURE", "1") == "1",
++    # Cookie 'Secure' hanya terkirim lewat HTTPS, jadi aktif otomatis di Vercel
++    # dan bisa dipaksa lewat SESSION_COOKIE_SECURE=1/0.
++    SESSION_COOKIE_SECURE=os.environ.get("SESSION_COOKIE_SECURE", "1" if os.environ.get("VERCEL") else "0") == "1",
++    MAX_CONTENT_LENGTH=64 * 1024,
+ )
+ 
+ EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
+-DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+ MIN_PASSWORD_LEN = 8
++MAX_PASSWORD_LEN = 128
+ MAX_FAILED_LOGINS = 5
+ LOCKOUT_SECONDS = 300
++MAX_NAMA_MAKANAN = 100
++MAX_KALORI_ENTRI = 10000
+ 
+ _DUMMY_HASH = generate_password_hash("kata-sandi-palsu")
+ _failed_logins: dict[tuple[str, str], deque] = defaultdict(deque)
+@@ -45,6 +83,8 @@ _failed_logins: dict[tuple[str, str], deque] = defaultdict(deque)
+ init_db()
+ 
+ 
++# ---------- Helper ----------
++
+ def _public_user(user: dict) -> dict:
+     return {"id": user["id"], "email": user["email"], "nama": user["nama"]}
+ 
+@@ -53,6 +93,10 @@ def _auth_error(message: str, status: int, **extra):
+     return jsonify(error=message, **extra), status
+ 
+ 
++def _api_error(message: str, status: int = 400):
++    return jsonify({"status": "error", "message": message}), status
++
++
+ def _read_json() -> dict | None:
+     data = request.get_json(silent=True)
+     return data if isinstance(data, dict) else None
+@@ -69,10 +113,44 @@ def _current_user() -> dict | None:
+     return user
+ 
+ 
+-def _resolve_date(raw_date: str | None) -> str:
+-    if raw_date and DATE_RE.match(str(raw_date)):
+-        return str(raw_date)
+-    return date.today().isoformat()
++def _parse_date(raw) -> date | None:
++    """Parse 'YYYY-MM-DD' yang benar-benar valid (menolak 2026-13-45)."""
++    if not raw or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(raw)):
++        return None
++    try:
++        return date.fromisoformat(str(raw))
++    except ValueError:
++        return None
++
++
++def _resolve_date(raw_date) -> str:
++    parsed = _parse_date(raw_date)
++    return parsed.isoformat() if parsed else date.today().isoformat()
++
++
++def _angka(data: dict, key: str, *, minimum: float = 0.0, maximum: float | None = None, default=None) -> float:
++    """Ambil angka dari JSON dengan validasi; melempar ValueError berpesan jelas."""
++    raw = data.get(key, default)
++    if raw is None or isinstance(raw, bool):
++        raise ValueError(f"Field '{key}' wajib berupa angka.")
++    try:
++        nilai = float(raw)
++    except (TypeError, ValueError):
++        raise ValueError(f"Field '{key}' wajib berupa angka.") from None
++    if nilai != nilai or nilai in (float("inf"), float("-inf")):
++        raise ValueError(f"Field '{key}' tidak valid.")
++    if nilai < minimum:
++        raise ValueError(f"Field '{key}' tidak boleh kurang dari {minimum:g}.")
++    if maximum is not None and nilai > maximum:
++        raise ValueError(f"Field '{key}' tidak boleh lebih dari {maximum:g}.")
++    return nilai
++
++
++def _teks(data: dict, key: str, max_len: int, *, wajib: bool = True, default: str = "") -> str:
++    nilai = str(data.get(key) or default).strip()
++    if wajib and not nilai:
++        raise ValueError(f"Field '{key}' wajib diisi.")
++    return nilai[:max_len]
+ 
+ 
+ def _user_bundle(user: dict, log_date: str | None = None) -> dict:
+@@ -101,43 +179,80 @@ def _start_session(user: dict) -> None:
+     session.permanent = False
+ 
+ 
++# ---------- Header keamanan & penanganan error ----------
++
++@app.after_request
++def _security_headers(response: Response) -> Response:
++    response.headers.setdefault("X-Content-Type-Options", "nosniff")
++    response.headers.setdefault("X-Frame-Options", "DENY")
++    response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
++    if request.path.startswith("/api/"):
++        response.headers["Cache-Control"] = "no-store"
++    return response
++
++
++@app.errorhandler(HTTPException)
++def _http_error(err: HTTPException):
++    if request.path.startswith("/api/"):
++        return jsonify({"status": "error", "message": err.description or err.name}), err.code
++    return err
++
++
++@app.errorhandler(Exception)
++def _unhandled_error(err: Exception):
++    logger.exception("Kesalahan tak terduga pada %s", request.path)
++    if request.path.startswith("/api/"):
++        return jsonify({"status": "error", "message": "Terjadi kesalahan pada server."}), 500
++    return "Terjadi kesalahan pada server.", 500
++
++
++# ---------- Halaman ----------
++
+ @app.route("/")
+ def home():
+     return render_template("index.html")
+ 
+ 
++@app.get("/api/health")
++def api_health():
++    return jsonify(status="ok")
++
++
+ # ---------- Perhitungan Gizi & Penukar DBMP (nutrition_logic.py) ----------
+ 
+-@app.route("/api/hitung-gizi", methods=["POST"])
++@app.post("/api/hitung-gizi")
+ def api_hitung_gizi():
++    data = _read_json() or {}
+     try:
+-        data = _read_json() or {}
+         hasil = hitung_imt_dan_target(
+-            usia=int(data["usia"]),
+-            bb=float(data["bb"]),
+-            tb=float(data["tb"]),
+-            gender=data["gender"],
+-            aktivitas=float(data["aktivitas"]),
+-            tujuan=data["tujuan"],
++            usia=int(_angka(data, "usia")),
++            bb=_angka(data, "bb"),
++            tb=_angka(data, "tb"),
++            gender=str(data.get("gender", "")),
++            aktivitas=_angka(data, "aktivitas"),
++            tujuan=str(data.get("tujuan", "")),
+         )
+-        return jsonify({"status": "success", "data": hasil})
+-    except (ValueError, KeyError, TypeError) as e:
+-        return jsonify({"status": "error", "message": str(e)}), 400
++    except ValueError as e:
++        return _api_error(str(e))
++    return jsonify({"status": "success", "data": hasil})
+ 
+ 
+-@app.route("/api/penukar-dbmp", methods=["POST"])
++@app.post("/api/penukar-dbmp")
+ def api_penukar_dbmp():
++    data = _read_json() or {}
++    f1, f2 = data.get("f1"), data.get("f2")
++    if not isinstance(f1, dict) or not isinstance(f2, dict):
++        return _api_error("Data makanan asal (f1) dan pengganti (f2) wajib berupa objek.")
+     try:
+-        data = _read_json() or {}
+         hasil = hitung_penukar_dbmp(
+-            f1=data["f1"],
+-            f2=data["f2"],
+-            multiplier=float(data["multiplier"]),
+-            kriteria=data["kriteria"],
++            f1=f1,
++            f2=f2,
++            multiplier=_angka(data, "multiplier"),
++            kriteria=str(data.get("kriteria", "")),
+         )
+-        return jsonify({"status": "success", "data": hasil})
+-    except (KeyError, ValueError, TypeError, ZeroDivisionError) as e:
+-        return jsonify({"status": "error", "message": str(e)}), 400
++    except (ValueError, ZeroDivisionError) as e:
++        return _api_error(str(e))
++    return jsonify({"status": "success", "data": hasil})
+ 
+ 
+ # ---------- Profil Gizi Tersimpan Per Akun ----------
+@@ -153,27 +268,29 @@ def api_profile():
+ 
+     data = _read_json() or {}
+     try:
+-        usia = int(data["usia"])
+-        bb = float(data["bb"])
+-        tb = float(data["tb"])
+-        gender = str(data["gender"])
+-        aktivitas = float(data["aktivitas"])
+-        tujuan = str(data["tujuan"])
++        usia = int(_angka(data, "usia"))
++        bb = _angka(data, "bb")
++        tb = _angka(data, "tb")
++        gender = str(data.get("gender", ""))
++        aktivitas = _angka(data, "aktivitas")
++        tujuan = str(data.get("tujuan", ""))
+         hasil = hitung_imt_dan_target(
+             usia=usia, bb=bb, tb=tb, gender=gender, aktivitas=aktivitas, tujuan=tujuan
+         )
+-    except (ValueError, KeyError, TypeError) as e:
+-        return jsonify({"status": "error", "message": str(e)}), 400
++        nama_panggilan = _teks(data, "nama_panggilan", 60, wajib=False, default=user["nama"])
++        fokus = _teks(data, "fokus", 100, wajib=False, default="Jurnal Nutrisi Harian (URT)")
++    except ValueError as e:
++        return _api_error(str(e))
+ 
+     profil_lengkap = {
+-        "nama_panggilan": str(data.get("nama_panggilan") or user["nama"]).strip()[:60],
++        "nama_panggilan": nama_panggilan,
+         "gender": gender,
+         "usia": usia,
+         "bb": bb,
+         "tb": tb,
+         "aktivitas": aktivitas,
+         "tujuan": tujuan,
+-        "fokus": str(data.get("fokus") or "Jurnal Nutrisi Harian (URT)").strip()[:100],
++        "fokus": fokus,
+         **hasil,
+     }
+     saved = simpan_profil_gizi(user["id"], profil_lengkap)
+@@ -182,19 +299,46 @@ def api_profile():
+ 
+ # ---------- Menu Kustom Per Akun ----------
+ 
++KATEGORI_VALID = ("Makanan Pokok", "Lauk Hewani", "Lauk Nabati", "Sayuran", "Buah-buahan", "Minuman & Camilan")
++
++
++def _validasi_menu_kustom(data: dict) -> dict:
++    kategori = str(data.get("kategori", ""))
++    if kategori not in KATEGORI_VALID:
++        raise ValueError("Kategori tidak dikenal.")
++    gram = _angka(data, "gram", minimum=0.1, maximum=5000)
++    urt_jumlah = _angka(data, "urtJumlah", minimum=0.1, maximum=1000)
++    return {
++        "nama": _teks(data, "nama", MAX_NAMA_MAKANAN),
++        "kategori": kategori,
++        "gram": gram,
++        "unitSatuan": "ml" if data.get("unitSatuan") == "ml" else "g",
++        "urtJumlah": urt_jumlah,
++        "urtSatuan": _teks(data, "urtSatuan", 40),
++        "kalori": _angka(data, "kalori", minimum=0.1, maximum=MAX_KALORI_ENTRI),
++        "karbo": _angka(data, "karbo", maximum=2000),
++        "protein": _angka(data, "protein", maximum=2000),
++        "lemak": _angka(data, "lemak", maximum=2000),
++    }
++
++
+ @app.route("/api/custom-foods", methods=["GET", "POST"])
+ def api_custom_foods():
+     user = _current_user()
+-    uid = user["id"] if user else None
+ 
+     if request.method == "POST":
+-        data = _read_json() or {}
+-        if not data.get("nama") or float(data.get("kalori", 0)) <= 0:
+-            return jsonify({"status": "error", "message": "Nama dan kalori wajib valid."}), 400
+-        item = tambah_menu_kustom(data, user_id=uid)
++        if not user:
++            return _auth_error("Silakan masuk terlebih dahulu untuk menyimpan menu kustom.", 401)
++        try:
++            bersih = _validasi_menu_kustom(_read_json() or {})
++        except ValueError as e:
++            return _api_error(str(e))
++        item = tambah_menu_kustom(bersih, user_id=user["id"])
+         return jsonify({"status": "success", "item": item, "id": item["db_id"]}), 201
+ 
+-    return jsonify({"status": "success", "data": ambil_semua_menu_kustom(uid)})
++    if not user:
++        return jsonify({"status": "success", "data": []})
++    return jsonify({"status": "success", "data": ambil_semua_menu_kustom(user["id"])})
+ 
+ 
+ @app.delete("/api/custom-foods/<int:food_id>")
+@@ -224,11 +368,20 @@ def api_daily_logs():
+         return jsonify({"status": "success"})
+ 
+     data = _read_json() or {}
+-    if not data.get("nama") or float(data.get("kalori", 0)) <= 0:
+-        return jsonify({"status": "error", "message": "Data makanan tidak valid."}), 400
+-
+-    log_date = _resolve_date(data.get("logDate"))
+-    entry = tambah_log_harian(user["id"], data, log_date)
++    try:
++        entri = {
++            "nama": _teks(data, "nama", MAX_NAMA_MAKANAN),
++            "urtJumlah": _angka(data, "urtJumlah", minimum=0.01, maximum=1000, default=1),
++            "urtSatuan": _teks(data, "urtSatuan", 40, wajib=False, default="porsi"),
++            "kalori": _angka(data, "kalori", minimum=0.1, maximum=MAX_KALORI_ENTRI),
++            "karbo": _angka(data, "karbo", maximum=2000, default=0),
++            "protein": _angka(data, "protein", maximum=2000, default=0),
++            "lemak": _angka(data, "lemak", maximum=2000, default=0),
++        }
++    except ValueError as e:
++        return _api_error(str(e))
++
++    entry = tambah_log_harian(user["id"], entri, _resolve_date(data.get("logDate")))
+     return jsonify({"status": "success", "entry": entry}), 201
+ 
+ 
+@@ -241,6 +394,54 @@ def api_delete_daily_log(log_id: int):
+     return jsonify({"status": "success", "deleted": deleted})
+ 
+ 
++# ---------- Laporan Mingguan / Bulanan & Ekspor ----------
++
++@app.get("/api/reports")
++def api_reports():
++    """Laporan asupan: ?period=weekly|monthly&end=YYYY-MM-DD (end = hari terakhir, default hari ini)."""
++    user = _current_user()
++    if not user:
++        return _auth_error("Silakan masuk terlebih dahulu untuk melihat laporan.", 401)
++
++    periode = request.args.get("period", "weekly")
++    if periode not in PERIODE_HARI:
++        return _api_error("Parameter 'period' harus 'weekly' atau 'monthly'.")
++    akhir = _parse_date(request.args.get("end")) or date.today()
++
++    awal, akhir = rentang_tanggal(periode, akhir)
++    profil = ambil_profil_gizi(user["id"])
++    laporan = ringkas_laporan(
++        baris_harian=ambil_total_harian(user["id"], awal.isoformat(), akhir.isoformat()),
++        periode=periode,
++        akhir=akhir,
++        target_kalori=profil["target_kalori"] if profil else None,
++        tanggal_semua_catatan=ambil_tanggal_tercatat(user["id"]),
++    )
++    return jsonify({"status": "success", "report": laporan})
++
++
++@app.get("/api/export.csv")
++def api_export_csv():
++    """Unduh jurnal makanan sebagai CSV: ?period=weekly|monthly&end=YYYY-MM-DD."""
++    user = _current_user()
++    if not user:
++        return _auth_error("Silakan masuk terlebih dahulu untuk mengekspor data.", 401)
++
++    periode = request.args.get("period", "monthly")
++    if periode not in PERIODE_HARI:
++        return _api_error("Parameter 'period' harus 'weekly' atau 'monthly'.")
++    awal, akhir = rentang_tanggal(periode, _parse_date(request.args.get("end")) or date.today())
++
++    buffer = io.StringIO()
++    csv.writer(buffer).writerows(ke_csv_baris(ambil_log_rentang(user["id"], awal.isoformat(), akhir.isoformat())))
++    nama_file = f"nutritrack_{awal.isoformat()}_{akhir.isoformat()}.csv"
++    return Response(
++        "﻿" + buffer.getvalue(),  # BOM agar Excel membaca UTF-8 dengan benar
++        mimetype="text/csv",
++        headers={"Content-Disposition": f'attachment; filename="{nama_file}"'},
++    )
++
++
+ # ---------- Autentikasi Login Email ----------
+ 
+ @app.post("/api/register")
+@@ -260,8 +461,8 @@ def api_register():
+         return _auth_error("Nama wajib diisi (maksimal 60 karakter).", 400, field="nama")
+     if len(password) < MIN_PASSWORD_LEN:
+         return _auth_error(f"Kata sandi minimal {MIN_PASSWORD_LEN} karakter.", 400, field="password")
+-    if len(password) > 128:
+-        return _auth_error("Kata sandi maksimal 128 karakter.", 400, field="password")
++    if len(password) > MAX_PASSWORD_LEN:
++        return _auth_error(f"Kata sandi maksimal {MAX_PASSWORD_LEN} karakter.", 400, field="password")
+ 
+     user = buat_pengguna(email, nama, generate_password_hash(password))
+     if user is None:
+@@ -287,6 +488,7 @@ def api_login():
+         return _auth_error("Terlalu banyak percobaan gagal. Coba lagi dalam beberapa menit.", 429)
+ 
+     user = ambil_pengguna_by_email(email)
++    # Selalu memeriksa hash (palsu jika email tak ada) agar waktu respons tidak membocorkan akun.
+     password_ok = check_password_hash(user["password_hash"] if user else _DUMMY_HASH, password)
+     if not user or not password_ok:
+         _failed_logins[key].append(time.time())
+@@ -313,4 +515,4 @@ def api_me():
+ 
+ 
+ if __name__ == "__main__":
+-    app.run(debug=True)
++    app.run(debug=os.environ.get("FLASK_DEBUG", "0") == "1")
+diff --git a/database.py b/database.py
+index 7ca8c25..af2f2a6 100644
+--- a/database.py
++++ b/database.py
+@@ -1,7 +1,20 @@
+ import os
+ import sqlite3
+ 
+-DB_NAME = "/tmp/nutritrack.db" if os.environ.get("VERCEL") else "nutritrack.db"
++
++def db_path() -> str:
++    """Lokasi berkas SQLite.
++
++    Urutan prioritas: variabel NUTRITRACK_DB, /tmp saat berjalan di Vercel
++    (filesystem lain bersifat read-only), lalu nutritrack.db di folder kerja.
++    """
++    if os.environ.get("NUTRITRACK_DB"):
++        return os.environ["NUTRITRACK_DB"]
++    return "/tmp/nutritrack.db" if os.environ.get("VERCEL") else "nutritrack.db"
++
++
++# Path yang skemanya sudah dipastikan ada di proses ini (hindari DDL di tiap koneksi).
++_schema_ready: set[str] = set()
+ 
+ CATEGORY_TO_DBMP = {
+     "Makanan Pokok": ("I_Karbohidrat", "Golongan I: Karbohidrat"),
+@@ -89,20 +102,28 @@ def _ensure_schema(conn: sqlite3.Connection) -> None:
+     _ensure_column(conn, "custom_foods", "unit_satuan", "TEXT DEFAULT 'g'")
+     _ensure_column(conn, "daily_logs", "user_id", "INTEGER")
+     _ensure_column(conn, "daily_logs", "log_date", "TEXT")
++
++    # Indeks untuk query per pengguna dan per tanggal (laporan, jurnal harian).
++    conn.execute("CREATE INDEX IF NOT EXISTS idx_daily_logs_user_date ON daily_logs (user_id, log_date)")
++    conn.execute("CREATE INDEX IF NOT EXISTS idx_custom_foods_user ON custom_foods (user_id)")
+     conn.commit()
+ 
+ 
+ def get_connection() -> sqlite3.Connection:
+-    conn = sqlite3.connect(DB_NAME)
++    path = db_path()
++    conn = sqlite3.connect(path)
+     conn.row_factory = sqlite3.Row
+-    _ensure_schema(conn)
++    conn.execute("PRAGMA foreign_keys = ON")
++    if path not in _schema_ready:
++        _ensure_schema(conn)
++        _schema_ready.add(path)
+     return conn
+ 
+ 
+ def init_db() -> None:
+     """Membuat seluruh tabel SQLite jika belum ada."""
+-    with get_connection() as conn:
+-        _ensure_schema(conn)
++    with get_connection():
++        pass
+ 
+ 
+ # ---------- Menu Kustom ----------
+@@ -299,6 +320,46 @@ def hapus_log_harian(log_id: int, user_id: int) -> bool:
+         return cursor.rowcount > 0
+ 
+ 
++def ambil_total_harian(user_id: int, tanggal_awal: str, tanggal_akhir: str) -> list[dict]:
++    """Total kalori & makronutrien per hari (agregasi SQL) untuk rentang tanggal inklusif."""
++    with get_connection() as conn:
++        rows = conn.execute(
++            """SELECT log_date,
++                      SUM(kalori)  AS kalori,
++                      SUM(karbo)   AS karbo,
++                      SUM(protein) AS protein,
++                      SUM(lemak)   AS lemak
++               FROM daily_logs
++               WHERE user_id = ? AND log_date BETWEEN ? AND ?
++               GROUP BY log_date
++               ORDER BY log_date""",
++            (user_id, tanggal_awal, tanggal_akhir),
++        ).fetchall()
++        return [dict(row) for row in rows]
++
++
++def ambil_tanggal_tercatat(user_id: int) -> set[str]:
++    """Semua tanggal yang memiliki setidaknya satu catatan (untuk menghitung streak)."""
++    with get_connection() as conn:
++        rows = conn.execute(
++            "SELECT DISTINCT log_date FROM daily_logs WHERE user_id = ? AND log_date IS NOT NULL",
++            (user_id,),
++        ).fetchall()
++        return {row["log_date"] for row in rows}
++
++
++def ambil_log_rentang(user_id: int, tanggal_awal: str, tanggal_akhir: str) -> list[dict]:
++    """Seluruh catatan jurnal pada rentang tanggal inklusif, terurut kronologis."""
++    with get_connection() as conn:
++        rows = conn.execute(
++            """SELECT * FROM daily_logs
++               WHERE user_id = ? AND log_date BETWEEN ? AND ?
++               ORDER BY log_date, id""",
++            (user_id, tanggal_awal, tanggal_akhir),
++        ).fetchall()
++        return [_format_daily_log(row) for row in rows]
++
++
+ def reset_log_harian(user_id: int, log_date: str) -> None:
+     with get_connection() as conn:
+         conn.execute(
+diff --git a/docs/ARSITEKTUR.md b/docs/ARSITEKTUR.md
+new file mode 100644
+index 0000000..fa680c7
+--- /dev/null
++++ b/docs/ARSITEKTUR.md
+@@ -0,0 +1,80 @@
++# Arsitektur NutriTrack
++
++## 1. Gambaran Umum
++
++```mermaid
++flowchart LR
++    B[Browser<br/>HTML + Tailwind + JavaScript] -- "fetch (JSON)" --> F[app.py<br/>Flask: routing, sesi, validasi]
++    F --> N[nutrition_logic.py<br/>IMT, TDEE, penukar DBMP]
++    F --> R[reports.py<br/>skor, streak, insight]
++    F --> D[database.py<br/>sqlite3]
++    D --> S[(nutritrack.db<br/>SQLite)]
++```
++
++Prinsip utama: **logika murni dipisahkan dari I/O.** `nutrition_logic.py` dan `reports.py` hanya menerima dan mengembalikan dict/angka (tanpa Flask, tanpa SQL), sehingga dapat diuji tanpa server atau database. `database.py` adalah satu-satunya modul yang menulis SQL. `app.py` hanya menyambungkan keduanya dan menangani HTTP.
++
++## 2. Skema Database
++
++```mermaid
++erDiagram
++    users ||--o| user_profiles : "1 profil"
++    users ||--o{ custom_foods : "menu kustom"
++    users ||--o{ daily_logs : "jurnal"
++    users {
++        int id PK
++        text email UK
++        text nama
++        text password_hash
++        timestamp last_login
++    }
++    user_profiles {
++        int user_id PK,FK
++        real bb
++        real tb
++        int usia
++        int target_kalori
++        int karbo_g
++        int protein_g
++        int lemak_g
++    }
++    custom_foods {
++        int id PK
++        int user_id
++        text nama
++        text kategori
++        real kalori
++    }
++    daily_logs {
++        int id PK
++        int user_id
++        text log_date
++        text nama
++        real kalori
++    }
++```
++
++Catatan: indeks `idx_daily_logs_user_date (user_id, log_date)` mempercepat jurnal harian dan laporan. Tabel lama dimigrasi aman lewat `_ensure_column` (menambah kolom bila belum ada).
++
++## 3. Alur Utama
++
++**Login & sesi.** `POST /api/login` memeriksa email, membandingkan hash dengan `check_password_hash`, lalu menyimpan `uid` di cookie sesi bertanda tangan (`HttpOnly`, `SameSite=Lax`). Bila email tidak ada, tetap diperiksa terhadap hash palsu agar waktu respons tidak membocorkan keberadaan akun. Lima kegagalan dalam 5 menit untuk pasangan (IP, email) memicu HTTP 429.
++
++**Mencatat makanan.** Frontend mengirim `POST /api/daily-logs` → server memvalidasi tiap angka (`_angka`) → `tambah_log_harian` menyisipkan baris → respons memuat entri berikut `id` → frontend memperbarui cincin kalori lalu menjadwalkan pembaruan laporan (debounce 400 ms).
++
++**Laporan.** `GET /api/reports` → `ambil_total_harian` menjalankan `SUM ... GROUP BY log_date` pada rentang 7/30 hari → `ringkas_laporan` mengisi hari kosong, memberi status tiap hari, menghitung skor, streak, distribusi makro, dan saran → frontend menggambar grafik batang SVG dari JSON tersebut (tanpa library grafik).
++
++## 4. Keputusan Desain
++
++| Keputusan | Alasan |
++|---|---|
++| Target gizi **dihitung ulang di server** saat profil disimpan | Klien tidak dipercaya; nilai tersimpan selalu konsisten dengan rumus. |
++| Validasi input berlapis (tipe, rentang, panjang, daftar nilai valid) | Mencegah data rusak dan error 500; semua kegagalan kembali sebagai 400 dengan pesan jelas. |
++| `SECRET_KEY` dari environment, bukan di kode | Repositori publik; kunci yang terlihat memungkinkan pemalsuan cookie sesi. |
++| Menu kustom & jurnal **wajib login** | Mencegah penulisan anonim ke data bersama. Pengguna tamu tetap bisa mencoba fitur; menu kustom tamu disimpan di `localStorage`. |
++| Sel CSV yang diawali `= + - @` diberi awalan `'` | Mencegah CSV/formula injection saat dibuka di Excel. |
++| Grafik SVG dibuat dengan JavaScript sendiri | Tanpa dependensi tambahan, ringan, dan aksesibel (`role="img"`, `<title>` pada tiap batang). |
++| SQLite | Tanpa server terpisah, cukup untuk skala tugas; akses terpusat di `database.py` memudahkan migrasi ke PostgreSQL. |
++
++## 5. Pengujian
++
++`python -m pytest -q` menjalankan tes untuk (a) rumus gizi dan penukar (nilai batas, input tidak valid), (b) ringkasan laporan (status harian, streak, hari kosong), dan (c) API ujung ke ujung dengan Flask test client dan database sementara per tes: registrasi, login dan pembatasan percobaan, otorisasi, isolasi data antar pengguna, CRUD, laporan, dan CSV. GitHub Actions menjalankan tes yang sama pada Python 3.10 dan 3.12 di setiap push.
+diff --git a/docs/NASKAH_VIDEO.md b/docs/NASKAH_VIDEO.md
+new file mode 100644
+index 0000000..36443fa
+--- /dev/null
++++ b/docs/NASKAH_VIDEO.md
+@@ -0,0 +1,35 @@
++# Naskah Video Demonstrasi (maks. 15 menit, target ±12 menit)
++
++Persiapan sebelum merekam:
++1. `python seed_demo.py --reset` lalu `python app.py` (agar laporan sudah berisi data).
++2. Siapkan satu akun baru untuk didaftarkan secara langsung di video.
++3. Buka editor dengan `app.py`, `database.py`, `nutrition_logic.py`, `reports.py` dan folder `tests/`.
++4. Bagi peran: **setiap anggota tampil**, karena rubrik menekankan setiap anggota memahami kodenya. Sesuaikan pembagian di bawah dengan kontribusi nyata di riwayat commit.
++
++| Waktu | Bagian | Isi | Pembicara |
++|---|---|---|---|
++| 0:00–0:45 | Pembuka | Nama proyek, anggota, satu kalimat tujuan. | A |
++| 0:45–2:45 | Latar belakang masalah | Tiga masalah: tidak tahu kebutuhan gizi, aplikasi tidak lokal, sulit menukar makanan. Sebutkan siapa penggunanya (mahasiswa, anak kos, orang yang diet). | A |
++| 2:45–4:30 | Demo 1: profil & kalkulator | Isi data tubuh → tampil IMT, BMR, TDEE, target makro. Ubah tujuan ke "turun BB" dan tunjukkan batas minimal 1.200 kkal. | B |
++| 4:30–6:00 | Demo 2: penukar pangan | Tukar nasi putih → kentang/ubi. Jelaskan kriteria karbo/protein/kalori dan kasus otomatis beralih ke kalori. | B |
++| 6:00–7:30 | Demo 3: akun & jurnal | Daftar akun, catat 2–3 makanan, tambah menu kustom, lihat cincin kalori berubah; tunjukkan data tetap ada setelah refresh dan logout-login. | C |
++| 7:30–9:00 | Demo 4: laporan | Masuk akun demo → bagian Laporan: 7 vs 30 hari, skor kepatuhan, streak, distribusi makro, saran. Unduh CSV dan buka di Excel. | C |
++| 9:00–11:30 | Arsitektur kode | Tampilkan diagram di `docs/ARSITEKTUR.md`. Jelaskan pemisahan logika murni vs I/O, lalu telusuri satu permintaan (mis. tambah jurnal) dari JavaScript → `app.py` → `database.py` → SQLite. | A, B, C bergantian |
++| 11:30–13:00 | Konsep baru di luar kelas | Flask & REST, SQLite + `GROUP BY`, hashing kata sandi, rate limiting, pytest + CI. Jalankan `pytest` langsung di layar. | A |
++| 13:00–14:00 | Tantangan & pelajaran | Contoh jujur: README awal salah menyebut React; SQLite di Vercel bersifat sementara; kunci rahasia tidak boleh di repo; bagaimana kalian memperbaikinya. | B |
++| 14:00–14:45 | Penutup | Dampak, keterbatasan (bukan alat medis), rencana lanjutan. | C |
++
++## Tips agar nilai video maksimal
++- Tampilkan **riwayat commit** (tab Insights/Contributors di GitHub) sebentar untuk membuktikan kontribusi semua anggota.
++- Jelaskan *mengapa*, bukan hanya *apa*: mengapa hash kata sandi, mengapa target dihitung di server, mengapa validasi berlapis.
++- Bila memakai bantuan AI/LLM, katakan terbuka bagian mana yang dibantu dan tunjukkan bahwa kalian bisa menjelaskan serta memodifikasinya.
++- Rekam layar minimal 1080p, suara jelas, dan cek durasi ≤ 15 menit sebelum unggah ke YouTube (setel *Unlisted* atau *Public* sesuai ketentuan).
++
++## Latihan pertanyaan pemahaman (tiap anggota harus bisa menjawab)
++1. Mengapa `login` tetap memanggil `check_password_hash` saat email tidak ditemukan?
++2. Apa beda `hitung_imt_dan_target` dan endpoint `/api/hitung-gizi`? Mengapa logikanya dipisah dari Flask?
++3. Bagaimana `GROUP BY log_date` bekerja, dan mengapa hari tanpa catatan diisi di `ringkas_laporan`, bukan di SQL?
++4. Apa itu `ON CONFLICT DO UPDATE` pada `simpan_profil_gizi`?
++5. Mengapa SQLite di Vercel tidak cocok untuk produksi, dan apa alternatifnya?
++6. Apa risiko CSV injection dan bagaimana `_netralkan_rumus` mencegahnya?
++7. Bagaimana streak dihitung dan mengapa hari ini yang kosong tidak langsung memutusnya?
+diff --git a/nutrition_logic.py b/nutrition_logic.py
+index fc61133..5814457 100644
+--- a/nutrition_logic.py
++++ b/nutrition_logic.py
+@@ -1,79 +1,156 @@
+-def hitung_imt_dan_target(usia: int, bb: float, tb: float, gender: str, aktivitas: float, tujuan: str) -> dict:
+-    """Menghitung IMT standar Kemenkes RI, BMR Mifflin-St Jeor, TDEE, dan target makro."""
+-    if not (15 <= usia <= 100 and 30 <= bb <= 250 and 120 <= tb <= 230):
+-        raise ValueError("Input di luar rentang valid (Usia 15-100, BB 30-250 kg, TB 120-230 cm).")
+-
+-    tb_meter = tb / 100.0
+-    imt = round(bb / (tb_meter ** 2), 1)
+-
+-    if imt < 17.0:
+-        kategori_imt = "Kurus Berat (< 17,0)"
+-    elif imt <= 18.4:
+-        kategori_imt = "Kurus Ringan (17,0 - 18,4)"
+-    elif imt <= 25.0:
+-        kategori_imt = "Normal (18,5 - 25,0)"
+-    elif imt <= 27.0:
+-        kategori_imt = "Gemuk Ringan (25,1 - 27,0)"
+-    else:
+-        kategori_imt = "Gemuk Berat / Obesitas (> 27,0)"
+-
+-    bmr = (10 * bb) + (6.25 * tb) - (5 * usia) + (5 if gender == "laki-laki" else -161)
+-    tdee = bmr * aktivitas
+-
+-    if tujuan == "turun_bb":
+-        target_kalori = max(1200.0, tdee - 500)
+-    elif tujuan == "naik_bb":
+-        target_kalori = tdee + 300
+-    else:
+-        target_kalori = tdee
+-
+-    return {
+-        "imt": imt,
+-        "kategori_imt": kategori_imt,
+-        "bmr": round(bmr),
+-        "tdee": round(tdee),
+-        "target_kalori": round(target_kalori),
+-        "karbo_g": round((target_kalori * 0.50) / 4),
+-        "protein_g": round((target_kalori * 0.20) / 4),
+-        "lemak_g": round((target_kalori * 0.30) / 9),
+-    }
+-
+-
+-def hitung_penukar_dbmp(f1: dict, f2: dict, multiplier: float, kriteria: str) -> dict:
+-    """Menghitung berat dan URT makanan pengganti (F2) yang setara dengan makanan asal (F1)."""
+-    w1 = f1["gram"] * multiplier
+-    cal1 = f1["kalori"] * multiplier
+-    carb1 = f1["karbo"] * multiplier
+-    prot1 = f1["protein"] * multiplier
+-    fat1 = f1["lemak"] * multiplier
+-
+-    kriteria_efektif = kriteria
+-    if kriteria == "karbo" and f2["karbo"] < 1.0:
+-        kriteria_efektif = "kalori"
+-    elif kriteria == "protein" and f2["protein"] < 1.0:
+-        kriteria_efektif = "kalori"
+-
+-    if kriteria_efektif == "karbo":
+-        w2 = w1 * (f1["karbo"] / f2["karbo"])
+-    elif kriteria_efektif == "protein":
+-        w2 = w1 * (f1["protein"] / f2["protein"])
+-    else:
+-        w2 = w1 * (f1["kalori"] / f2["kalori"])
+-
+-    rasio2 = w2 / f2["gram"]
+-    urt2_raw = rasio2 * f2["urtJumlah"]
+-    urt2_bulat = max(0.25, round(urt2_raw * 4) / 4)
+-
+-    return {
+-        "kriteria_digunakan": kriteria_efektif,
+-        "berat_asal": round(w1),
+-        "berat_pengganti": round(w2),
+-        "urt_pengganti": urt2_bulat,
+-        "asal": {"kalori": round(cal1), "karbo": round(carb1, 1), "protein": round(prot1, 1), "lemak": round(fat1, 1)},
+-        "pengganti": {
+-            "kalori": round(f2["kalori"] * rasio2),
+-            "karbo": round(f2["karbo"] * rasio2, 1),
+-            "protein": round(f2["protein"] * rasio2, 1),
+-            "lemak": round(f2["lemak"] * rasio2, 1),
+-        },
+-    }
++"""Logika perhitungan gizi NutriTrack (murni, tanpa Flask/SQLite agar mudah diuji).
++
++Rumus yang dipakai:
++- IMT dan kategorinya mengikuti klasifikasi Kemenkes RI (batas Asia-Pasifik).
++- BMR dengan persamaan Mifflin-St Jeor.
++- TDEE = BMR x faktor aktivitas.
++- Sistem Penukar Pangan (DBMP): menghitung berat makanan pengganti yang setara
++  dengan makanan asal berdasarkan kalori, karbohidrat, atau protein.
++"""
++
++from __future__ import annotations
++
++GENDER_VALID = ("laki-laki", "perempuan")
++TUJUAN_VALID = ("turun_bb", "pertahankan_bb", "naik_bb")
++KRITERIA_VALID = ("kalori", "karbo", "protein")
++
++AKTIVITAS_MIN, AKTIVITAS_MAX = 1.0, 2.5
++KALORI_MINIMAL_DIET = 1200.0   # batas bawah aman target kalori saat diet
++DEFISIT_TURUN_BB = 500.0       # kkal/hari (~0,5 kg per minggu)
++SURPLUS_NAIK_BB = 300.0        # kkal/hari
++
++# Porsi energi makronutrien: karbo 50%, protein 20%, lemak 30%.
++PORSI_KARBO, PORSI_PROTEIN, PORSI_LEMAK = 0.50, 0.20, 0.30
++KKAL_PER_GRAM_KARBO = 4
++KKAL_PER_GRAM_PROTEIN = 4
++KKAL_PER_GRAM_LEMAK = 9
++
++
++def kategori_imt(imt: float) -> str:
++    """Kategori status gizi berdasarkan IMT (klasifikasi Kemenkes RI)."""
++    if imt < 17.0:
++        return "Kurus Berat (< 17,0)"
++    if imt <= 18.4:
++        return "Kurus Ringan (17,0 - 18,4)"
++    if imt <= 25.0:
++        return "Normal (18,5 - 25,0)"
++    if imt <= 27.0:
++        return "Gemuk Ringan (25,1 - 27,0)"
++    return "Gemuk Berat / Obesitas (> 27,0)"
++
++
++def hitung_imt_dan_target(
++    usia: int, bb: float, tb: float, gender: str, aktivitas: float, tujuan: str
++) -> dict:
++    """Menghitung IMT, BMR, TDEE, target kalori, dan target makronutrien harian.
++
++    Raises:
++        ValueError: jika ada input di luar rentang atau bernilai tidak dikenal.
++    """
++    if not (15 <= usia <= 100 and 30 <= bb <= 250 and 120 <= tb <= 230):
++        raise ValueError("Input di luar rentang valid (Usia 15-100, BB 30-250 kg, TB 120-230 cm).")
++    if gender not in GENDER_VALID:
++        raise ValueError("Gender harus 'laki-laki' atau 'perempuan'.")
++    if tujuan not in TUJUAN_VALID:
++        raise ValueError("Tujuan harus salah satu dari: " + ", ".join(TUJUAN_VALID) + ".")
++    if not (AKTIVITAS_MIN <= aktivitas <= AKTIVITAS_MAX):
++        raise ValueError(f"Faktor aktivitas harus antara {AKTIVITAS_MIN} dan {AKTIVITAS_MAX}.")
++
++    tb_meter = tb / 100.0
++    imt = round(bb / (tb_meter ** 2), 1)
++
++    bmr = (10 * bb) + (6.25 * tb) - (5 * usia) + (5 if gender == "laki-laki" else -161)
++    tdee = bmr * aktivitas
++
++    if tujuan == "turun_bb":
++        target_kalori = max(KALORI_MINIMAL_DIET, tdee - DEFISIT_TURUN_BB)
++    elif tujuan == "naik_bb":
++        target_kalori = tdee + SURPLUS_NAIK_BB
++    else:
++        target_kalori = tdee
++
++    return {
++        "imt": imt,
++        "kategori_imt": kategori_imt(imt),
++        "bmr": round(bmr),
++        "tdee": round(tdee),
++        "target_kalori": round(target_kalori),
++        "karbo_g": round((target_kalori * PORSI_KARBO) / KKAL_PER_GRAM_KARBO),
++        "protein_g": round((target_kalori * PORSI_PROTEIN) / KKAL_PER_GRAM_PROTEIN),
++        "lemak_g": round((target_kalori * PORSI_LEMAK) / KKAL_PER_GRAM_LEMAK),
++    }
++
++
++_FIELD_WAJIB = ("gram", "kalori", "karbo", "protein", "lemak")
++
++
++def _wajib_angka_positif(makanan: dict, kunci: str, nama: str) -> float:
++    try:
++        nilai = float(makanan[kunci])
++    except (KeyError, TypeError, ValueError):
++        raise ValueError(f"Data {nama} tidak lengkap: field '{kunci}' wajib berupa angka.") from None
++    if nilai < 0:
++        raise ValueError(f"Data {nama} tidak valid: '{kunci}' tidak boleh negatif.")
++    return nilai
++
++
++def hitung_penukar_dbmp(f1: dict, f2: dict, multiplier: float, kriteria: str) -> dict:
++    """Menghitung berat dan URT makanan pengganti (F2) yang setara dengan makanan asal (F1).
++
++    Jika kandungan karbo/protein makanan pengganti nyaris nol (< 1 g per takaran),
++    kriteria otomatis dialihkan ke kalori agar hasil tidak melonjak tak wajar.
++    """
++    if kriteria not in KRITERIA_VALID:
++        raise ValueError("Kriteria harus salah satu dari: " + ", ".join(KRITERIA_VALID) + ".")
++    if not 0 < multiplier <= 100:
++        raise ValueError("Pengali porsi harus lebih dari 0 dan maksimal 100.")
++
++    f1 = {k: _wajib_angka_positif(f1, k, "makanan asal") for k in _FIELD_WAJIB}
++    f2 = {k: _wajib_angka_positif(f2, k, "makanan pengganti") for k in _FIELD_WAJIB + ("urtJumlah",)}
++    if f2["gram"] == 0:
++        raise ValueError("Berat takaran makanan pengganti harus lebih dari 0.")
++
++    w1 = f1["gram"] * multiplier
++    cal1 = f1["kalori"] * multiplier
++    carb1 = f1["karbo"] * multiplier
++    prot1 = f1["protein"] * multiplier
++    fat1 = f1["lemak"] * multiplier
++
++    kriteria_efektif = kriteria
++    if kriteria == "karbo" and f2["karbo"] < 1.0:
++        kriteria_efektif = "kalori"
++    elif kriteria == "protein" and f2["protein"] < 1.0:
++        kriteria_efektif = "kalori"
++
++    if f2[kriteria_efektif] <= 0:
++        raise ValueError("Makanan pengganti tidak memiliki kandungan untuk kriteria yang dipilih.")
++
++    if kriteria_efektif == "karbo":
++        w2 = w1 * (f1["karbo"] / f2["karbo"])
++    elif kriteria_efektif == "protein":
++        w2 = w1 * (f1["protein"] / f2["protein"])
++    else:
++        w2 = w1 * (f1["kalori"] / f2["kalori"])
++
++    rasio2 = w2 / f2["gram"]
++    urt2_raw = rasio2 * f2["urtJumlah"]
++    urt2_bulat = max(0.25, round(urt2_raw * 4) / 4)
++
++    return {
++        "kriteria_digunakan": kriteria_efektif,
++        "berat_asal": round(w1),
++        "berat_pengganti": round(w2),
++        "urt_pengganti": urt2_bulat,
++        "asal": {
++            "kalori": round(cal1),
++            "karbo": round(carb1, 1),
++            "protein": round(prot1, 1),
++            "lemak": round(fat1, 1),
++        },
++        "pengganti": {
++            "kalori": round(f2["kalori"] * rasio2),
++            "karbo": round(f2["karbo"] * rasio2, 1),
++            "protein": round(f2["protein"] * rasio2, 1),
++            "lemak": round(f2["lemak"] * rasio2, 1),
++        },
++    }
+diff --git a/reports.py b/reports.py
+new file mode 100644
+index 0000000..806b644
+--- /dev/null
++++ b/reports.py
+@@ -0,0 +1,200 @@
++"""Ringkasan laporan asupan gizi mingguan/bulanan (logika murni, tanpa Flask/SQLite).
++
++Input berupa total harian hasil agregasi SQL; output berupa struktur data siap
++ditampilkan frontend: deret harian, rata-rata, skor kepatuhan, distribusi
++makronutrien, streak pencatatan, dan insight berbasis aturan.
++"""
++
++from __future__ import annotations
++
++from datetime import date, timedelta
++
++PERIODE_HARI = {"weekly": 7, "monthly": 30}
++
++# Batas toleransi terhadap target kalori harian (90%-110% dianggap sesuai target).
++BATAS_KURANG = 0.90
++BATAS_LEBIH = 1.10
++
++KKAL_PER_GRAM = {"karbo": 4, "protein": 4, "lemak": 9}
++
++
++def rentang_tanggal(periode: str, akhir: date) -> tuple[date, date]:
++    """Mengembalikan (tanggal_awal, tanggal_akhir) inklusif untuk periode tertentu."""
++    if periode not in PERIODE_HARI:
++        raise ValueError("Periode harus 'weekly' atau 'monthly'.")
++    return akhir - timedelta(days=PERIODE_HARI[periode] - 1), akhir
++
++
++def status_harian(kalori: float, target_kalori: float | None) -> str:
++    """Status satu hari: belum_dicatat | kurang | sesuai | lebih | tanpa_target."""
++    if kalori <= 0:
++        return "belum_dicatat"
++    if not target_kalori:
++        return "tanpa_target"
++    rasio = kalori / target_kalori
++    if rasio < BATAS_KURANG:
++        return "kurang"
++    if rasio > BATAS_LEBIH:
++        return "lebih"
++    return "sesuai"
++
++
++def distribusi_makro(karbo_g: float, protein_g: float, lemak_g: float) -> dict:
++    """Persentase energi dari karbohidrat, protein, dan lemak (total = 100%)."""
++    energi = {
++        "karbo": karbo_g * KKAL_PER_GRAM["karbo"],
++        "protein": protein_g * KKAL_PER_GRAM["protein"],
++        "lemak": lemak_g * KKAL_PER_GRAM["lemak"],
++    }
++    total = sum(energi.values())
++    if total <= 0:
++        return {"karbo": 0.0, "protein": 0.0, "lemak": 0.0}
++    return {k: round(v / total * 100, 1) for k, v in energi.items()}
++
++
++def hitung_streak(tanggal_tercatat: set[str], akhir: date) -> int:
++    """Jumlah hari berturut-turut yang ada catatannya, dihitung mundur dari `akhir`.
++
++    Jika hari ini belum dicatat, hitungan dimulai dari kemarin supaya streak
++    tidak langsung putus sebelum hari berakhir.
++    """
++    hari = akhir
++    if hari.isoformat() not in tanggal_tercatat:
++        hari -= timedelta(days=1)
++    streak = 0
++    while hari.isoformat() in tanggal_tercatat:
++        streak += 1
++        hari -= timedelta(days=1)
++    return streak
++
++
++def buat_insight(ringkasan: dict) -> list[str]:
++    """Saran singkat berbasis aturan dari ringkasan periode."""
++    saran: list[str] = []
++    hari_tercatat = ringkasan["hari_tercatat"]
++    if hari_tercatat == 0:
++        return ["Belum ada catatan pada periode ini. Mulai catat makanan hari ini untuk melihat laporan."]
++
++    if hari_tercatat < ringkasan["jumlah_hari"] / 2:
++        saran.append("Pencatatan masih kurang dari separuh periode; catat lebih konsisten agar laporan akurat.")
++
++    target = ringkasan["target_kalori"]
++    rata = ringkasan["rata_kalori"]
++    if target:
++        selisih = rata - target
++        if selisih > target * (BATAS_LEBIH - 1):
++            saran.append(f"Rata-rata asupan {round(selisih)} kkal di atas target. Kurangi porsi atau camilan manis.")
++        elif selisih < -target * (1 - BATAS_KURANG):
++            saran.append(f"Rata-rata asupan {round(-selisih)} kkal di bawah target. Tambahkan porsi makanan bergizi.")
++        else:
++            saran.append("Rata-rata asupan kalori sudah sesuai target. Pertahankan!")
++    else:
++        saran.append("Isi profil gizi agar asupan dapat dibandingkan dengan target kalori pribadi.")
++
++    makro = ringkasan["distribusi_makro"]
++    if makro["protein"] < 15:
++        saran.append("Porsi protein relatif rendah (<15% energi). Coba tambah tempe, tahu, telur, atau ikan.")
++    if makro["lemak"] > 35:
++        saran.append("Porsi lemak tinggi (>35% energi). Kurangi gorengan dan santan berlebih.")
++    if makro["karbo"] > 65:
++        saran.append("Porsi karbohidrat dominan (>65% energi). Seimbangkan dengan lauk dan sayuran.")
++
++    if ringkasan["streak"] >= 7:
++        saran.append(f"Hebat! Anda mencatat {ringkasan['streak']} hari berturut-turut.")
++    return saran
++
++
++def ringkas_laporan(
++    baris_harian: list[dict],
++    periode: str,
++    akhir: date,
++    target_kalori: float | None = None,
++    tanggal_semua_catatan: set[str] | None = None,
++) -> dict:
++    """Menyusun laporan lengkap untuk satu periode.
++
++    Args:
++        baris_harian: total per hari, tiap item berisi log_date (YYYY-MM-DD),
++            kalori, karbo, protein, lemak.
++        periode: 'weekly' atau 'monthly'.
++        akhir: tanggal terakhir periode (biasanya hari ini).
++        target_kalori: target kalori harian pengguna (opsional).
++        tanggal_semua_catatan: seluruh tanggal yang punya catatan, untuk streak
++            yang bisa melampaui periode.
++    """
++    awal, akhir = rentang_tanggal(periode, akhir)
++    per_tanggal = {b["log_date"]: b for b in baris_harian}
++
++    hari_list = []
++    hari = awal
++    while hari <= akhir:
++        key = hari.isoformat()
++        b = per_tanggal.get(key)
++        kalori = float(b["kalori"]) if b else 0.0
++        hari_list.append(
++            {
++                "tanggal": key,
++                "kalori": round(kalori),
++                "karbo": round(float(b["karbo"]), 1) if b else 0.0,
++                "protein": round(float(b["protein"]), 1) if b else 0.0,
++                "lemak": round(float(b["lemak"]), 1) if b else 0.0,
++                "status": status_harian(kalori, target_kalori),
++            }
++        )
++        hari += timedelta(days=1)
++
++    tercatat = [h for h in hari_list if h["kalori"] > 0]
++    jumlah_tercatat = len(tercatat)
++    total_kalori = sum(h["kalori"] for h in tercatat)
++    total_karbo = sum(h["karbo"] for h in tercatat)
++    total_protein = sum(h["protein"] for h in tercatat)
++    total_lemak = sum(h["lemak"] for h in tercatat)
++
++    hari_sesuai = sum(1 for h in tercatat if h["status"] == "sesuai")
++    skor = round(hari_sesuai / jumlah_tercatat * 100) if (jumlah_tercatat and target_kalori) else None
++
++    sumber_streak = tanggal_semua_catatan if tanggal_semua_catatan is not None else {h["tanggal"] for h in tercatat}
++
++    ringkasan = {
++        "periode": periode,
++        "tanggal_awal": awal.isoformat(),
++        "tanggal_akhir": akhir.isoformat(),
++        "jumlah_hari": len(hari_list),
++        "hari_tercatat": jumlah_tercatat,
++        "target_kalori": round(target_kalori) if target_kalori else None,
++        "total_kalori": round(total_kalori),
++        "rata_kalori": round(total_kalori / jumlah_tercatat) if jumlah_tercatat else 0,
++        "rata_protein": round(total_protein / jumlah_tercatat, 1) if jumlah_tercatat else 0.0,
++        "hari_sesuai_target": hari_sesuai,
++        "skor_kepatuhan": skor,
++        "distribusi_makro": distribusi_makro(total_karbo, total_protein, total_lemak),
++        "streak": hitung_streak(sumber_streak, akhir),
++        "hari": hari_list,
++    }
++    ringkasan["insight"] = buat_insight(ringkasan)
++    return ringkasan
++
++
++def ke_csv_baris(log_rows: list[dict]) -> list[list]:
++    """Mengubah catatan jurnal menjadi baris CSV (dengan header)."""
++    header = ["tanggal", "makanan", "porsi", "satuan", "kalori_kkal", "karbo_g", "protein_g", "lemak_g"]
++    isi = [
++        [
++            r["logDate"],
++            _netralkan_rumus(r["nama"]),
++            r["urtJumlah"],
++            _netralkan_rumus(r["urtSatuan"]),
++            r["kalori"],
++            r["karbo"],
++            r["protein"],
++            r["lemak"],
++        ]
++        for r in log_rows
++    ]
++    return [header, *isi]
++
++
++def _netralkan_rumus(teks: str) -> str:
++    """Mencegah CSV injection: sel yang diawali = + - @ dianggap rumus oleh Excel."""
++    teks = str(teks)
++    return "'" + teks if teks[:1] in ("=", "+", "-", "@", "\t", "\r") else teks
+diff --git a/requirements-dev.txt b/requirements-dev.txt
+new file mode 100644
+index 0000000..a266747
+--- /dev/null
++++ b/requirements-dev.txt
+@@ -0,0 +1,2 @@
++-r requirements.txt
++pytest>=8.0
+diff --git a/requirements.txt b/requirements.txt
+index a993b8d..95fef4e 100644
+--- a/requirements.txt
++++ b/requirements.txt
+@@ -1 +1 @@
+-Flask==3.0.3
+\ No newline at end of file
++Flask==3.0.3
+diff --git a/seed_demo.py b/seed_demo.py
+new file mode 100644
+index 0000000..a01d8a8
+--- /dev/null
++++ b/seed_demo.py
+@@ -0,0 +1,104 @@
++"""Mengisi database dengan akun demo + jurnal 30 hari agar laporan langsung terlihat.
++
++Pemakaian:
++    python seed_demo.py                 # akun demo@nutritrack.id / demo12345
++    python seed_demo.py --reset         # hapus akun demo lama lalu buat ulang
++
++Data dibangkitkan acak tetapi deterministik (seed tetap) supaya demo bisa diulang.
++"""
++
++from __future__ import annotations
++
++import argparse
++import random
++from datetime import date, timedelta
++
++from werkzeug.security import generate_password_hash
++
++from database import (
++    buat_pengguna,
++    ambil_pengguna_by_email,
++    get_connection,
++    init_db,
++    simpan_profil_gizi,
++    tambah_log_harian,
++)
++from nutrition_logic import hitung_imt_dan_target
++
++HARI_LUPA = {9, 17, 24}  # n hari lalu yang tidak dicatat
++EMAIL, PASSWORD, NAMA = "demo@nutritrack.id", "demo12345", "Mahasiswa Demo"
++
++# (nama, porsi, satuan, kalori, karbo, protein, lemak)
++MENU = {
++    "sarapan": [
++        ("Nasi Uduk + Telur Dadar", 1, "piring", 580, 72, 18, 24),
++        ("Bubur Ayam", 1, "mangkuk", 440, 62, 16, 14),
++        ("Roti Gandum + Telur Rebus", 2, "lembar", 350, 45, 16, 12),
++    ],
++    "siang": [
++        ("Nasi Putih + Ayam Goreng + Sayur Asem", 1, "porsi", 790, 95, 35, 30),
++        ("Gado-gado + Lontong", 1, "porsi", 630, 75, 20, 28),
++        ("Nasi + Tempe Orek + Capcay", 1, "porsi", 650, 90, 22, 22),
++    ],
++    "malam": [
++        ("Nasi + Ikan Bakar + Lalapan", 1, "porsi", 575, 70, 38, 16),
++        ("Mie Goreng", 1, "piring", 675, 85, 16, 30),
++        ("Soto Ayam + Nasi", 1, "mangkuk", 530, 68, 28, 16),
++    ],
++    "camilan": [
++        ("Pisang", 1, "buah", 110, 27, 1, 0),
++        ("Es Teh Manis", 1, "gelas", 90, 22, 0, 0),
++        ("Gorengan (Bakwan)", 2, "buah", 235, 24, 3, 14),
++        ("Kopi Susu Gula Aren", 1, "gelas", 190, 28, 4, 7),
++    ],
++}
++
++
++def main() -> None:
++    parser = argparse.ArgumentParser(description="Isi data demo NutriTrack")
++    parser.add_argument("--reset", action="store_true", help="hapus akun demo yang sudah ada")
++    args = parser.parse_args()
++
++    init_db()
++    if args.reset:
++        with get_connection() as conn:
++            row = conn.execute("SELECT id FROM users WHERE email = ?", (EMAIL,)).fetchone()
++            if row:
++                for tabel in ("daily_logs", "custom_foods", "user_profiles"):
++                    conn.execute(f"DELETE FROM {tabel} WHERE user_id = ?", (row["id"],))
++                conn.execute("DELETE FROM users WHERE id = ?", (row["id"],))
++                conn.commit()
++
++    user = ambil_pengguna_by_email(EMAIL) or buat_pengguna(EMAIL, NAMA, generate_password_hash(PASSWORD))
++    if user is None:
++        raise SystemExit("Gagal membuat akun demo.")
++
++    profil = dict(usia=20, bb=62, tb=168, gender="perempuan", aktivitas=1.55, tujuan="pertahankan_bb")
++    simpan_profil_gizi(
++        user["id"],
++        {"nama_panggilan": "Demo", "fokus": "Jurnal Nutrisi Harian (URT)", **profil, **hitung_imt_dan_target(**profil)},
++    )
++
++    rng = random.Random(2026)
++    hari_ini = date.today()
++    jumlah = 0
++    for mundur in range(29, -1, -1):
++        tanggal = (hari_ini - timedelta(days=mundur)).isoformat()
++        if mundur in HARI_LUPA:  # beberapa hari sengaja kosong agar grafik realistis
++            continue
++        waktu = ["sarapan", "siang", "malam"] + ["camilan"] * rng.choice([1, 1, 2, 2, 2])
++        for sesi in waktu:
++            nama, porsi, satuan, kal, karbo, prot, lemak = rng.choice(MENU[sesi])
++            tambah_log_harian(
++                user["id"],
++                {"nama": nama, "urtJumlah": porsi, "urtSatuan": satuan, "kalori": kal,
++                 "karbo": karbo, "protein": prot, "lemak": lemak},
++                tanggal,
++            )
++            jumlah += 1
++
++    print(f"Selesai: {jumlah} catatan untuk {EMAIL} (kata sandi: {PASSWORD}).")
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/templates/index.html b/templates/index.html
+index f29260a..2b9a3bb 100644
+--- a/templates/index.html
++++ b/templates/index.html
+@@ -188,6 +188,7 @@
+           <a href="#fitur-utama" class="nav-link-animated hover:text-blue-600 transition-colors whitespace-nowrap">Fitur Utama</a>
+           <a href="#simulasi-penukar" class="nav-link-animated hover:text-blue-600 transition-colors whitespace-nowrap">Simulasi Penukar</a>
+           <a href="#database-pangan" class="nav-link-animated hover:text-blue-600 transition-colors whitespace-nowrap">Database Pangan</a>
++          <a href="#laporan" class="nav-link-animated hover:text-blue-600 transition-colors whitespace-nowrap">Laporan</a>
+           <a href="#untuk-siapa" class="nav-link-animated hover:text-blue-600 transition-colors whitespace-nowrap">Untuk Siapa</a>
+           <a href="#faq" class="nav-link-animated hover:text-blue-600 transition-colors whitespace-nowrap">FAQ</a>
+         </nav>
+@@ -216,6 +217,7 @@
+       <a href="#fitur-utama" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-700">Fitur Utama</a>
+       <a href="#simulasi-penukar" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-700">Simulasi Penukar</a>
+       <a href="#database-pangan" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-700">Database Pangan</a>
++      <a href="#laporan" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-700">Laporan</a>
+       <a href="#untuk-siapa" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-700">Untuk Siapa</a>
+       <a href="#faq" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-700">FAQ</a>
+       <div class="pt-2 flex flex-col gap-2">
+@@ -1055,6 +1057,69 @@
+       </div>
+     </section>
+ 
++    <!-- ==================== LAPORAN MINGGUAN / BULANAN ==================== -->
++    <section id="laporan" class="py-16 md:py-24">
++      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
++        <div class="max-w-3xl mb-8">
++          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold border border-blue-200 mb-4">
++            <i data-lucide="bar-chart-3" class="w-3.5 h-3.5"></i> Laporan &amp; Analitik
++          </span>
++          <h2 class="font-display font-extrabold text-3xl md:text-4xl text-slate-900 tracking-tight mb-3">Pantau Kepatuhan Asupan Anda</h2>
++          <p class="text-slate-600 leading-relaxed">
++            Lihat asupan kalori harian dibandingkan target pribadi, distribusi makronutrien, serta saran otomatis. Data dihitung langsung dari jurnal yang tersimpan di akun Anda.
++          </p>
++        </div>
++
++        <!-- Tampilan tamu -->
++        <div id="report-guest" class="card-nutri p-8 text-center shadow-card">
++          <p class="font-display font-bold text-lg text-slate-900 mb-1">Masuk untuk melihat laporan</p>
++          <p class="text-sm text-slate-600 mb-4">Laporan dibuat dari jurnal makanan harian yang tersimpan di akun Anda.</p>
++          <button type="button" onclick="openAuthModal('login')" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-red-600 text-white text-sm font-bold shadow-sm">Masuk / Daftar</button>
++        </div>
++
++        <!-- Tampilan pengguna masuk -->
++        <div id="report-body" class="hidden space-y-5">
++          <div class="flex flex-wrap items-center justify-between gap-3">
++            <div class="inline-flex rounded-xl border border-slate-200 bg-white p-1" role="tablist" aria-label="Periode laporan">
++              <button type="button" id="report-btn-weekly" onclick="setReportPeriod('weekly')" role="tab" aria-selected="true" class="px-4 py-2 rounded-lg text-sm font-bold transition-colors">7 Hari</button>
++              <button type="button" id="report-btn-monthly" onclick="setReportPeriod('monthly')" role="tab" aria-selected="false" class="px-4 py-2 rounded-lg text-sm font-bold transition-colors">30 Hari</button>
++            </div>
++            <button type="button" onclick="downloadReportCsv()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-slate-200 hover:border-blue-400 text-sm font-semibold text-slate-700 transition-colors">
++              <i data-lucide="download" class="w-4 h-4"></i> Unduh CSV
++            </button>
++          </div>
++
++          <p id="report-error" role="alert" class="hidden text-sm font-semibold text-red-700 bg-red-50 border border-red-200 rounded-lg px-3 py-2"></p>
++
++          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
++            <div class="card-nutri p-5 shadow-card"><p class="text-xs font-semibold text-slate-500">Rata-rata kalori / hari</p><p id="report-avg" class="font-display font-extrabold text-2xl text-slate-900 mt-1">–</p><p id="report-avg-sub" class="text-xs text-slate-500 mt-0.5"></p></div>
++            <div class="card-nutri p-5 shadow-card"><p class="text-xs font-semibold text-slate-500">Hari tercatat</p><p id="report-days" class="font-display font-extrabold text-2xl text-slate-900 mt-1">–</p><p id="report-days-sub" class="text-xs text-slate-500 mt-0.5"></p></div>
++            <div class="card-nutri p-5 shadow-card"><p class="text-xs font-semibold text-slate-500">Skor kepatuhan</p><p id="report-score" class="font-display font-extrabold text-2xl text-blue-600 mt-1">–</p><p class="text-xs text-slate-500 mt-0.5">Hari dengan kalori 90–110% target</p></div>
++            <div class="card-nutri p-5 shadow-card"><p class="text-xs font-semibold text-slate-500">Streak pencatatan</p><p id="report-streak" class="font-display font-extrabold text-2xl text-slate-900 mt-1">–</p><p class="text-xs text-slate-500 mt-0.5">Hari berturut-turut</p></div>
++          </div>
++
++          <div class="card-nutri p-5 sm:p-6 shadow-card">
++            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
++              <h3 class="font-display font-bold text-base text-slate-900">Asupan kalori harian vs target</h3>
++              <div id="report-legend" class="flex flex-wrap gap-x-4 gap-y-1 text-[11px] font-medium text-slate-600"></div>
++            </div>
++            <div id="report-chart" class="w-full overflow-x-auto"></div>
++          </div>
++
++          <div class="grid lg:grid-cols-2 gap-5">
++            <div class="card-nutri p-5 sm:p-6 shadow-card">
++              <h3 class="font-display font-bold text-base text-slate-900 mb-3">Distribusi makronutrien (% energi)</h3>
++              <div id="report-macro"></div>
++            </div>
++            <div class="card-nutri p-5 sm:p-6 shadow-card">
++              <h3 class="font-display font-bold text-base text-slate-900 mb-3">Saran untuk Anda</h3>
++              <ul id="report-insight" class="space-y-2 text-sm text-slate-700 list-disc pl-5"></ul>
++            </div>
++          </div>
++        </div>
++      </div>
++    </section>
++
+     <!-- ==================== 7. TARGET PERSONAS SECTION ==================== -->
+     <section id="untuk-siapa" class="py-16 md:py-24 bg-white/75 backdrop-blur-md border-y border-slate-200/80 relative overflow-hidden">
+       <div class="pointer-events-none absolute -top-16 right-1/4 w-72 h-72 rounded-full bg-red-300/15 blur-3xl"></div>
+@@ -1777,6 +1842,7 @@
+       }
+ 
+       updateHeroCalorieRing(true);
++      scheduleReportRefresh();
+       if (scrollToRing) {
+         const ringEl = document.getElementById('hero-ring-wrapper');
+         if (ringEl) ringEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+@@ -1795,6 +1861,7 @@
+       }
+       heroExtraEntries.splice(index, 1);
+       updateHeroCalorieRing(true);
++      scheduleReportRefresh();
+     }
+ 
+     async function resetHeroJournal() {
+@@ -1812,6 +1879,7 @@
+       } else {
+         updateHeroCalorieRing(true);
+       }
++      scheduleReportRefresh();
+       showToast('Catatan jurnal hari ini telah direset.');
+     }
+ 
+@@ -2515,6 +2583,7 @@
+     }
+ 
+     function applyUserProfile(profile) {
++      scheduleReportRefresh();
+       if (!profile) return;
+       userProfile = profile;
+       heroTargetKkal = Number(profile.target_kalori) || 2000;
+@@ -2710,6 +2779,7 @@
+         mobile.innerHTML = `
+           <button type="button" onclick="closeMobileMenu(); openAuthModal('login');" class="w-full px-4 py-3 text-sm font-semibold text-center text-blue-700 bg-white border border-blue-200 hover:bg-blue-50 rounded-xl">Masuk</button>`;
+         updateHeroCalorieRing(false);
++        loadReport();
+         return;
+       }
+ 
+@@ -2749,6 +2819,7 @@
+         heroTargetMacros = { carb: 250, prot: 100, fat: 67 };
+         updateHeroCalorieRing(true);
+       }
++      loadReport();
+     }
+ 
+     async function loadAuthStatus() {
+@@ -2777,6 +2848,7 @@
+       filterFoodDatabase();
+       refreshHeroSnackPreview();
+       loadAuthStatus();
++      setReportPeriod('weekly');
+ 
+       document.querySelectorAll('.faq-icon')[0].style.transform = 'rotate(180deg)';
+ 
+@@ -2812,6 +2884,150 @@
+         });
+       }
+     });
++
++    // ==================== LAPORAN MINGGUAN / BULANAN ====================
++    let reportPeriod = 'weekly';
++    let reportTimer = null;
++
++    const REPORT_STATUS = {
++      sesuai: { warna: '#059669', label: 'Sesuai target' },
++      kurang: { warna: '#D97706', label: 'Di bawah target' },
++      lebih: { warna: '#DC2626', label: 'Di atas target' },
++      tanpa_target: { warna: '#2563EB', label: 'Tercatat' },
++      belum_dicatat: { warna: '#E2E8F0', label: 'Belum dicatat' },
++    };
++    const REPORT_MACRO = [
++      { key: 'karbo', label: 'Karbohidrat', warna: '#F59E0B' },
++      { key: 'protein', label: 'Protein', warna: '#2563EB' },
++      { key: 'lemak', label: 'Lemak', warna: '#8B5CF6' },
++    ];
++
++    function setReportPeriod(period) {
++      reportPeriod = period;
++      ['weekly', 'monthly'].forEach((p) => {
++        const btn = document.getElementById(`report-btn-${p}`);
++        if (!btn) return;
++        const aktif = p === period;
++        btn.setAttribute('aria-selected', String(aktif));
++        btn.className = 'px-4 py-2 rounded-lg text-sm font-bold transition-colors ' +
++          (aktif ? 'bg-blue-600 text-white' : 'text-slate-600 hover:bg-slate-100');
++      });
++      loadReport();
++    }
++
++    // Debounce: jurnal bisa berubah beruntun (tambah/hapus/ubah profil).
++    function scheduleReportRefresh() {
++      clearTimeout(reportTimer);
++      reportTimer = setTimeout(loadReport, 400);
++    }
++
++    async function loadReport() {
++      const guest = document.getElementById('report-guest');
++      const body = document.getElementById('report-body');
++      const errEl = document.getElementById('report-error');
++      if (!guest || !body) return;
++
++      if (!currentUser) {
++        guest.classList.remove('hidden');
++        body.classList.add('hidden');
++        return;
++      }
++      guest.classList.add('hidden');
++      body.classList.remove('hidden');
++      errEl.classList.add('hidden');
++
++      try {
++        const res = await fetch(
++          `/api/reports?period=${reportPeriod}&end=${encodeURIComponent(getLocalDateStr())}`,
++          { credentials: 'same-origin' }
++        );
++        const data = await res.json().catch(() => ({}));
++        if (!res.ok || !data.report) throw new Error(data.error || data.message || 'Gagal memuat laporan.');
++        renderReport(data.report);
++      } catch (err) {
++        errEl.textContent = err.message || 'Tidak dapat terhubung ke server.';
++        errEl.classList.remove('hidden');
++      }
++    }
++
++    function renderReport(r) {
++      const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
++      setText('report-avg', r.hari_tercatat ? `${fmtInt(r.rata_kalori)} kkal` : '–');
++      setText('report-avg-sub', r.target_kalori ? `Target ${fmtInt(r.target_kalori)} kkal` : 'Belum ada target (isi profil gizi)');
++      setText('report-days', `${r.hari_tercatat} / ${r.jumlah_hari}`);
++      setText('report-days-sub', `${r.tanggal_awal} s/d ${r.tanggal_akhir}`);
++      setText('report-score', r.skor_kepatuhan === null ? '–' : `${r.skor_kepatuhan}%`);
++      setText('report-streak', `${r.streak} hari`);
++
++      renderReportChart(r);
++      renderReportMacro(r.distribusi_makro, r.hari_tercatat > 0);
++
++      const list = document.getElementById('report-insight');
++      list.innerHTML = (r.insight || []).map((t) => `<li>${escapeHtml(t)}</li>`).join('');
++    }
++
++    function renderReportChart(r) {
++      const W = 720, H = 280, padL = 44, padR = 12, padT = 16, padB = 34;
++      const innerW = W - padL - padR, innerH = H - padT - padB;
++      const hari = r.hari;
++      const maxKal = Math.max(100, r.target_kalori ? r.target_kalori * 1.25 : 0, ...hari.map((h) => h.kalori));
++      const yMax = Math.ceil(maxKal / 500) * 500;
++      const slot = innerW / hari.length;
++      const barW = Math.max(3, slot * 0.7);
++      const y = (v) => padT + innerH - (v / yMax) * innerH;
++      const labelEvery = hari.length > 10 ? 5 : 1;
++
++      let svg = `<svg viewBox="0 0 ${W} ${H}" class="w-full min-w-[520px]" role="img" aria-label="Grafik batang asupan kalori harian dibandingkan target">`;
++      for (let t = 0; t <= 4; t++) {
++        const v = (yMax / 4) * t;
++        svg += `<line x1="${padL}" x2="${W - padR}" y1="${y(v)}" y2="${y(v)}" stroke="#E2E8F0" stroke-width="1"/>` +
++               `<text x="${padL - 6}" y="${y(v) + 4}" text-anchor="end" font-size="10" fill="#64748B">${fmtInt(v)}</text>`;
++      }
++      hari.forEach((h, i) => {
++        const x = padL + slot * i + (slot - barW) / 2;
++        const tinggi = Math.max(h.kalori > 0 ? 2 : 0, innerH - (y(h.kalori) - padT));
++        const st = REPORT_STATUS[h.status] || REPORT_STATUS.tanpa_target;
++        const [, bln, tgl] = h.tanggal.split('-');
++        svg += `<rect x="${x.toFixed(1)}" y="${(padT + innerH - tinggi).toFixed(1)}" width="${barW.toFixed(1)}" height="${tinggi.toFixed(1)}" rx="2" fill="${st.warna}">` +
++               `<title>${tgl}/${bln}: ${fmtInt(h.kalori)} kkal (${st.label})</title></rect>`;
++        if (i % labelEvery === 0 || i === hari.length - 1) {
++          svg += `<text x="${(x + barW / 2).toFixed(1)}" y="${H - 14}" text-anchor="middle" font-size="10" fill="#64748B">${tgl}/${bln}</text>`;
++        }
++      });
++      if (r.target_kalori) {
++        svg += `<line x1="${padL}" x2="${W - padR}" y1="${y(r.target_kalori)}" y2="${y(r.target_kalori)}" stroke="#0F172A" stroke-width="1.5" stroke-dasharray="6 4"><title>Target ${fmtInt(r.target_kalori)} kkal</title></line>`;
++      }
++      svg += '</svg>';
++      document.getElementById('report-chart').innerHTML = svg;
++
++      const dipakai = new Set(hari.map((h) => h.status));
++      const legendaTarget = r.target_kalori
++        ? `<span class="inline-flex items-center gap-1.5"><svg width="18" height="4" aria-hidden="true"><line x1="0" x2="18" y1="2" y2="2" stroke="#0F172A" stroke-width="1.5" stroke-dasharray="4 3"/></svg>Target ${fmtInt(r.target_kalori)} kkal</span>`
++        : '';
++      document.getElementById('report-legend').innerHTML = Object.entries(REPORT_STATUS)
++        .filter(([k]) => dipakai.has(k))
++        .map(([, s]) => `<span class="inline-flex items-center gap-1.5"><span class="inline-block w-2.5 h-2.5 rounded-sm" style="background:${s.warna}"></span>${s.label}</span>`)
++        .join('') + legendaTarget;
++    }
++
++    function renderReportMacro(dist, adaData) {
++      const el = document.getElementById('report-macro');
++      if (!adaData) {
++        el.innerHTML = '<p class="text-sm text-slate-500">Belum ada data makronutrien pada periode ini.</p>';
++        return;
++      }
++      const segmen = REPORT_MACRO.map((m) =>
++        `<div style="width:${dist[m.key]}%;background:${m.warna}" title="${m.label} ${dist[m.key]}%"></div>`).join('');
++      const legenda = REPORT_MACRO.map((m) =>
++        `<li class="flex items-center justify-between"><span class="inline-flex items-center gap-2"><span class="inline-block w-3 h-3 rounded-sm" style="background:${m.warna}"></span>${m.label}</span><span class="font-bold text-slate-900">${dist[m.key]}%</span></li>`).join('');
++      el.innerHTML = `<div class="flex h-5 w-full overflow-hidden rounded-full bg-slate-100" role="img" aria-label="Distribusi makronutrien">${segmen}</div>` +
++                     `<ul class="mt-4 space-y-2 text-sm text-slate-700">${legenda}</ul>` +
++                     '<p class="mt-3 text-xs text-slate-500">Acuan seimbang: karbohidrat ±50%, protein ±20%, lemak ±30% dari energi.</p>';
++    }
++
++    function downloadReportCsv() {
++      window.location.href = `/api/export.csv?period=${reportPeriod}&end=${encodeURIComponent(getLocalDateStr())}`;
++    }
+   </script>
+ </body>
+ </html>
+diff --git a/tests/conftest.py b/tests/conftest.py
+new file mode 100644
+index 0000000..a26ec96
+--- /dev/null
++++ b/tests/conftest.py
+@@ -0,0 +1,36 @@
++import os
++import sys
++import tempfile
++from pathlib import Path
++
++# Arahkan DB ke berkas sementara SEBELUM app diimpor (app.py memanggil init_db() saat impor).
++_TMP = tempfile.mkdtemp(prefix="nutritrack-test-")
++os.environ["NUTRITRACK_DB"] = os.path.join(_TMP, "import.db")
++os.environ["SECRET_KEY"] = "kunci-khusus-tes"
++os.environ.pop("VERCEL", None)
++
++sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
++
++import pytest  # noqa: E402
++
++import app as app_module  # noqa: E402
++
++
++@pytest.fixture()
++def client(tmp_path, monkeypatch):
++    """Klien uji dengan database SQLite kosong untuk setiap tes."""
++    monkeypatch.setenv("NUTRITRACK_DB", str(tmp_path / "test.db"))
++    app_module._failed_logins.clear()
++    app_module.app.config.update(TESTING=True)
++    return app_module.app.test_client()
++
++
++@pytest.fixture()
++def akun(client):
++    """Klien yang sudah mendaftar dan login sebagai pengguna uji."""
++    res = client.post("/api/register", json={"email": "uji@contoh.id", "nama": "Penguji", "password": "rahasia123"})
++    assert res.status_code == 201
++    return client
++
++
++PROFIL = {"usia": 20, "bb": 60, "tb": 165, "gender": "perempuan", "aktivitas": 1.55, "tujuan": "pertahankan_bb"}
+diff --git a/tests/test_api.py b/tests/test_api.py
+new file mode 100644
+index 0000000..f48d862
+--- /dev/null
++++ b/tests/test_api.py
+@@ -0,0 +1,187 @@
++from datetime import date, timedelta
++
++from conftest import PROFIL
++
++HARI_INI = date.today().isoformat()
++
++
++def makanan(nama="Nasi Putih", kalori=200, **extra):
++    return {"nama": nama, "kalori": kalori, "karbo": 40, "protein": 4, "lemak": 1,
++            "urtJumlah": 1, "urtSatuan": "piring", **extra}
++
++
++# ---------- Halaman & dasar ----------
++
++def test_halaman_utama_dan_health(client):
++    assert client.get("/").status_code == 200
++    assert client.get("/api/health").get_json() == {"status": "ok"}
++
++
++def test_header_keamanan_dan_error_json(client):
++    res = client.get("/api/tidak-ada")
++    assert res.status_code == 404
++    assert res.get_json()["status"] == "error"
++    assert res.headers["X-Content-Type-Options"] == "nosniff"
++    assert res.headers["Cache-Control"] == "no-store"
++
++
++# ---------- Kalkulator ----------
++
++def test_hitung_gizi_sukses_dan_gagal(client):
++    ok = client.post("/api/hitung-gizi", json=PROFIL)
++    assert ok.status_code == 200 and ok.get_json()["data"]["bmr"] == 1370
++    for rusak in ({**PROFIL, "bb": "abc"}, {**PROFIL, "gender": "x"}, {**PROFIL, "tb": 10}, {}):
++        assert client.post("/api/hitung-gizi", json=rusak).status_code == 400
++
++
++def test_penukar_dbmp_api(client):
++    f1 = {"gram": 100, "kalori": 130, "karbo": 28, "protein": 2.7, "lemak": 0.3, "urtJumlah": 1, "urtSatuan": "piring"}
++    f2 = {"gram": 100, "kalori": 77, "karbo": 17, "protein": 2, "lemak": 0.1, "urtJumlah": 1, "urtSatuan": "buah"}
++    ok = client.post("/api/penukar-dbmp", json={"f1": f1, "f2": f2, "multiplier": 1, "kriteria": "karbo"})
++    assert ok.status_code == 200 and ok.get_json()["data"]["berat_pengganti"] == 165
++    assert client.post("/api/penukar-dbmp", json={"f1": f1, "f2": "x", "multiplier": 1, "kriteria": "karbo"}).status_code == 400
++    assert client.post("/api/penukar-dbmp", json={"f1": f1, "f2": f2, "multiplier": 0, "kriteria": "karbo"}).status_code == 400
++
++
++# ---------- Autentikasi ----------
++
++def test_register_login_logout_dan_me(client):
++    assert client.get("/api/me").get_json() == {"authenticated": False}
++    data = {"email": "A@Contoh.ID ", "nama": "Ani", "password": "panjang123"}
++    res = client.post("/api/register", json=data)
++    assert res.status_code == 201 and res.get_json()["user"]["email"] == "a@contoh.id"
++    assert client.get("/api/me").get_json()["authenticated"] is True
++    client.post("/api/logout")
++    assert client.get("/api/me").get_json()["authenticated"] is False
++    assert client.post("/api/login", json={"email": "a@contoh.id", "password": "panjang123"}).status_code == 200
++    assert client.post("/api/register", json=data).status_code == 409
++
++
++def test_register_validasi(client):
++    assert client.post("/api/register", json={"email": "bukan-email", "nama": "A", "password": "panjang123"}).status_code == 400
++    assert client.post("/api/register", json={"email": "a@b.id", "nama": "", "password": "panjang123"}).status_code == 400
++    assert client.post("/api/register", json={"email": "a@b.id", "nama": "A", "password": "pendek"}).status_code == 400
++    assert client.post("/api/register", data="bukan json").status_code == 400
++
++
++def test_password_disimpan_sebagai_hash(client):
++    import database
++
++    client.post("/api/register", json={"email": "hash@contoh.id", "nama": "Hash", "password": "rahasia-banget"})
++    tersimpan = database.ambil_pengguna_by_email("hash@contoh.id")["password_hash"]
++    assert "rahasia-banget" not in tersimpan
++    assert tersimpan.startswith(("scrypt:", "pbkdf2:"))
++
++
++def test_login_salah_dan_pembatasan_percobaan(client):
++    client.post("/api/register", json={"email": "b@contoh.id", "nama": "Budi", "password": "panjang123"})
++    client.post("/api/logout")
++    for _ in range(5):
++        assert client.post("/api/login", json={"email": "b@contoh.id", "password": "salah-salah"}).status_code == 401
++    # Percobaan ke-6 diblokir meskipun kata sandi benar.
++    assert client.post("/api/login", json={"email": "b@contoh.id", "password": "panjang123"}).status_code == 429
++
++
++# ---------- Otorisasi ----------
++
++def test_endpoint_privat_butuh_login(client):
++    for method, url in [("get", "/api/profile"), ("get", "/api/daily-logs"), ("get", "/api/reports"),
++                        ("get", "/api/export.csv"), ("delete", "/api/daily-logs/1"), ("delete", "/api/custom-foods/1")]:
++        assert getattr(client, method)(url).status_code == 401, url
++    assert client.post("/api/daily-logs", json=makanan()).status_code == 401
++    assert client.post("/api/custom-foods", json={}).status_code == 401
++
++
++# ---------- Profil ----------
++
++def test_simpan_dan_ambil_profil(akun):
++    res = akun.post("/api/profile", json={**PROFIL, "nama_panggilan": "Nia"})
++    assert res.status_code == 200
++    profil = akun.get("/api/profile").get_json()["profile"]
++    assert profil["nama_panggilan"] == "Nia" and profil["target_kalori"] == 2124
++    assert akun.post("/api/profile", json={**PROFIL, "usia": 5}).status_code == 400
++
++
++# ---------- Jurnal harian ----------
++
++def test_tambah_ambil_hapus_jurnal(akun):
++    res = akun.post("/api/daily-logs", json={**makanan(), "logDate": HARI_INI})
++    assert res.status_code == 201
++    entry_id = res.get_json()["entry"]["id"]
++    assert len(akun.get(f"/api/daily-logs?date={HARI_INI}").get_json()["logs"]) == 1
++    assert akun.delete(f"/api/daily-logs/{entry_id}").get_json()["deleted"] is True
++    assert akun.get(f"/api/daily-logs?date={HARI_INI}").get_json()["logs"] == []
++
++
++def test_jurnal_validasi_input(akun):
++    for rusak in (makanan(kalori=0), makanan(kalori=-5), makanan(kalori="abc"), makanan(kalori=10**6),
++                  {**makanan(), "nama": "  "}, makanan(karbo=-1)):
++        assert akun.post("/api/daily-logs", json=rusak).status_code == 400
++
++
++def test_reset_jurnal_hari_ini(akun):
++    akun.post("/api/daily-logs", json=makanan())
++    akun.post("/api/daily-logs", json=makanan("Tempe", 150))
++    akun.delete(f"/api/daily-logs?date={HARI_INI}")
++    assert akun.get(f"/api/daily-logs?date={HARI_INI}").get_json()["logs"] == []
++
++
++def test_data_antar_pengguna_terisolasi(client):
++    client.post("/api/register", json={"email": "satu@x.id", "nama": "Satu", "password": "panjang123"})
++    log_id = client.post("/api/daily-logs", json=makanan()).get_json()["entry"]["id"]
++    client.post("/api/logout")
++    client.post("/api/register", json={"email": "dua@x.id", "nama": "Dua", "password": "panjang123"})
++    assert client.get(f"/api/daily-logs?date={HARI_INI}").get_json()["logs"] == []
++    assert client.delete(f"/api/daily-logs/{log_id}").get_json()["deleted"] is False
++
++
++# ---------- Menu kustom ----------
++
++MENU = {"nama": "Soto Betawi", "kategori": "Lauk Hewani", "gram": 250, "urtJumlah": 1, "urtSatuan": "mangkuk",
++        "kalori": 320, "karbo": 15, "protein": 18, "lemak": 20}
++
++
++def test_menu_kustom_crud(akun):
++    res = akun.post("/api/custom-foods", json=MENU)
++    assert res.status_code == 201
++    item = res.get_json()["item"]
++    assert item["dbmp"] == "II_Protein_Hewani"
++    assert len(akun.get("/api/custom-foods").get_json()["data"]) == 1
++    assert akun.delete(f"/api/custom-foods/{item['db_id']}").get_json()["deleted"] is True
++    assert akun.get("/api/custom-foods").get_json()["data"] == []
++
++
++def test_menu_kustom_validasi(akun):
++    for rusak in ({**MENU, "kategori": "Ngawur"}, {**MENU, "kalori": 0}, {**MENU, "nama": ""}, {**MENU, "gram": "x"}):
++        assert akun.post("/api/custom-foods", json=rusak).status_code == 400
++
++
++# ---------- Laporan & ekspor ----------
++
++def test_laporan_mingguan_dengan_target(akun):
++    akun.post("/api/profile", json=PROFIL)  # target 2124 kkal
++    kemarin = (date.today() - timedelta(days=1)).isoformat()
++    akun.post("/api/daily-logs", json={**makanan(kalori=2100), "logDate": HARI_INI})
++    akun.post("/api/daily-logs", json={**makanan(kalori=1000), "logDate": kemarin})
++    res = akun.get(f"/api/reports?period=weekly&end={HARI_INI}")
++    assert res.status_code == 200
++    r = res.get_json()["report"]
++    assert r["jumlah_hari"] == 7 and r["hari_tercatat"] == 2
++    assert r["target_kalori"] == 2124 and r["skor_kepatuhan"] == 50
++    assert r["streak"] == 2
++    assert r["hari"][-1]["status"] == "sesuai" and r["hari"][-2]["status"] == "kurang"
++
++
++def test_laporan_parameter_dan_bulanan(akun):
++    assert akun.get("/api/reports?period=tahunan").status_code == 400
++    r = akun.get("/api/reports?period=monthly&end=bukan-tanggal").get_json()["report"]
++    assert r["jumlah_hari"] == 30 and r["tanggal_akhir"] == HARI_INI  # tanggal salah -> hari ini
++
++
++def test_ekspor_csv(akun):
++    akun.post("/api/daily-logs", json={**makanan("Nasi, Goreng"), "logDate": HARI_INI})
++    res = akun.get(f"/api/export.csv?period=weekly&end={HARI_INI}")
++    assert res.status_code == 200 and res.mimetype == "text/csv"
++    assert "attachment" in res.headers["Content-Disposition"]
++    teks = res.get_data(as_text=True)
++    assert teks.startswith("﻿tanggal,makanan") and '"Nasi, Goreng"' in teks
+diff --git a/tests/test_nutrition_logic.py b/tests/test_nutrition_logic.py
+new file mode 100644
+index 0000000..30bee17
+--- /dev/null
++++ b/tests/test_nutrition_logic.py
+@@ -0,0 +1,115 @@
++import pytest
++
++from nutrition_logic import hitung_imt_dan_target, hitung_penukar_dbmp, kategori_imt
++
++NASI = {"gram": 100, "kalori": 130, "karbo": 28, "protein": 2.7, "lemak": 0.3, "urtJumlah": 0.5, "urtSatuan": "gelas"}
++KENTANG = {"gram": 100, "kalori": 77, "karbo": 17, "protein": 2, "lemak": 0.1, "urtJumlah": 1, "urtSatuan": "buah"}
++AIR = {"gram": 100, "kalori": 0.5, "karbo": 0.2, "protein": 0.1, "lemak": 0, "urtJumlah": 1, "urtSatuan": "gelas"}
++
++
++@pytest.mark.parametrize(
++    "imt,kategori",
++    [(16.9, "Kurus Berat"), (17.0, "Kurus Ringan"), (18.4, "Kurus Ringan"), (18.5, "Normal"),
++     (25.0, "Normal"), (25.1, "Gemuk Ringan"), (27.0, "Gemuk Ringan"), (27.1, "Gemuk Berat")],
++)
++def test_batas_kategori_imt(imt, kategori):
++    assert kategori_imt(imt).startswith(kategori)
++
++
++def test_mifflin_st_jeor_perempuan_dan_laki_laki():
++    # BMR perempuan: 10*60 + 6.25*165 - 5*20 - 161 = 1370,25
++    hasil = hitung_imt_dan_target(20, 60, 165, "perempuan", 1.55, "pertahankan_bb")
++    assert hasil["bmr"] == 1370
++    assert hasil["tdee"] == round(1370.25 * 1.55)
++    assert hasil["imt"] == 22.0
++    # Laki-laki selisih +166 dibanding perempuan pada data yang sama.
++    laki = hitung_imt_dan_target(20, 60, 165, "laki-laki", 1.55, "pertahankan_bb")
++    assert laki["bmr"] - hasil["bmr"] == 166
++
++
++def test_target_kalori_sesuai_tujuan():
++    jaga = hitung_imt_dan_target(25, 70, 170, "laki-laki", 1.375, "pertahankan_bb")
++    turun = hitung_imt_dan_target(25, 70, 170, "laki-laki", 1.375, "turun_bb")
++    naik = hitung_imt_dan_target(25, 70, 170, "laki-laki", 1.375, "naik_bb")
++    assert jaga["target_kalori"] == jaga["tdee"]
++    assert turun["target_kalori"] == jaga["tdee"] - 500
++    assert naik["target_kalori"] == jaga["tdee"] + 300
++
++
++def test_target_diet_tidak_di_bawah_batas_aman():
++    hasil = hitung_imt_dan_target(60, 40, 150, "perempuan", 1.2, "turun_bb")
++    assert hasil["target_kalori"] == 1200
++
++
++def test_makro_menjumlah_ke_target_kalori():
++    h = hitung_imt_dan_target(30, 80, 175, "laki-laki", 1.55, "pertahankan_bb")
++    kkal = h["karbo_g"] * 4 + h["protein_g"] * 4 + h["lemak_g"] * 9
++    assert abs(kkal - h["target_kalori"]) <= 10  # selisih pembulatan gram
++
++
++@pytest.mark.parametrize(
++    "kwargs",
++    [
++        dict(usia=14, bb=60, tb=165, gender="perempuan", aktivitas=1.55, tujuan="turun_bb"),
++        dict(usia=20, bb=29, tb=165, gender="perempuan", aktivitas=1.55, tujuan="turun_bb"),
++        dict(usia=20, bb=60, tb=231, gender="perempuan", aktivitas=1.55, tujuan="turun_bb"),
++        dict(usia=20, bb=60, tb=165, gender="lainnya", aktivitas=1.55, tujuan="turun_bb"),
++        dict(usia=20, bb=60, tb=165, gender="perempuan", aktivitas=9, tujuan="turun_bb"),
++        dict(usia=20, bb=60, tb=165, gender="perempuan", aktivitas=1.55, tujuan="ngawur"),
++    ],
++)
++def test_input_tidak_valid_ditolak(kwargs):
++    with pytest.raises(ValueError):
++        hitung_imt_dan_target(**kwargs)
++
++
++def test_penukar_berdasarkan_karbo():
++    hasil = hitung_penukar_dbmp(NASI, KENTANG, 1, "karbo")
++    # 100 g nasi = 28 g karbo -> kentang 17 g karbo/100 g -> ~164,7 g
++    assert hasil["berat_pengganti"] == round(100 * 28 / 17)
++    assert hasil["kriteria_digunakan"] == "karbo"
++    assert hasil["pengganti"]["karbo"] == pytest.approx(28, abs=0.2)
++
++
++def test_penukar_dengan_pengali():
++    satu = hitung_penukar_dbmp(NASI, KENTANG, 1, "kalori")
++    dua = hitung_penukar_dbmp(NASI, KENTANG, 2, "kalori")
++    assert dua["berat_asal"] == 2 * satu["berat_asal"]
++    assert dua["berat_pengganti"] == pytest.approx(2 * satu["berat_pengganti"], abs=1)
++
++
++def test_penukar_beralih_ke_kalori_bila_pengganti_miskin_karbo():
++    hasil = hitung_penukar_dbmp(NASI, AIR, 1, "karbo")
++    assert hasil["kriteria_digunakan"] == "kalori"
++
++
++def test_urt_pengganti_dibulatkan_seperempat():
++    hasil = hitung_penukar_dbmp(NASI, KENTANG, 1, "kalori")
++    assert (hasil["urt_pengganti"] * 4) % 1 == 0
++    assert hasil["urt_pengganti"] >= 0.25
++
++
++@pytest.mark.parametrize("kriteria,mult", [("lemak", 1), ("karbo", 0), ("karbo", -1), ("karbo", 101)])
++def test_penukar_parameter_tidak_valid(kriteria, mult):
++    with pytest.raises(ValueError):
++        hitung_penukar_dbmp(NASI, KENTANG, mult, kriteria)
++
++
++def test_penukar_data_makanan_tidak_lengkap_atau_negatif():
++    rusak = {k: v for k, v in KENTANG.items() if k != "karbo"}
++    with pytest.raises(ValueError):
++        hitung_penukar_dbmp(NASI, rusak, 1, "kalori")
++    negatif = {**KENTANG, "kalori": -5}
++    with pytest.raises(ValueError):
++        hitung_penukar_dbmp(NASI, negatif, 1, "kalori")
++
++
++def test_penukar_gram_nol_tidak_menyebabkan_pembagian_nol():
++    nol = {**KENTANG, "gram": 0}
++    with pytest.raises(ValueError):
++        hitung_penukar_dbmp(NASI, nol, 1, "kalori")
++
++
++def test_penukar_menerima_angka_berbentuk_string():
++    sebagai_string = {k: (str(v) if k != "urtSatuan" else v) for k, v in KENTANG.items()}
++    assert hitung_penukar_dbmp(NASI, sebagai_string, 1, "kalori") == hitung_penukar_dbmp(NASI, KENTANG, 1, "kalori")
+diff --git a/tests/test_reports.py b/tests/test_reports.py
+new file mode 100644
+index 0000000..2594b38
+--- /dev/null
++++ b/tests/test_reports.py
+@@ -0,0 +1,86 @@
++from datetime import date
++
++import pytest
++
++from reports import (
++    distribusi_makro,
++    hitung_streak,
++    ke_csv_baris,
++    rentang_tanggal,
++    ringkas_laporan,
++    status_harian,
++)
++
++HARI_INI = date(2026, 12, 9)
++
++
++def baris(tgl, kal, karbo=0, prot=0, lemak=0):
++    return {"log_date": tgl, "kalori": kal, "karbo": karbo, "protein": prot, "lemak": lemak}
++
++
++def test_rentang_tanggal_inklusif():
++    assert rentang_tanggal("weekly", HARI_INI) == (date(2026, 12, 3), HARI_INI)
++    awal, akhir = rentang_tanggal("monthly", HARI_INI)
++    assert (akhir - awal).days == 29
++    with pytest.raises(ValueError):
++        rentang_tanggal("tahunan", HARI_INI)
++
++
++@pytest.mark.parametrize(
++    "kalori,status",
++    [(0, "belum_dicatat"), (1799, "kurang"), (1800, "sesuai"), (2200, "sesuai"), (2201, "lebih")],
++)
++def test_status_harian_dengan_target_2000(kalori, status):
++    assert status_harian(kalori, 2000) == status
++
++
++def test_status_tanpa_target():
++    assert status_harian(1500, None) == "tanpa_target"
++
++
++def test_distribusi_makro_berjumlah_100():
++    d = distribusi_makro(250, 100, 67)
++    assert sum(d.values()) == pytest.approx(100, abs=0.2)
++    assert d["karbo"] > d["lemak"] > 0
++    assert distribusi_makro(0, 0, 0) == {"karbo": 0.0, "protein": 0.0, "lemak": 0.0}
++
++
++def test_streak_dihitung_mundur_dan_toleran_hari_ini_kosong():
++    ada = {"2026-12-09", "2026-12-08", "2026-12-07", "2026-12-05"}
++    assert hitung_streak(ada, HARI_INI) == 3
++    # Hari ini belum dicatat: mulai dari kemarin.
++    assert hitung_streak({"2026-12-08", "2026-12-07"}, HARI_INI) == 2
++    assert hitung_streak(set(), HARI_INI) == 0
++
++
++def test_ringkas_laporan_mingguan():
++    data = [baris("2026-12-09", 2000, 250, 100, 67), baris("2026-12-08", 1500, 180, 60, 50), baris("2026-12-07", 2900)]
++    r = ringkas_laporan(data, "weekly", HARI_INI, target_kalori=2000)
++    assert r["jumlah_hari"] == 7
++    assert r["hari_tercatat"] == 3
++    assert r["rata_kalori"] == round((2000 + 1500 + 2900) / 3)
++    assert r["hari_sesuai_target"] == 1
++    assert r["skor_kepatuhan"] == 33
++    assert [h["status"] for h in r["hari"]][-3:] == ["lebih", "kurang", "sesuai"]
++    assert r["hari"][0]["status"] == "belum_dicatat"
++    assert r["streak"] == 3
++    assert r["insight"]
++
++
++def test_laporan_kosong_dan_tanpa_target():
++    r = ringkas_laporan([], "monthly", HARI_INI, target_kalori=None)
++    assert r["jumlah_hari"] == 30 and r["hari_tercatat"] == 0
++    assert r["skor_kepatuhan"] is None and r["rata_kalori"] == 0
++    assert "Belum ada catatan" in r["insight"][0]
++
++    r2 = ringkas_laporan([baris("2026-12-09", 1800, 200, 60, 60)], "weekly", HARI_INI, target_kalori=None)
++    assert r2["skor_kepatuhan"] is None
++    assert any("profil gizi" in s for s in r2["insight"])
++
++
++def test_csv_menetralkan_rumus_berbahaya():
++    rows = [{"logDate": "2026-12-09", "nama": "=HYPERLINK(\"x\")", "urtJumlah": 1, "urtSatuan": "porsi",
++             "kalori": 100, "karbo": 10, "protein": 5, "lemak": 2}]
++    hasil = ke_csv_baris(rows)
++    assert hasil[0][0] == "tanggal"
++    assert hasil[1][1].startswith("'=")
