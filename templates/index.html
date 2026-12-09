@@ -188,6 +188,7 @@
           <a href="#fitur-utama" class="nav-link-animated hover:text-blue-600 transition-colors whitespace-nowrap">Fitur Utama</a>
           <a href="#simulasi-penukar" class="nav-link-animated hover:text-blue-600 transition-colors whitespace-nowrap">Simulasi Penukar</a>
           <a href="#database-pangan" class="nav-link-animated hover:text-blue-600 transition-colors whitespace-nowrap">Database Pangan</a>
+          <a href="#laporan" class="nav-link-animated hover:text-blue-600 transition-colors whitespace-nowrap">Laporan</a>
           <a href="#untuk-siapa" class="nav-link-animated hover:text-blue-600 transition-colors whitespace-nowrap">Untuk Siapa</a>
           <a href="#faq" class="nav-link-animated hover:text-blue-600 transition-colors whitespace-nowrap">FAQ</a>
         </nav>
@@ -216,6 +217,7 @@
       <a href="#fitur-utama" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-700">Fitur Utama</a>
       <a href="#simulasi-penukar" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-700">Simulasi Penukar</a>
       <a href="#database-pangan" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-700">Database Pangan</a>
+      <a href="#laporan" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-700">Laporan</a>
       <a href="#untuk-siapa" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-700">Untuk Siapa</a>
       <a href="#faq" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-700">FAQ</a>
       <div class="pt-2 flex flex-col gap-2">
@@ -1055,6 +1057,69 @@
       </div>
     </section>
 
+    <!-- ==================== LAPORAN MINGGUAN / BULANAN ==================== -->
+    <section id="laporan" class="py-16 md:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-8">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold border border-blue-200 mb-4">
+            <i data-lucide="bar-chart-3" class="w-3.5 h-3.5"></i> Laporan &amp; Analitik
+          </span>
+          <h2 class="font-display font-extrabold text-3xl md:text-4xl text-slate-900 tracking-tight mb-3">Pantau Kepatuhan Asupan Anda</h2>
+          <p class="text-slate-600 leading-relaxed">
+            Lihat asupan kalori harian dibandingkan target pribadi, distribusi makronutrien, serta saran otomatis. Data dihitung langsung dari jurnal yang tersimpan di akun Anda.
+          </p>
+        </div>
+
+        <!-- Tampilan tamu -->
+        <div id="report-guest" class="card-nutri p-8 text-center shadow-card">
+          <p class="font-display font-bold text-lg text-slate-900 mb-1">Masuk untuk melihat laporan</p>
+          <p class="text-sm text-slate-600 mb-4">Laporan dibuat dari jurnal makanan harian yang tersimpan di akun Anda.</p>
+          <button type="button" onclick="openAuthModal('login')" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-red-600 text-white text-sm font-bold shadow-sm">Masuk / Daftar</button>
+        </div>
+
+        <!-- Tampilan pengguna masuk -->
+        <div id="report-body" class="hidden space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="inline-flex rounded-xl border border-slate-200 bg-white p-1" role="tablist" aria-label="Periode laporan">
+              <button type="button" id="report-btn-weekly" onclick="setReportPeriod('weekly')" role="tab" aria-selected="true" class="px-4 py-2 rounded-lg text-sm font-bold transition-colors">7 Hari</button>
+              <button type="button" id="report-btn-monthly" onclick="setReportPeriod('monthly')" role="tab" aria-selected="false" class="px-4 py-2 rounded-lg text-sm font-bold transition-colors">30 Hari</button>
+            </div>
+            <button type="button" onclick="downloadReportCsv()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-slate-200 hover:border-blue-400 text-sm font-semibold text-slate-700 transition-colors">
+              <i data-lucide="download" class="w-4 h-4"></i> Unduh CSV
+            </button>
+          </div>
+
+          <p id="report-error" role="alert" class="hidden text-sm font-semibold text-red-700 bg-red-50 border border-red-200 rounded-lg px-3 py-2"></p>
+
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="card-nutri p-5 shadow-card"><p class="text-xs font-semibold text-slate-500">Rata-rata kalori / hari</p><p id="report-avg" class="font-display font-extrabold text-2xl text-slate-900 mt-1">–</p><p id="report-avg-sub" class="text-xs text-slate-500 mt-0.5"></p></div>
+            <div class="card-nutri p-5 shadow-card"><p class="text-xs font-semibold text-slate-500">Hari tercatat</p><p id="report-days" class="font-display font-extrabold text-2xl text-slate-900 mt-1">–</p><p id="report-days-sub" class="text-xs text-slate-500 mt-0.5"></p></div>
+            <div class="card-nutri p-5 shadow-card"><p class="text-xs font-semibold text-slate-500">Skor kepatuhan</p><p id="report-score" class="font-display font-extrabold text-2xl text-blue-600 mt-1">–</p><p class="text-xs text-slate-500 mt-0.5">Hari dengan kalori 90–110% target</p></div>
+            <div class="card-nutri p-5 shadow-card"><p class="text-xs font-semibold text-slate-500">Streak pencatatan</p><p id="report-streak" class="font-display font-extrabold text-2xl text-slate-900 mt-1">–</p><p class="text-xs text-slate-500 mt-0.5">Hari berturut-turut</p></div>
+          </div>
+
+          <div class="card-nutri p-5 sm:p-6 shadow-card">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <h3 class="font-display font-bold text-base text-slate-900">Asupan kalori harian vs target</h3>
+              <div id="report-legend" class="flex flex-wrap gap-x-4 gap-y-1 text-[11px] font-medium text-slate-600"></div>
+            </div>
+            <div id="report-chart" class="w-full overflow-x-auto"></div>
+          </div>
+
+          <div class="grid lg:grid-cols-2 gap-5">
+            <div class="card-nutri p-5 sm:p-6 shadow-card">
+              <h3 class="font-display font-bold text-base text-slate-900 mb-3">Distribusi makronutrien (% energi)</h3>
+              <div id="report-macro"></div>
+            </div>
+            <div class="card-nutri p-5 sm:p-6 shadow-card">
+              <h3 class="font-display font-bold text-base text-slate-900 mb-3">Saran untuk Anda</h3>
+              <ul id="report-insight" class="space-y-2 text-sm text-slate-700 list-disc pl-5"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ==================== 7. TARGET PERSONAS SECTION ==================== -->
     <section id="untuk-siapa" class="py-16 md:py-24 bg-white/75 backdrop-blur-md border-y border-slate-200/80 relative overflow-hidden">
       <div class="pointer-events-none absolute -top-16 right-1/4 w-72 h-72 rounded-full bg-red-300/15 blur-3xl"></div>
@@ -1777,6 +1842,7 @@
       }
 
       updateHeroCalorieRing(true);
+      scheduleReportRefresh();
       if (scrollToRing) {
         const ringEl = document.getElementById('hero-ring-wrapper');
         if (ringEl) ringEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -1795,6 +1861,7 @@
       }
       heroExtraEntries.splice(index, 1);
       updateHeroCalorieRing(true);
+      scheduleReportRefresh();
     }
 
     async function resetHeroJournal() {
@@ -1812,6 +1879,7 @@
       } else {
         updateHeroCalorieRing(true);
       }
+      scheduleReportRefresh();
       showToast('Catatan jurnal hari ini telah direset.');
     }
 
@@ -2515,6 +2583,7 @@
     }
 
     function applyUserProfile(profile) {
+      scheduleReportRefresh();
       if (!profile) return;
       userProfile = profile;
       heroTargetKkal = Number(profile.target_kalori) || 2000;
@@ -2710,6 +2779,7 @@
         mobile.innerHTML = `
           <button type="button" onclick="closeMobileMenu(); openAuthModal('login');" class="w-full px-4 py-3 text-sm font-semibold text-center text-blue-700 bg-white border border-blue-200 hover:bg-blue-50 rounded-xl">Masuk</button>`;
         updateHeroCalorieRing(false);
+        loadReport();
         return;
       }
 
@@ -2749,6 +2819,7 @@
         heroTargetMacros = { carb: 250, prot: 100, fat: 67 };
         updateHeroCalorieRing(true);
       }
+      loadReport();
     }
 
     async function loadAuthStatus() {
@@ -2777,6 +2848,7 @@
       filterFoodDatabase();
       refreshHeroSnackPreview();
       loadAuthStatus();
+      setReportPeriod('weekly');
 
       document.querySelectorAll('.faq-icon')[0].style.transform = 'rotate(180deg)';
 
@@ -2812,6 +2884,150 @@
         });
       }
     });
+
+    // ==================== LAPORAN MINGGUAN / BULANAN ====================
+    let reportPeriod = 'weekly';
+    let reportTimer = null;
+
+    const REPORT_STATUS = {
+      sesuai: { warna: '#059669', label: 'Sesuai target' },
+      kurang: { warna: '#D97706', label: 'Di bawah target' },
+      lebih: { warna: '#DC2626', label: 'Di atas target' },
+      tanpa_target: { warna: '#2563EB', label: 'Tercatat' },
+      belum_dicatat: { warna: '#E2E8F0', label: 'Belum dicatat' },
+    };
+    const REPORT_MACRO = [
+      { key: 'karbo', label: 'Karbohidrat', warna: '#F59E0B' },
+      { key: 'protein', label: 'Protein', warna: '#2563EB' },
+      { key: 'lemak', label: 'Lemak', warna: '#8B5CF6' },
+    ];
+
+    function setReportPeriod(period) {
+      reportPeriod = period;
+      ['weekly', 'monthly'].forEach((p) => {
+        const btn = document.getElementById(`report-btn-${p}`);
+        if (!btn) return;
+        const aktif = p === period;
+        btn.setAttribute('aria-selected', String(aktif));
+        btn.className = 'px-4 py-2 rounded-lg text-sm font-bold transition-colors ' +
+          (aktif ? 'bg-blue-600 text-white' : 'text-slate-600 hover:bg-slate-100');
+      });
+      loadReport();
+    }
+
+    // Debounce: jurnal bisa berubah beruntun (tambah/hapus/ubah profil).
+    function scheduleReportRefresh() {
+      clearTimeout(reportTimer);
+      reportTimer = setTimeout(loadReport, 400);
+    }
+
+    async function loadReport() {
+      const guest = document.getElementById('report-guest');
+      const body = document.getElementById('report-body');
+      const errEl = document.getElementById('report-error');
+      if (!guest || !body) return;
+
+      if (!currentUser) {
+        guest.classList.remove('hidden');
+        body.classList.add('hidden');
+        return;
+      }
+      guest.classList.add('hidden');
+      body.classList.remove('hidden');
+      errEl.classList.add('hidden');
+
+      try {
+        const res = await fetch(
+          `/api/reports?period=${reportPeriod}&end=${encodeURIComponent(getLocalDateStr())}`,
+          { credentials: 'same-origin' }
+        );
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.report) throw new Error(data.error || data.message || 'Gagal memuat laporan.');
+        renderReport(data.report);
+      } catch (err) {
+        errEl.textContent = err.message || 'Tidak dapat terhubung ke server.';
+        errEl.classList.remove('hidden');
+      }
+    }
+
+    function renderReport(r) {
+      const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+      setText('report-avg', r.hari_tercatat ? `${fmtInt(r.rata_kalori)} kkal` : '–');
+      setText('report-avg-sub', r.target_kalori ? `Target ${fmtInt(r.target_kalori)} kkal` : 'Belum ada target (isi profil gizi)');
+      setText('report-days', `${r.hari_tercatat} / ${r.jumlah_hari}`);
+      setText('report-days-sub', `${r.tanggal_awal} s/d ${r.tanggal_akhir}`);
+      setText('report-score', r.skor_kepatuhan === null ? '–' : `${r.skor_kepatuhan}%`);
+      setText('report-streak', `${r.streak} hari`);
+
+      renderReportChart(r);
+      renderReportMacro(r.distribusi_makro, r.hari_tercatat > 0);
+
+      const list = document.getElementById('report-insight');
+      list.innerHTML = (r.insight || []).map((t) => `<li>${escapeHtml(t)}</li>`).join('');
+    }
+
+    function renderReportChart(r) {
+      const W = 720, H = 280, padL = 44, padR = 12, padT = 16, padB = 34;
+      const innerW = W - padL - padR, innerH = H - padT - padB;
+      const hari = r.hari;
+      const maxKal = Math.max(100, r.target_kalori ? r.target_kalori * 1.25 : 0, ...hari.map((h) => h.kalori));
+      const yMax = Math.ceil(maxKal / 500) * 500;
+      const slot = innerW / hari.length;
+      const barW = Math.max(3, slot * 0.7);
+      const y = (v) => padT + innerH - (v / yMax) * innerH;
+      const labelEvery = hari.length > 10 ? 5 : 1;
+
+      let svg = `<svg viewBox="0 0 ${W} ${H}" class="w-full min-w-[520px]" role="img" aria-label="Grafik batang asupan kalori harian dibandingkan target">`;
+      for (let t = 0; t <= 4; t++) {
+        const v = (yMax / 4) * t;
+        svg += `<line x1="${padL}" x2="${W - padR}" y1="${y(v)}" y2="${y(v)}" stroke="#E2E8F0" stroke-width="1"/>` +
+               `<text x="${padL - 6}" y="${y(v) + 4}" text-anchor="end" font-size="10" fill="#64748B">${fmtInt(v)}</text>`;
+      }
+      hari.forEach((h, i) => {
+        const x = padL + slot * i + (slot - barW) / 2;
+        const tinggi = Math.max(h.kalori > 0 ? 2 : 0, innerH - (y(h.kalori) - padT));
+        const st = REPORT_STATUS[h.status] || REPORT_STATUS.tanpa_target;
+        const [, bln, tgl] = h.tanggal.split('-');
+        svg += `<rect x="${x.toFixed(1)}" y="${(padT + innerH - tinggi).toFixed(1)}" width="${barW.toFixed(1)}" height="${tinggi.toFixed(1)}" rx="2" fill="${st.warna}">` +
+               `<title>${tgl}/${bln}: ${fmtInt(h.kalori)} kkal (${st.label})</title></rect>`;
+        if (i % labelEvery === 0 || i === hari.length - 1) {
+          svg += `<text x="${(x + barW / 2).toFixed(1)}" y="${H - 14}" text-anchor="middle" font-size="10" fill="#64748B">${tgl}/${bln}</text>`;
+        }
+      });
+      if (r.target_kalori) {
+        svg += `<line x1="${padL}" x2="${W - padR}" y1="${y(r.target_kalori)}" y2="${y(r.target_kalori)}" stroke="#0F172A" stroke-width="1.5" stroke-dasharray="6 4"><title>Target ${fmtInt(r.target_kalori)} kkal</title></line>`;
+      }
+      svg += '</svg>';
+      document.getElementById('report-chart').innerHTML = svg;
+
+      const dipakai = new Set(hari.map((h) => h.status));
+      const legendaTarget = r.target_kalori
+        ? `<span class="inline-flex items-center gap-1.5"><svg width="18" height="4" aria-hidden="true"><line x1="0" x2="18" y1="2" y2="2" stroke="#0F172A" stroke-width="1.5" stroke-dasharray="4 3"/></svg>Target ${fmtInt(r.target_kalori)} kkal</span>`
+        : '';
+      document.getElementById('report-legend').innerHTML = Object.entries(REPORT_STATUS)
+        .filter(([k]) => dipakai.has(k))
+        .map(([, s]) => `<span class="inline-flex items-center gap-1.5"><span class="inline-block w-2.5 h-2.5 rounded-sm" style="background:${s.warna}"></span>${s.label}</span>`)
+        .join('') + legendaTarget;
+    }
+
+    function renderReportMacro(dist, adaData) {
+      const el = document.getElementById('report-macro');
+      if (!adaData) {
+        el.innerHTML = '<p class="text-sm text-slate-500">Belum ada data makronutrien pada periode ini.</p>';
+        return;
+      }
+      const segmen = REPORT_MACRO.map((m) =>
+        `<div style="width:${dist[m.key]}%;background:${m.warna}" title="${m.label} ${dist[m.key]}%"></div>`).join('');
+      const legenda = REPORT_MACRO.map((m) =>
+        `<li class="flex items-center justify-between"><span class="inline-flex items-center gap-2"><span class="inline-block w-3 h-3 rounded-sm" style="background:${m.warna}"></span>${m.label}</span><span class="font-bold text-slate-900">${dist[m.key]}%</span></li>`).join('');
+      el.innerHTML = `<div class="flex h-5 w-full overflow-hidden rounded-full bg-slate-100" role="img" aria-label="Distribusi makronutrien">${segmen}</div>` +
+                     `<ul class="mt-4 space-y-2 text-sm text-slate-700">${legenda}</ul>` +
+                     '<p class="mt-3 text-xs text-slate-500">Acuan seimbang: karbohidrat ±50%, protein ±20%, lemak ±30% dari energi.</p>';
+    }
+
+    function downloadReportCsv() {
+      window.location.href = `/api/export.csv?period=${reportPeriod}&end=${encodeURIComponent(getLocalDateStr())}`;
+    }
   </script>
 </body>
 </html>
