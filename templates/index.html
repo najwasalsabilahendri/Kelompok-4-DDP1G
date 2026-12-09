@@ -26,21 +26,21 @@
           },
           colors: {
             brand: {
-              DEFAULT: '#2563EB', // Primary Blue (Fasilkom Blue)
-              hover: '#1D4ED8',   // Deep Royal Blue
+              DEFAULT: '#2563EB',
+              hover: '#1D4ED8',
               light: '#EFF6FF',
               border: '#BFDBFE',
             },
             accent: {
-              DEFAULT: '#DC2626', // Secondary Red (Fasilkom Red)
+              DEFAULT: '#DC2626',
               hover: '#B91C1C',
               light: '#FEF2F2',
               border: '#FECACA',
             },
             macro: {
-              carb: '#F59E0B',    // Warm Amber
-              protein: '#2563EB', // Primary Blue
-              fat: '#8B5CF6',     // Soft Violet
+              carb: '#F59E0B',
+              protein: '#2563EB',
+              fat: '#8B5CF6',
             },
             surface: {
               canvas: '#F8FAFC',
@@ -79,7 +79,6 @@
       border-color: rgba(37, 99, 235, 0.45);
       box-shadow: 0 20px 40px -15px rgba(37, 99, 235, 0.16), 0 8px 20px -8px rgba(220, 38, 38, 0.08);
     }
-    /* Abstract Mesh & Organic Blobs (Primary Blue & Secondary Red) */
     .bg-abstract-canvas {
       background-color: #F4F6FA;
       background-image:
@@ -107,16 +106,9 @@
       from { transform: rotate(0deg); }
       to { transform: rotate(360deg); }
     }
-    .blob-float-1 {
-      animation: floatSlow 14s ease-in-out infinite;
-    }
-    .blob-float-2 {
-      animation: floatReverse 18s ease-in-out infinite;
-    }
-    .orbit-spin {
-      animation: spinSlow 28s linear infinite;
-    }
-    /* Professional Entrance & Scroll-Reveal Animations */
+    .blob-float-1 { animation: floatSlow 14s ease-in-out infinite; }
+    .blob-float-2 { animation: floatReverse 18s ease-in-out infinite; }
+    .orbit-spin { animation: spinSlow 28s linear infinite; }
     @keyframes fadeSlideDown {
       from { opacity: 0; transform: translateY(-16px); }
       to { opacity: 1; transform: translateY(0); }
@@ -125,15 +117,10 @@
       from { opacity: 0; transform: translateY(24px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    .animate-header-enter {
-      animation: fadeSlideDown 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-    .animate-hero-enter {
-      animation: fadeSlideUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
+    .animate-header-enter { animation: fadeSlideDown 0.65s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .animate-hero-enter { animation: fadeSlideUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; }
     .animate-hero-delay-1 { animation-delay: 0.1s; }
     .animate-hero-delay-2 { animation-delay: 0.22s; }
-    .animate-hero-delay-3 { animation-delay: 0.34s; }
     .reveal-on-scroll {
       opacity: 0;
       transform: translateY(22px);
@@ -164,11 +151,9 @@
       transform: scaleX(1);
       transform-origin: left;
     }
-    /* Smooth progress bar transitions */
     .progress-fill {
       transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease;
     }
-    /* Animated Calorie Donut Ring */
     .calorie-ring-circle {
       transition: stroke-dashoffset 0.75s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.4s ease;
     }
@@ -177,17 +162,9 @@
       45% { transform: scale(1.07); }
       100% { transform: scale(1); }
     }
-    .ring-pulse {
-      animation: ringPulse 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    /* Hide scrollbar for horizontal category pills */
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
+    .ring-pulse { animation: ringPulse 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
 <body class="antialiased selection:bg-blue-200 selection:text-blue-950 bg-abstract-canvas">
@@ -206,7 +183,7 @@
           </span>
         </a>
 
-        <!-- Desktop Navigation (lg+ so tablet widths never crowd the brand logo) -->
+        <!-- Desktop Navigation -->
         <nav class="hidden lg:flex items-center justify-center gap-6 xl:gap-8 text-sm font-medium text-slate-600">
           <a href="#fitur-utama" class="nav-link-animated hover:text-blue-600 transition-colors whitespace-nowrap">Fitur Utama</a>
           <a href="#simulasi-penukar" class="nav-link-animated hover:text-blue-600 transition-colors whitespace-nowrap">Simulasi Penukar</a>
@@ -217,7 +194,6 @@
 
         <!-- Desktop CTAs -->
         <div class="hidden lg:flex items-center gap-3 shrink-0">
-          <!-- Status login (diisi oleh JS lewat /api/me) -->
           <div id="auth-area-desktop" class="flex items-center gap-3">
             <button type="button" onclick="openAuthModal('login')" class="px-4 py-2.5 text-sm font-semibold text-blue-700 bg-white border border-blue-200 hover:border-blue-400 hover:bg-blue-50 rounded-xl transition-colors whitespace-nowrap">
               Masuk
@@ -258,12 +234,10 @@
   <main>
     <!-- ==================== 2. HERO SECTION ==================== -->
     <section class="relative overflow-hidden pt-12 pb-20 md:pt-20 md:pb-28 bg-hero-grid">
-      <!-- Abstract Floating Gradient Orbs & Geometric Accents -->
       <div class="pointer-events-none absolute -top-24 -left-24 w-96 h-96 rounded-full bg-gradient-to-tr from-blue-500/25 via-indigo-400/20 to-sky-300/10 blur-3xl blob-float-1"></div>
       <div class="pointer-events-none absolute top-1/4 -right-28 w-[28rem] h-[28rem] rounded-full bg-gradient-to-bl from-red-500/25 via-rose-400/15 to-blue-500/20 blur-3xl blob-float-2"></div>
       <div class="pointer-events-none absolute bottom-0 left-1/3 w-80 h-80 rounded-full bg-gradient-to-r from-blue-500/15 to-red-500/15 blur-3xl"></div>
 
-      <!-- Abstract Floating SVG Wireframe Rings -->
       <svg class="pointer-events-none hidden lg:block absolute top-12 right-[44%] w-40 h-40 text-blue-500/20 orbit-spin" viewBox="0 0 160 160" fill="none">
         <circle cx="80" cy="80" r="72" stroke="currentColor" stroke-width="1.5" stroke-dasharray="8 8" />
         <circle cx="80" cy="80" r="52" stroke="#DC2626" stroke-opacity="0.25" stroke-width="1" stroke-dasharray="3 6" />
@@ -276,23 +250,19 @@
           
           <!-- Left Column: Copy & CTAs -->
           <div class="lg:col-span-6 space-y-6 animate-hero-enter">
-            <!-- Trust Badge -->
             <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/85 backdrop-blur-md border border-blue-200/90 text-blue-900 text-xs sm:text-sm font-semibold shadow-sm animate-hero-enter animate-hero-delay-1">
               <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-r from-blue-600 to-red-600 animate-pulse"></span>
               <span>Selaras Pedoman Gizi Seimbang &amp; DBMP Kemenkes RI</span>
             </div>
 
-            <!-- Headline -->
             <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-[3.25rem] text-slate-900 leading-[1.12] tracking-tight animate-hero-enter animate-hero-delay-1">
               Kelola Kalori &amp; Makro Harian dengan <span class="bg-gradient-to-r from-blue-600 via-indigo-600 to-red-600 bg-clip-text text-transparent">Takaran Nusantara</span>
             </h1>
 
-            <!-- Subheadline -->
             <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
               Tinggalkan aplikasi luar negeri yang membingungkan dengan satuan <em>ounce</em> atau <em>cup</em>. NutriTrack Fasilkom dirancang khusus untuk pola makan Indonesia—lengkap dengan konversi <strong>Ukuran Rumah Tangga (URT)</strong> seperti <em>centong, potong,</em> dan <em>mangkuk</em> serta <strong>Sistem Penukar Pangan Cerdas (DBMP)</strong> agar Anda bebas variasi menu tanpa merusak target gizi.
             </p>
 
-            <!-- Primary & Secondary CTAs -->
             <div class="flex flex-col sm:flex-row gap-3.5 pt-1">
               <button type="button" onclick="openOnboardingModal()" class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-blue-600 to-red-600 hover:from-blue-700 hover:to-red-700 text-white font-semibold text-base shadow-float transition-all flex items-center justify-center gap-2">
                 <span>Mulai Lacak Sekarang</span>
@@ -304,7 +274,6 @@
               </a>
             </div>
 
-            <!-- Quick Proof Metrics (Abstract Bento Pills) -->
             <div class="grid grid-cols-3 gap-3 pt-4">
               <div class="p-3.5 rounded-2xl bg-white/80 backdrop-blur-md border border-blue-100 shadow-sm">
                 <p class="font-display font-extrabold text-xl sm:text-2xl bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">100%</p>
@@ -321,9 +290,8 @@
             </div>
           </div>
 
-          <!-- Right Column: Interactive Hero UI Preview Card -->
+          <!-- Right Column: Interactive Hero UI Preview / Personal Journal Card -->
           <div class="lg:col-span-6 relative animate-hero-enter animate-hero-delay-2">
-            <!-- Abstract Decorative Halo Behind Card -->
             <div class="pointer-events-none absolute -inset-3 rounded-[28px] bg-gradient-to-tr from-blue-500/25 via-indigo-400/15 to-red-500/25 blur-xl"></div>
             <div class="card-nutri p-5 sm:p-6 shadow-float relative bg-white/90">
               <!-- Top App Bar Mock -->
@@ -333,8 +301,8 @@
                     <i data-lucide="calendar" class="w-4 h-4"></i>
                   </div>
                   <div>
-                    <p class="text-xs font-medium text-slate-500">Jurnal Nutrisi Harian</p>
-                    <p class="text-sm font-bold text-slate-900">Hari Ini, 29 Nov 2026</p>
+                    <p id="hero-journal-owner" class="text-xs font-medium text-slate-500">Jurnal Nutrisi Harian (Mode Simulasi)</p>
+                    <p id="hero-journal-date" class="text-sm font-bold text-slate-900">Hari Ini</p>
                   </div>
                 </div>
                 <span id="hero-status-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 text-xs font-semibold border border-blue-200 transition-colors">
@@ -349,7 +317,6 @@
                 <div class="flex flex-col sm:flex-row items-center justify-between gap-4 relative">
                   <!-- Animated Radial Ring SVG -->
                   <div id="hero-ring-wrapper" class="relative w-32 h-32 flex-shrink-0 flex items-center justify-center">
-                    <!-- Decorative subtle outer orbit -->
                     <div class="absolute inset-0 rounded-full border border-dashed border-blue-300/70 orbit-spin"></div>
                     <svg class="w-32 h-32 -rotate-90 drop-shadow-sm" viewBox="0 0 110 110">
                       <defs>
@@ -366,7 +333,7 @@
                     <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-2">
                       <span id="hero-ring-percent" class="text-[11px] font-extrabold text-blue-600 leading-none">68%</span>
                       <span id="hero-tercatat-ring" class="font-display font-extrabold text-lg text-slate-900 leading-tight mt-0.5">1.350</span>
-                      <span class="text-[10px] font-medium text-slate-500 leading-none">/ 2.000 kkal</span>
+                      <span id="hero-ring-target-sub" class="text-[10px] font-medium text-slate-500 leading-none">/ 2.000 kkal</span>
                     </div>
                   </div>
 
@@ -375,7 +342,7 @@
                     <div class="flex items-center justify-between mb-2">
                       <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Persamaan Kalori Harian</p>
                       <button type="button" id="hero-reset-log-btn" onclick="resetHeroJournal()" class="hidden text-[11px] font-semibold text-slate-500 hover:text-red-600 transition-colors">
-                        Reset Tambahan
+                        Reset Jurnal
                       </button>
                     </div>
                     <div class="grid grid-cols-3 gap-2 text-center bg-white p-3 rounded-xl border border-slate-200/70">
@@ -392,8 +359,8 @@
                         <p id="hero-sisa-box" class="font-display font-bold text-sm sm:text-base text-slate-900">650 kkal</p>
                       </div>
                     </div>
-                    <p class="text-xs text-slate-500 mt-2">
-                      Diagram lingkaran otomatis bergerak setiap kali Anda menambah makanan atau menu kustom!
+                    <p id="hero-sync-caption" class="text-xs text-slate-500 mt-2">
+                      Masuk dengan email agar target profil gizi &amp; jurnal harian Anda tersimpan otomatis!
                     </p>
                   </div>
                 </div>
@@ -401,7 +368,6 @@
 
               <!-- Macro Progress Bars -->
               <div class="space-y-3 mb-5">
-                <!-- Karbohidrat -->
                 <div>
                   <div class="flex justify-between text-xs font-semibold mb-1">
                     <span class="text-slate-700 flex items-center gap-1.5">
@@ -414,7 +380,6 @@
                   </div>
                 </div>
 
-                <!-- Protein -->
                 <div>
                   <div class="flex justify-between text-xs font-semibold mb-1">
                     <span class="text-slate-700 flex items-center gap-1.5">
@@ -427,7 +392,6 @@
                   </div>
                 </div>
 
-                <!-- Lemak -->
                 <div>
                   <div class="flex justify-between text-xs font-semibold mb-1">
                     <span class="text-slate-700 flex items-center gap-1.5">
@@ -448,52 +412,62 @@
                   <span>URT &amp; Kalori</span>
                 </div>
 
-                <!-- Sarapan -->
-                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70 flex items-center justify-between gap-3">
-                  <div class="flex items-center gap-3">
-                    <div class="w-9 h-9 rounded-lg bg-red-100 text-red-700 flex items-center justify-center flex-shrink-0">
-                      <i data-lucide="sunrise" class="w-4 h-4"></i>
+                <!-- Demo static meals (hidden when logged in so user sees their real saved logs) -->
+                <div id="hero-demo-meals" class="space-y-2.5">
+                  <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70 flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                      <div class="w-9 h-9 rounded-lg bg-red-100 text-red-700 flex items-center justify-center flex-shrink-0">
+                        <i data-lucide="sunrise" class="w-4 h-4"></i>
+                      </div>
+                      <div>
+                        <span class="text-[11px] font-semibold uppercase tracking-wide text-red-700">Sarapan</span>
+                        <p class="text-sm font-bold text-slate-900">Indomie &amp; Roti Bakar</p>
+                        <p class="text-xs text-slate-500">1 porsi (150 g)</p>
+                      </div>
                     </div>
-                    <div>
-                      <span class="text-[11px] font-semibold uppercase tracking-wide text-red-700">Sarapan</span>
-                      <p class="text-sm font-bold text-slate-900">Indomie &amp; Roti Bakar</p>
-                      <p class="text-xs text-slate-500">1 porsi (150 g)</p>
-                    </div>
+                    <span class="text-sm font-bold text-slate-900 whitespace-nowrap">520 kkal</span>
                   </div>
-                  <span class="text-sm font-bold text-slate-900 whitespace-nowrap">520 kkal</span>
+
+                  <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70 flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                      <div class="w-9 h-9 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center flex-shrink-0">
+                        <i data-lucide="sun" class="w-4 h-4"></i>
+                      </div>
+                      <div>
+                        <span class="text-[11px] font-semibold uppercase tracking-wide text-blue-700">Makan Siang</span>
+                        <p class="text-sm font-bold text-slate-900">Nasi Rames + Sop, Soto, Gulai, Tongseng</p>
+                        <p class="text-xs text-slate-500">1 porsi + 1 mangkuk sedang</p>
+                      </div>
+                    </div>
+                    <span class="text-sm font-bold text-slate-900 whitespace-nowrap">830 kkal</span>
+                  </div>
+
+                  <button type="button" id="hero-snack-toggle" onclick="toggleHeroSnack()" class="w-full p-3 rounded-xl border border-dashed border-blue-400 bg-blue-50/60 hover:bg-blue-50 transition-colors flex items-center justify-between text-left">
+                    <div class="flex items-center gap-3">
+                      <div id="hero-snack-checkbox" class="w-6 h-6 rounded-md border-2 border-blue-600 bg-white flex items-center justify-center text-blue-600">
+                        <i data-lucide="plus" class="w-4 h-4"></i>
+                      </div>
+                      <div>
+                        <p class="text-xs font-bold text-blue-950" id="hero-snack-title">+ Tambah Camilan: Es Kelapa Muda &amp; Aneka Kue</p>
+                        <p class="text-[11px] text-blue-700" id="hero-snack-subtitle">1 gelas besar + 2 potong sedang (+360 kkal)</p>
+                      </div>
+                    </div>
+                    <span id="hero-snack-badge" class="text-xs font-semibold px-2 py-1 rounded-md bg-blue-600 text-white">Simulasi</span>
+                  </button>
                 </div>
 
-                <!-- Makan Siang -->
-                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70 flex items-center justify-between gap-3">
-                  <div class="flex items-center gap-3">
-                    <div class="w-9 h-9 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center flex-shrink-0">
-                      <i data-lucide="sun" class="w-4 h-4"></i>
-                    </div>
-                    <div>
-                      <span class="text-[11px] font-semibold uppercase tracking-wide text-blue-700">Makan Siang</span>
-                      <p class="text-sm font-bold text-slate-900">Nasi Rames + Sop, Soto, Gulai, Tongseng</p>
-                      <p class="text-xs text-slate-500">1 porsi + 1 mangkuk sedang</p>
-                    </div>
-                  </div>
-                  <span class="text-sm font-bold text-slate-900 whitespace-nowrap">830 kkal</span>
+                <!-- Empty state for logged-in user with 0 entries today -->
+                <div id="hero-empty-user-logs" class="hidden p-4 rounded-xl border border-dashed border-blue-300 bg-blue-50/40 text-center space-y-2">
+                  <p class="text-xs font-bold text-slate-800">Belum ada makanan yang dicatat hari ini.</p>
+                  <p class="text-[11px] text-slate-500">Klik <strong>"+ Hari Ini"</strong> pada daftar makanan di bawah atau tambahkan menu kustom Anda.</p>
+                  <a href="#database-pangan" class="inline-flex items-center gap-1.5 text-xs font-bold text-blue-700 hover:underline">
+                    <span>Pilih Makanan Nusantara</span>
+                    <i data-lucide="arrow-down" class="w-3.5 h-3.5"></i>
+                  </a>
                 </div>
 
-                <!-- Interactive Quick-Toggle Snack Item (supports latest custom menu if added!) -->
-                <button type="button" id="hero-snack-toggle" onclick="toggleHeroSnack()" class="w-full p-3 rounded-xl border border-dashed border-blue-400 bg-blue-50/60 hover:bg-blue-50 transition-colors flex items-center justify-between text-left">
-                  <div class="flex items-center gap-3">
-                    <div id="hero-snack-checkbox" class="w-6 h-6 rounded-md border-2 border-blue-600 bg-white flex items-center justify-center text-blue-600">
-                      <i data-lucide="plus" class="w-4 h-4"></i>
-                    </div>
-                    <div>
-                      <p class="text-xs font-bold text-blue-950" id="hero-snack-title">+ Tambah Camilan: Es Kelapa Muda &amp; Aneka Kue</p>
-                      <p class="text-[11px] text-blue-700" id="hero-snack-subtitle">1 gelas besar + 2 potong sedang (+360 kkal)</p>
-                    </div>
-                  </div>
-                  <span id="hero-snack-badge" class="text-xs font-semibold px-2 py-1 rounded-md bg-blue-600 text-white">Simulasi</span>
-                </button>
-
-                <!-- Dynamic Extra Logged Foods List (from Custom Menu or Database Cards) -->
-                <div id="hero-extra-logs" class="space-y-2"></div>
+                <!-- Dynamic Logged Foods List -->
+                <div id="hero-extra-logs" class="space-y-2 max-h-56 overflow-y-auto pr-0.5"></div>
               </div>
             </div>
           </div>
@@ -518,7 +492,6 @@
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-          <!-- Left Card: Aplikasi Konvensional -->
           <div class="rounded-2xl border border-red-200 bg-red-50/45 p-6 sm:p-8">
             <div class="flex items-center gap-3 mb-5">
               <div class="w-10 h-10 rounded-xl bg-red-100 text-red-600 flex items-center justify-center">
@@ -545,7 +518,6 @@
             </ul>
           </div>
 
-          <!-- Right Card: Solusi NutriTrack Fasilkom -->
           <div class="rounded-2xl border border-blue-200 bg-blue-50/50 p-6 sm:p-8 shadow-card">
             <div class="flex items-center gap-3 mb-5">
               <div class="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center">
@@ -589,7 +561,6 @@
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <!-- Modul 1 -->
           <div class="card-nutri p-6 hover:border-blue-400 transition-all shadow-card flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between mb-4">
@@ -605,11 +576,10 @@
             </div>
             <div class="mt-5 pt-4 border-t border-slate-100 flex items-center gap-2 text-xs font-semibold text-blue-700">
               <i data-lucide="shield-check" class="w-4 h-4"></i>
-              <span>Validasi rasio makro otomatis 100%</span>
+              <span>Tersimpan otomatis di profil akun</span>
             </div>
           </div>
 
-          <!-- Modul 2 -->
           <div class="card-nutri p-6 hover:border-red-300 transition-all shadow-card flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between mb-4">
@@ -620,7 +590,7 @@
               </div>
               <h3 class="font-display font-bold text-lg text-slate-900 mb-2">Database Pangan Indonesia &amp; Pemeriksa Gizi</h3>
               <p class="text-sm text-slate-600 leading-relaxed">
-                Akses hidangan autentik Nusantara terkurasi dalam 6 kategori pangan. Dilengkapi pengatur porsi ganda (Gram &amp; URT kelipatan 0,5x hingga 2x) serta fitur tambah menu kustom sendiri.
+                Akses hidangan autentik Nusantara terkurasi dalam 6 kategori pangan. Dilengkapi pengatur porsi ganda (Gram &amp; URT kelipatan 0,5x hingga 2x) serta fitur tambah menu kustom per akun.
               </p>
             </div>
             <div class="mt-5 pt-4 border-t border-slate-100 flex items-center gap-2 text-xs font-semibold text-red-700">
@@ -629,7 +599,6 @@
             </div>
           </div>
 
-          <!-- Modul 3 -->
           <div class="card-nutri p-6 hover:border-blue-400 transition-all shadow-card flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between mb-4">
@@ -649,7 +618,6 @@
             </div>
           </div>
 
-          <!-- Modul 4 -->
           <div class="card-nutri p-6 hover:border-red-300 transition-all shadow-card flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between mb-4">
@@ -660,7 +628,7 @@
               </div>
               <h3 class="font-display font-bold text-lg text-slate-900 mb-2">Jurnal Nutrisi &amp; Pelacak Hidrasi Harian</h3>
               <p class="text-sm text-slate-600 leading-relaxed">
-                Catat asupan ke dalam 4 slot waktu makan (<em>Sarapan, Makan Siang, Makan Malam, Camilan</em>) lengkap dengan indikator sisa kalori, peringatan batas makro &gt;105%, serta pelacak hidrasi 8 gelas air (2.000 ml).
+                Catat asupan harian lengkap dengan indikator sisa kalori, peringatan batas makro &gt;105%, serta dukungan simpan riwayat harian ke database akun pengguna.
               </p>
             </div>
             <div class="mt-5 pt-4 border-t border-slate-100 flex items-center gap-2 text-xs font-semibold text-red-700">
@@ -669,7 +637,6 @@
             </div>
           </div>
 
-          <!-- Modul 5 -->
           <div class="card-nutri p-6 hover:border-blue-400 transition-all shadow-card flex flex-col justify-between md:col-span-2 lg:col-span-2">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
               <div class="lg:col-span-7">
@@ -689,36 +656,20 @@
                   <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100"><span class="w-2 h-2 rounded-full bg-red-600"></span>Melebihi Batas</span>
                 </div>
               </div>
-              <!-- Mini Visual Chart Preview -->
               <div class="lg:col-span-5 bg-slate-50 rounded-xl p-4 border border-slate-200/80">
                 <div class="flex items-center justify-between text-xs font-semibold text-slate-600 mb-3">
                   <span>Tren 7 Hari Terakhir</span>
                   <span class="text-blue-600">5/7 Hari Sesuai</span>
                 </div>
                 <div class="flex items-end justify-between h-24 gap-2 pt-2 px-1 border-b border-slate-200 relative">
-                  <!-- Target Dashed Line -->
                   <div class="absolute left-0 right-0 top-6 border-t border-dashed border-slate-400 pointer-events-none"></div>
-                  <div class="flex-1 flex flex-col items-center gap-1">
-                    <div class="w-full bg-blue-600 rounded-t-md h-16"></div>
-                  </div>
-                  <div class="flex-1 flex flex-col items-center gap-1">
-                    <div class="w-full bg-blue-600 rounded-t-md h-[68px]"></div>
-                  </div>
-                  <div class="flex-1 flex flex-col items-center gap-1">
-                    <div class="w-full bg-indigo-400 rounded-t-md h-12"></div>
-                  </div>
-                  <div class="flex-1 flex flex-col items-center gap-1">
-                    <div class="w-full bg-red-600 rounded-t-md h-20"></div>
-                  </div>
-                  <div class="flex-1 flex flex-col items-center gap-1">
-                    <div class="w-full bg-blue-600 rounded-t-md h-16"></div>
-                  </div>
-                  <div class="flex-1 flex flex-col items-center gap-1">
-                    <div class="w-full bg-blue-600 rounded-t-md h-[62px]"></div>
-                  </div>
-                  <div class="flex-1 flex flex-col items-center gap-1">
-                    <div class="w-full bg-blue-600 rounded-t-md h-16"></div>
-                  </div>
+                  <div class="flex-1 flex flex-col items-center gap-1"><div class="w-full bg-blue-600 rounded-t-md h-16"></div></div>
+                  <div class="flex-1 flex flex-col items-center gap-1"><div class="w-full bg-blue-600 rounded-t-md h-[68px]"></div></div>
+                  <div class="flex-1 flex flex-col items-center gap-1"><div class="w-full bg-indigo-400 rounded-t-md h-12"></div></div>
+                  <div class="flex-1 flex flex-col items-center gap-1"><div class="w-full bg-red-600 rounded-t-md h-20"></div></div>
+                  <div class="flex-1 flex flex-col items-center gap-1"><div class="w-full bg-blue-600 rounded-t-md h-16"></div></div>
+                  <div class="flex-1 flex flex-col items-center gap-1"><div class="w-full bg-blue-600 rounded-t-md h-[62px]"></div></div>
+                  <div class="flex-1 flex flex-col items-center gap-1"><div class="w-full bg-blue-600 rounded-t-md h-16"></div></div>
                 </div>
                 <div class="flex justify-between text-[10px] text-slate-400 font-medium mt-1.5 px-1">
                   <span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span><span>Min</span>
@@ -764,8 +715,6 @@
         <!-- TAB A: PENUKAR PANGAN CERDAS (DBMP) -->
         <div id="sandbox-panel-penukar" class="card-nutri p-5 sm:p-8 shadow-card">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            
-            <!-- Left Controls: Source & Target Selection -->
             <div class="lg:col-span-6 space-y-5">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <h3 class="font-display font-bold text-lg text-slate-900">1. Atur Makanan Asal &amp; Kriteria</h3>
@@ -780,15 +729,11 @@
                 </div>
               </div>
 
-              <!-- Makanan Asal Select -->
               <div>
                 <label for="swap-source-food" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Makanan Asal (F1)</label>
-                <select id="swap-source-food" onchange="onSourceFoodChange()" class="w-full px-3.5 py-3 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600">
-                  <!-- Populated via JS -->
-                </select>
+                <select id="swap-source-food" onchange="onSourceFoodChange()" class="w-full px-3.5 py-3 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600"></select>
               </div>
 
-              <!-- Portion Multiplier Stepper -->
               <div>
                 <div class="flex items-center justify-between mb-1.5">
                   <label class="text-xs font-bold uppercase tracking-wider text-slate-500">Porsi Makanan Asal</label>
@@ -802,7 +747,6 @@
                 </div>
               </div>
 
-              <!-- Kriteria Penukar -->
               <div>
                 <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Kriteria Kesetaraan</label>
                 <div class="grid grid-cols-3 gap-2">
@@ -819,26 +763,21 @@
                 <p id="swap-criteria-hint" class="text-xs text-slate-500 mt-1.5 hidden"></p>
               </div>
 
-              <!-- Makanan Pengganti Select -->
               <div>
                 <div class="flex items-center justify-between mb-1.5">
                   <label for="swap-target-food" class="text-xs font-bold uppercase tracking-wider text-slate-500">Makanan Pengganti (F2)</label>
                   <span class="text-[11px] font-medium text-slate-500">Disarankan satu golongan DBMP</span>
                 </div>
-                <select id="swap-target-food" onchange="calculateSwap()" class="w-full px-3.5 py-3 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600">
-                  <!-- Populated via JS -->
-                </select>
+                <select id="swap-target-food" onchange="calculateSwap()" class="w-full px-3.5 py-3 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600"></select>
               </div>
             </div>
 
-            <!-- Right Output: Conversion Result & Delta Comparison Card -->
             <div class="lg:col-span-6 bg-slate-50 rounded-xl p-5 sm:p-6 border border-slate-200">
               <div class="flex items-center justify-between mb-4">
                 <h3 class="font-display font-bold text-lg text-slate-900">2. Hasil Konversi &amp; Delta Makro</h3>
-                <span class="text-xs font-bold text-red-700 bg-red-100 px-2.5 py-1 rounded-md">Real-Time</span>
+                <span class="text-xs font-bold text-red-700 bg-red-100 px-2.5 py-1 rounded-md">DBMP Python</span>
               </div>
 
-              <!-- Equivalence Highlight Box -->
               <div class="bg-white rounded-xl p-4 sm:p-5 border border-blue-200 shadow-sm mb-5">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
                   <div>
@@ -860,11 +799,9 @@
                 </p>
               </div>
 
-              <!-- Side-by-Side Delta Comparison Bars -->
               <div class="space-y-3.5">
                 <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Perbandingan Kandungan Gizi (Asal vs Pengganti)</p>
                 
-                <!-- Kalori Delta -->
                 <div class="bg-white p-3 rounded-xl border border-slate-200/80">
                   <div class="flex items-center justify-between text-xs font-semibold mb-1.5">
                     <span class="text-slate-700">Energi (Kalori)</span>
@@ -879,7 +816,6 @@
                   </div>
                 </div>
 
-                <!-- Karbohidrat Delta -->
                 <div class="bg-white p-3 rounded-xl border border-slate-200/80">
                   <div class="flex items-center justify-between text-xs font-semibold mb-1.5">
                     <span class="text-slate-700">Karbohidrat</span>
@@ -894,7 +830,6 @@
                   </div>
                 </div>
 
-                <!-- Protein Delta -->
                 <div class="bg-white p-3 rounded-xl border border-slate-200/80">
                   <div class="flex items-center justify-between text-xs font-semibold mb-1.5">
                     <span class="text-slate-700">Protein</span>
@@ -909,7 +844,6 @@
                   </div>
                 </div>
 
-                <!-- Lemak Delta -->
                 <div class="bg-white p-3 rounded-xl border border-slate-200/80">
                   <div class="flex items-center justify-between text-xs font-semibold mb-1.5">
                     <span class="text-slate-700">Lemak</span>
@@ -925,27 +859,23 @@
                 </div>
               </div>
 
-              <!-- Direct CTA inside Sandbox -->
               <div class="mt-5 pt-4 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3">
-                <span class="text-xs text-slate-500">Ingin mencatat hasil penukaran ini ke jurnal Anda?</span>
-                <button type="button" onclick="openOnboardingModal()" class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-red-600 hover:from-blue-700 hover:to-red-700 text-white text-xs font-bold transition-colors flex items-center justify-center gap-1.5">
+                <span class="text-xs text-slate-500">Catat makanan pengganti hasil konversi ke jurnal hari ini:</span>
+                <button type="button" onclick="logSwappedFoodToToday()" class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-red-600 hover:from-blue-700 hover:to-red-700 text-white text-xs font-bold transition-colors flex items-center justify-center gap-1.5">
                   <i data-lucide="plus-circle" class="w-4 h-4"></i>
-                  <span>Catat ke Jurnal Harian</span>
+                  <span>Catat Pengganti ke Jurnal</span>
                 </button>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- TAB B: KALKULATOR IMT & KEPUTUHAN KALORI (KEMENKES RI) -->
+        <!-- TAB B: KALKULATOR IMT & KEBUTUHAN KALORI (KEMENKES RI) -->
         <div id="sandbox-panel-imt" class="hidden card-nutri p-5 sm:p-8 shadow-card">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            
-            <!-- Left Form Inputs -->
             <div class="lg:col-span-6 space-y-4">
               <h3 class="font-display font-bold text-lg text-slate-900">Data Antropometri &amp; Aktivitas</h3>
               
-              <!-- Jenis Kelamin -->
               <div>
                 <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Jenis Kelamin</label>
                 <div class="grid grid-cols-2 gap-2.5">
@@ -958,7 +888,6 @@
                 </div>
               </div>
 
-              <!-- Usia, Berat, Tinggi -->
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
                   <label for="calc-usia" class="block text-xs font-bold text-slate-600 mb-1">Usia (15–100 thn)</label>
@@ -977,7 +906,6 @@
                 </div>
               </div>
 
-              <!-- Tingkat Aktivitas -->
               <div>
                 <label for="calc-aktivitas" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Tingkat Aktivitas Harian</label>
                 <select id="calc-aktivitas" onchange="calculateKemenkesGizi()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600">
@@ -989,7 +917,6 @@
                 </select>
               </div>
 
-              <!-- Tujuan -->
               <div>
                 <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Tujuan Pengelolaan Berat Badan</label>
                 <div class="grid grid-cols-3 gap-2">
@@ -1008,14 +935,12 @@
               <p id="calc-validation-msg" class="text-xs font-semibold text-red-600 hidden"></p>
             </div>
 
-            <!-- Right Results Card -->
             <div class="lg:col-span-6 bg-slate-50 rounded-xl p-5 sm:p-6 border border-slate-200 space-y-5">
               <div class="flex items-center justify-between">
                 <h3 class="font-display font-bold text-lg text-slate-900">Hasil Analisis Gizi Kemenkes RI</h3>
                 <span class="text-xs font-medium text-slate-500">Rasio Default 50/20/30</span>
               </div>
 
-              <!-- IMT & TDEE Summary Cards -->
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 <div class="bg-white p-4 rounded-xl border border-slate-200">
                   <p class="text-xs font-semibold text-slate-500">Indeks Massa Tubuh (IMT)</p>
@@ -1042,7 +967,6 @@
                 </div>
               </div>
 
-              <!-- Target Makronutrien Harian -->
               <div class="bg-white p-4 rounded-xl border border-slate-200">
                 <p class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">Target Makronutrien Harian (Rasio 50% / 20% / 30%)</p>
                 <div class="grid grid-cols-3 gap-3 text-center">
@@ -1065,13 +989,13 @@
               </div>
 
               <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-1">
-                <span class="text-xs text-slate-500">Gunakan target ini sebagai acuan jurnal harian Anda.</span>
-                <button type="button" onclick="openOnboardingModal()" class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-red-600 hover:from-blue-700 hover:to-red-700 text-white text-xs font-bold transition-colors">
-                  Simpan Target &amp; Mulai Jurnal
+                <span class="text-xs text-slate-500">Terapkan target ini ke diagram kalori harian Anda.</span>
+                <button type="button" onclick="saveCalculatorToAccount()" class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-red-600 hover:from-blue-700 hover:to-red-700 text-white text-xs font-bold transition-colors flex items-center justify-center gap-1.5">
+                  <i data-lucide="save" class="w-4 h-4"></i>
+                  <span>Simpan Target ke Akun</span>
                 </button>
               </div>
             </div>
-
           </div>
         </div>
       </div>
@@ -1087,11 +1011,10 @@
               Daftar Menu Nusantara &amp; Kustom Anda
             </h2>
             <p class="text-slate-600 mt-2 text-sm sm:text-base max-w-2xl">
-              Telusuri 16 hidangan &amp; minuman populer dengan takaran URT lokal, atau tambahkan menu buatan sendiri lengkap dengan jumlah kalorinya.
+              Telusuri 16 hidangan &amp; minuman populer dengan takaran URT lokal, atau tambahkan menu buatan sendiri yang tersimpan ke akun Anda.
             </p>
           </div>
 
-          <!-- Search Input + Custom Menu CTA -->
           <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full lg:w-auto">
             <div class="relative w-full sm:w-72">
               <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
@@ -1106,7 +1029,6 @@
           </div>
         </div>
 
-        <!-- Category Filter Pills -->
         <div id="food-category-pills" class="flex items-center gap-2 overflow-x-auto pb-3 mb-6 no-scrollbar">
           <button type="button" onclick="setFoodCategory('Semua')" data-cat="Semua" class="cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-blue-600 text-white whitespace-nowrap transition-colors">Semua</button>
           <button type="button" onclick="setFoodCategory('Menu Kustom')" data-cat="Menu Kustom" class="cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-red-700 border border-red-200 hover:border-red-400 whitespace-nowrap transition-colors">Menu Kustom</button>
@@ -1118,12 +1040,8 @@
           <button type="button" onclick="setFoodCategory('Minuman & Camilan')" data-cat="Minuman & Camilan" class="cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-blue-400 whitespace-nowrap transition-colors">Minuman &amp; Camilan</button>
         </div>
 
-        <!-- Food Cards Grid -->
-        <div id="food-database-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-          <!-- Populated dynamically via JS -->
-        </div>
+        <div id="food-database-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
 
-        <!-- Empty State -->
         <div id="food-empty-state" class="hidden card-nutri p-10 text-center">
           <div class="w-12 h-12 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
             <i data-lucide="search-x" class="w-6 h-6"></i>
@@ -1152,13 +1070,10 @@
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <!-- Persona 1: Budi -->
           <div class="card-nutri p-6 sm:p-7 shadow-card flex flex-col justify-between">
             <div>
               <div class="flex items-center gap-3.5 mb-5">
-                <div class="w-12 h-12 rounded-full bg-blue-100 text-blue-700 font-display font-extrabold text-lg flex items-center justify-center flex-shrink-0">
-                  BD
-                </div>
+                <div class="w-12 h-12 rounded-full bg-blue-100 text-blue-700 font-display font-extrabold text-lg flex items-center justify-center flex-shrink-0">BD</div>
                 <div>
                   <span class="text-xs font-bold text-blue-600 uppercase tracking-wide">Pekerja Kantoran Aktif</span>
                   <h3 class="font-display font-bold text-lg text-slate-900">Budi, 29 tahun — Jakarta</h3>
@@ -1178,13 +1093,10 @@
             </div>
           </div>
 
-          <!-- Persona 2: Sari -->
           <div class="card-nutri p-6 sm:p-7 shadow-card flex flex-col justify-between">
             <div>
               <div class="flex items-center gap-3.5 mb-5">
-                <div class="w-12 h-12 rounded-full bg-red-100 text-red-700 font-display font-extrabold text-lg flex items-center justify-center flex-shrink-0">
-                  SR
-                </div>
+                <div class="w-12 h-12 rounded-full bg-red-100 text-red-700 font-display font-extrabold text-lg flex items-center justify-center flex-shrink-0">SR</div>
                 <div>
                   <span class="text-xs font-bold text-red-600 uppercase tracking-wide">Penggiat Kebugaran</span>
                   <h3 class="font-display font-bold text-lg text-slate-900">Sari, 25 tahun — Bandung</h3>
@@ -1204,13 +1116,10 @@
             </div>
           </div>
 
-          <!-- Persona 3: Ibu Rina -->
           <div class="card-nutri p-6 sm:p-7 shadow-card flex flex-col justify-between">
             <div>
               <div class="flex items-center gap-3.5 mb-5">
-                <div class="w-12 h-12 rounded-full bg-blue-100 text-blue-700 font-display font-extrabold text-lg flex items-center justify-center flex-shrink-0">
-                  IR
-                </div>
+                <div class="w-12 h-12 rounded-full bg-blue-100 text-blue-700 font-display font-extrabold text-lg flex items-center justify-center flex-shrink-0">IR</div>
                 <div>
                   <span class="text-xs font-bold text-blue-600 uppercase tracking-wide">Pengelola Pola Makan Medis</span>
                   <h3 class="font-display font-bold text-lg text-slate-900">Ibu Rina, 48 tahun — Surabaya</h3>
@@ -1244,7 +1153,6 @@
         </div>
 
         <div class="space-y-3.5" id="faq-container">
-          <!-- FAQ 1 -->
           <div class="card-nutri overflow-hidden">
             <button type="button" onclick="toggleFaq(0)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-display font-bold text-base text-slate-900 hover:bg-slate-50 transition-colors">
               <span>Seberapa akurat takaran Ukuran Rumah Tangga (URT) di NutriTrack Fasilkom?</span>
@@ -1255,7 +1163,6 @@
             </div>
           </div>
 
-          <!-- FAQ 2 -->
           <div class="card-nutri overflow-hidden">
             <button type="button" onclick="toggleFaq(1)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-display font-bold text-base text-slate-900 hover:bg-slate-50 transition-colors">
               <span>Apa perbedaan klasifikasi IMT Kemenkes RI dengan standar internasional?</span>
@@ -1266,7 +1173,6 @@
             </div>
           </div>
 
-          <!-- FAQ 3 -->
           <div class="card-nutri overflow-hidden">
             <button type="button" onclick="toggleFaq(2)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-display font-bold text-base text-slate-900 hover:bg-slate-50 transition-colors">
               <span>Bagaimana cara kerja Sistem Penukar Pangan Cerdas (DBMP)?</span>
@@ -1277,14 +1183,13 @@
             </div>
           </div>
 
-          <!-- FAQ 4 -->
           <div class="card-nutri overflow-hidden">
             <button type="button" onclick="toggleFaq(3)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-display font-bold text-base text-slate-900 hover:bg-slate-50 transition-colors">
-              <span>Apakah NutriTrack Fasilkom gratis digunakan dan dapat diakses di ponsel?</span>
+              <span>Apa manfaat membuat akun &amp; login di NutriTrack Fasilkom?</span>
               <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-slate-400 transition-transform duration-200 flex-shrink-0"></i>
             </button>
             <div class="faq-body hidden px-6 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
-              Ya! NutriTrack Fasilkom dirancang sebagai aplikasi web responsif yang ringan dan dapat diakses langsung melalui browser di ponsel, tablet, maupun komputer tanpa perlu mengunduh aplikasi berukuran besar. Fitur inti pelacakan harian, kalkulator gizi Kemenkes RI, dan penukar pangan DBMP tersedia secara gratis.
+              Setelah masuk dengan email, Profil Gizi (IMT, TDEE, dan target kalori/makro harian), Menu Kustom buatan Anda, serta Jurnal Makanan Harian otomatis tersimpan di akun Anda dan langsung dimuat kembali setiap kali Anda login.
             </div>
           </div>
         </div>
@@ -1295,7 +1200,6 @@
     <section class="pb-16 md:pb-24 px-4 sm:px-6 lg:px-8">
       <div class="max-w-7xl mx-auto">
         <div class="rounded-3xl bg-gradient-to-br from-blue-700 via-blue-800 to-red-700 px-6 py-12 sm:px-12 sm:py-16 text-center text-white shadow-float relative overflow-hidden">
-          <!-- Abstract Geometric Art Shapes -->
           <div class="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-red-500/30 blur-2xl pointer-events-none blob-float-1"></div>
           <div class="absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-blue-400/25 blur-2xl pointer-events-none blob-float-2"></div>
           <svg class="pointer-events-none absolute top-6 left-8 w-28 h-28 text-white/10 orbit-spin" viewBox="0 0 120 120" fill="none">
@@ -1415,7 +1319,6 @@
           </div>
         </div>
 
-        <!-- Macro Section (Auto or Manual) -->
         <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
           <div class="flex items-center justify-between">
             <span class="text-xs font-bold text-slate-700">Rincian Makronutrien (gram)</span>
@@ -1462,9 +1365,9 @@
     <span id="nutri-toast-msg">Menu berhasil ditambahkan!</span>
   </div>
 
-  <!-- ==================== ONBOARDING QUICK-START MODAL ==================== -->
+  <!-- ==================== ONBOARDING / PROFIL GIZI MODAL ==================== -->
   <div id="onboarding-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="bg-white rounded-2xl border border-slate-200 max-w-md w-full p-6 sm:p-7 shadow-2xl relative">
+    <div class="bg-white rounded-2xl border border-slate-200 max-w-md w-full p-6 sm:p-7 shadow-2xl relative max-h-[92vh] overflow-y-auto">
       <button type="button" onclick="closeOnboardingModal()" aria-label="Tutup jendela" class="absolute top-4 right-4 p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors">
         <i data-lucide="x" class="w-5 h-5"></i>
       </button>
@@ -1477,23 +1380,61 @@
       </div>
 
       <h3 id="modal-title" class="font-display font-extrabold text-xl text-slate-900">Buat Profil Gizi Personal Anda</h3>
-      <p class="text-xs sm:text-sm text-slate-500 mt-1 mb-5">
-        Mulai lacak kalori, makronutrien, dan hidrasi harian dengan database makanan Indonesia.
+      <p id="modal-auth-hint" class="text-xs sm:text-sm text-slate-500 mt-1 mb-4">
+        Target kalori &amp; makronutrien akan dihitung sesuai standar Kemenkes RI.
       </p>
 
-      <form id="onboarding-form" onsubmit="handleOnboardingSubmit(event)" class="space-y-4">
+      <form id="onboarding-form" onsubmit="handleOnboardingSubmit(event)" class="space-y-3.5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="modal-nama" class="block text-xs font-bold text-slate-700 mb-1">Nama Panggilan</label>
+            <input type="text" id="modal-nama" required placeholder="Contoh: Najwa"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600" />
+          </div>
+          <div>
+            <label for="modal-gender" class="block text-xs font-bold text-slate-700 mb-1">Jenis Kelamin</label>
+            <select id="modal-gender" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600">
+              <option value="perempuan">Perempuan</option>
+              <option value="laki-laki">Laki-laki</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2.5">
+          <div>
+            <label for="modal-usia" class="block text-xs font-bold text-slate-700 mb-1">Usia (thn)</label>
+            <input type="number" id="modal-usia" required min="15" max="100" value="20"
+              class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600" />
+          </div>
+          <div>
+            <label for="modal-bb" class="block text-xs font-bold text-slate-700 mb-1">Berat (kg)</label>
+            <input type="number" id="modal-bb" required min="30" max="250" step="0.1" value="55"
+              class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600" />
+          </div>
+          <div>
+            <label for="modal-tb" class="block text-xs font-bold text-slate-700 mb-1">Tinggi (cm)</label>
+            <input type="number" id="modal-tb" required min="120" max="230" step="0.5" value="160"
+              class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600" />
+          </div>
+        </div>
+
         <div>
-          <label for="modal-nama" class="block text-xs font-bold text-slate-700 mb-1">Nama Panggilan</label>
-          <input type="text" id="modal-nama" required placeholder="Contoh: Budi Santoso"
-            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600" />
+          <label for="modal-aktivitas" class="block text-xs font-bold text-slate-700 mb-1">Tingkat Aktivitas Harian</label>
+          <select id="modal-aktivitas" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600">
+            <option value="1.2">Sangat Jarang (Minim olahraga — 1,2x)</option>
+            <option value="1.375">Ringan (1–3 hari/minggu — 1,375x)</option>
+            <option value="1.55" selected>Sedang (3–5 hari/minggu — 1,55x)</option>
+            <option value="1.725">Berat (6–7 hari/minggu — 1,725x)</option>
+            <option value="1.9">Sangat Berat (Atlet / fisik berat — 1,9x)</option>
+          </select>
         </div>
 
         <div>
           <label for="modal-tujuan" class="block text-xs font-bold text-slate-700 mb-1">Tujuan Utama</label>
           <select id="modal-tujuan" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600">
-            <option value="Turunkan Berat Badan">Turunkan Berat Badan (Defisit Kalori Terukur)</option>
-            <option value="Pertahankan Berat Badan" selected>Pertahankan Berat Badan &amp; Pola Makan Sehat</option>
-            <option value="Naikkan Berat Badan">Naikkan Berat Badan &amp; Massa Otot</option>
+            <option value="turun_bb">Turunkan Berat Badan (Defisit Kalori Terukur)</option>
+            <option value="pertahankan_bb" selected>Pertahankan Berat Badan &amp; Pola Makan Sehat</option>
+            <option value="naik_bb">Naikkan Berat Badan &amp; Massa Otot</option>
           </select>
         </div>
 
@@ -1506,20 +1447,23 @@
           </select>
         </div>
 
-        <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-blue-600 to-red-600 hover:from-blue-700 hover:to-red-700 text-white font-bold text-sm shadow-sm transition-colors">
-          Aktifkan Dasbor Nutrisi Saya
+        <button type="submit" id="onboarding-submit-btn" class="w-full py-3 rounded-xl bg-gradient-to-r from-blue-600 to-red-600 hover:from-blue-700 hover:to-red-700 text-white font-bold text-sm shadow-sm transition-colors">
+          Hitung &amp; Aktifkan Profil Gizi
         </button>
       </form>
 
-      <!-- Confirmation Message Box (Replaces alert) -->
+      <!-- Confirmation Message Box -->
       <div id="onboarding-success" class="hidden text-center py-4 space-y-3">
         <div class="w-12 h-12 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center mx-auto">
           <i data-lucide="check-circle-2" class="w-7 h-7"></i>
         </div>
         <h4 class="font-display font-bold text-lg text-slate-900">Profil Gizi Berhasil Disiapkan!</h4>
         <p id="onboarding-success-msg" class="text-sm text-slate-600 leading-relaxed"></p>
+        <div id="onboarding-login-prompt" class="hidden p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900">
+          Anda belum masuk ke akun. <button type="button" onclick="closeOnboardingModal(); openAuthModal('register');" class="font-bold underline text-blue-700">Daftar / Masuk sekarang</button> agar profil ini tersimpan permanen.
+        </div>
         <button type="button" onclick="closeOnboardingModal()" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm transition-colors">
-          Lanjut Eksplorasi NutriTrack Fasilkom
+          Lihat Diagram Kalori Harian
         </button>
       </div>
     </div>
@@ -1539,7 +1483,6 @@
         <span class="font-display font-extrabold text-lg text-slate-900">Nutri<span class="text-blue-600">Track</span> <span class="text-xs font-bold text-red-600">Fasilkom</span></span>
       </div>
 
-      <!-- Tab Masuk / Daftar -->
       <div class="inline-flex p-1 rounded-xl bg-slate-100 border border-slate-200 gap-1 mb-4 w-full" role="tablist">
         <button type="button" id="auth-tab-login" onclick="switchAuthTab('login')" role="tab" class="flex-1 px-4 py-2 rounded-lg text-sm font-bold transition-all">Masuk</button>
         <button type="button" id="auth-tab-register" onclick="switchAuthTab('register')" role="tab" class="flex-1 px-4 py-2 rounded-lg text-sm font-bold transition-all">Daftar</button>
@@ -1551,7 +1494,7 @@
       <form id="auth-form" onsubmit="handleAuthSubmit(event)" class="space-y-4" novalidate>
         <div id="auth-nama-wrap" class="hidden">
           <label for="auth-nama" class="block text-xs font-bold text-slate-700 mb-1">Nama</label>
-          <input type="text" id="auth-nama" maxlength="60" autocomplete="name" placeholder="Contoh: Budi Santoso"
+          <input type="text" id="auth-nama" maxlength="60" autocomplete="name" placeholder="Contoh: Najwa Salsabila"
             class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600" />
         </div>
         <div>
@@ -1576,7 +1519,6 @@
 
   <!-- ==================== INTERACTIVE JAVASCRIPT ==================== -->
   <script>
-    // 1. Curated 16 Indonesian Foods & Drinks + Custom Menu Support (localStorage)
     const CUSTOM_STORAGE_KEY = 'nutritrack_fasilkom_custom_foods_v1';
 
     const DEFAULT_INDONESIAN_FOODS = [
@@ -1598,17 +1540,35 @@
       { id: 'm16', nama: 'Softdrink', kategori: 'Minuman & Camilan', dbmp: 'VI_Susu_Lemak', dbmpLabel: 'Golongan VI: Minuman Bersoda', gram: 330, unitSatuan: 'ml', urtJumlah: 1, urtSatuan: 'kaleng / botol', kalori: 140, karbo: 35.0, protein: 0.0, lemak: 0.0 }
     ];
 
+    // State pengguna & data tersinkronisasi
+    let currentUser = null;
+    let userProfile = null;
     let customFoods = [];
     let INDONESIAN_FOODS = [...DEFAULT_INDONESIAN_FOODS];
+    let lastSwappedFoodItem = null;
 
-    function loadCustomFoods() {
+    function getLocalDateStr() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function formatTodayDisplay() {
+      try {
+        return new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+      } catch (e) {
+        return getLocalDateStr();
+      }
+    }
+
+    function loadLocalCustomFoods() {
       try {
         const raw = localStorage.getItem(CUSTOM_STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed)) {
-            customFoods = parsed;
-          }
+          if (Array.isArray(parsed)) customFoods = parsed;
         }
       } catch (e) {
         customFoods = [];
@@ -1616,21 +1576,19 @@
       INDONESIAN_FOODS = [...customFoods, ...DEFAULT_INDONESIAN_FOODS];
     }
 
-    function saveCustomFoods() {
+    function saveLocalCustomFoods() {
       try {
         localStorage.setItem(CUSTOM_STORAGE_KEY, JSON.stringify(customFoods));
-      } catch (e) {
-        // Ignore storage quota errors
-      }
+      } catch (e) {}
       INDONESIAN_FOODS = [...customFoods, ...DEFAULT_INDONESIAN_FOODS];
     }
 
-    // Indonesian Number Formatters
     const fmtInt = (num) => Math.round(num).toLocaleString('id-ID');
     const fmtDec = (num, digits = 1) => num.toLocaleString('id-ID', { minimumFractionDigits: digits, maximumFractionDigits: digits });
 
-    // ==================== HERO CALORIE RING & DAILY LOG ANIMATION ====================
+    // ==================== HERO CALORIE RING & DAILY LOG ====================
     let heroTargetKkal = 2000;
+    let heroTargetMacros = { carb: 250, prot: 100, fat: 67 };
     let heroSnackAdded = false;
     let heroExtraEntries = [];
     let currentDisplayedKkal = 1350;
@@ -1660,23 +1618,24 @@
     }
 
     function updateHeroCalorieRing(pulse = true) {
-      const baseKkal = 1350;
-      const baseCarb = 165;
-      const baseProt = 88;
-      const baseFat = 42;
+      const isLoggedIn = Boolean(currentUser);
+      const baseKkal = isLoggedIn ? 0 : 1350;
+      const baseCarb = isLoggedIn ? 0 : 165;
+      const baseProt = isLoggedIn ? 0 : 88;
+      const baseFat = isLoggedIn ? 0 : 42;
 
       const latestCustom = customFoods.length > 0 ? customFoods[0] : null;
-      const snackKkal = heroSnackAdded ? (latestCustom ? latestCustom.kalori : 360) : 0;
-      const snackCarb = heroSnackAdded ? (latestCustom ? latestCustom.karbo : 62.0) : 0;
-      const snackProt = heroSnackAdded ? (latestCustom ? latestCustom.protein : 4.7) : 0;
-      const snackFat = heroSnackAdded ? (latestCustom ? latestCustom.lemak : 10.5) : 0;
+      const snackKkal = (!isLoggedIn && heroSnackAdded) ? (latestCustom ? latestCustom.kalori : 360) : 0;
+      const snackCarb = (!isLoggedIn && heroSnackAdded) ? (latestCustom ? latestCustom.karbo : 62.0) : 0;
+      const snackProt = (!isLoggedIn && heroSnackAdded) ? (latestCustom ? latestCustom.protein : 4.7) : 0;
+      const snackFat = (!isLoggedIn && heroSnackAdded) ? (latestCustom ? latestCustom.lemak : 10.5) : 0;
 
       const extraTotals = heroExtraEntries.reduce(
         (acc, item) => {
-          acc.kalori += item.kalori;
-          acc.karbo += item.karbo;
-          acc.protein += item.protein;
-          acc.lemak += item.lemak;
+          acc.kalori += Number(item.kalori) || 0;
+          acc.karbo += Number(item.karbo) || 0;
+          acc.protein += Number(item.protein) || 0;
+          acc.lemak += Number(item.lemak) || 0;
           return acc;
         },
         { kalori: 0, karbo: 0, protein: 0, lemak: 0 }
@@ -1693,6 +1652,8 @@
       animateCalorieNumber(currentDisplayedKkal, totalKkal);
 
       document.getElementById('hero-target-kkal').textContent = fmtInt(heroTargetKkal);
+      document.getElementById('hero-ring-target-sub').textContent = `/ ${fmtInt(heroTargetKkal)} kkal`;
+
       const sisaLabel = document.getElementById('hero-sisa-label');
       const sisaBox = document.getElementById('hero-sisa-box');
       if (sisaKkal >= 0) {
@@ -1740,9 +1701,9 @@
         wrapper.classList.add('ring-pulse');
       }
 
-      const targetCarb = Math.round((heroTargetKkal * 0.50) / 4);
-      const targetProt = Math.round((heroTargetKkal * 0.20) / 4);
-      const targetFat = Math.round((heroTargetKkal * 0.30) / 9);
+      const targetCarb = heroTargetMacros.carb || Math.round((heroTargetKkal * 0.50) / 4);
+      const targetProt = heroTargetMacros.prot || Math.round((heroTargetKkal * 0.20) / 4);
+      const targetFat = heroTargetMacros.fat || Math.round((heroTargetKkal * 0.30) / 9);
 
       document.getElementById('hero-carb-text').textContent = `${fmtInt(totalCarb)} / ${fmtInt(targetCarb)} g`;
       document.getElementById('hero-carb-bar').style.width = `${Math.min((totalCarb / targetCarb) * 100, 100)}%`;
@@ -1753,6 +1714,10 @@
       document.getElementById('hero-fat-text').textContent = `${fmtInt(totalFat)} / ${fmtInt(targetFat)} g`;
       document.getElementById('hero-fat-bar').style.width = `${Math.min((totalFat / targetFat) * 100, 100)}%`;
 
+      // Toggle demo meals vs logged-in user journal
+      document.getElementById('hero-demo-meals').classList.toggle('hidden', isLoggedIn);
+      document.getElementById('hero-empty-user-logs').classList.toggle('hidden', !isLoggedIn || heroExtraEntries.length > 0);
+
       const extraContainer = document.getElementById('hero-extra-logs');
       const resetBtn = document.getElementById('hero-reset-log-btn');
       if (heroExtraEntries.length > 0) {
@@ -1760,8 +1725,8 @@
         extraContainer.innerHTML = heroExtraEntries.map((entry, idx) => `
           <div class="p-2.5 rounded-xl bg-blue-50/70 border border-blue-200 flex items-center justify-between gap-2">
             <div class="min-w-0">
-              <p class="text-xs font-bold text-slate-900 truncate">${entry.nama}</p>
-              <p class="text-[11px] text-slate-500">${entry.urtJumlah} ${entry.urtSatuan}</p>
+              <p class="text-xs font-bold text-slate-900 truncate">${escapeHtml(entry.nama)}</p>
+              <p class="text-[11px] text-slate-500">${entry.urtJumlah} ${escapeHtml(entry.urtSatuan)} • K ${fmtDec(entry.karbo)}g • P ${fmtDec(entry.protein)}g • L ${fmtDec(entry.lemak)}g</p>
             </div>
             <div class="flex items-center gap-2 flex-shrink-0">
               <span class="text-xs font-extrabold text-blue-700">+${fmtInt(entry.kalori)} kkal</span>
@@ -1778,16 +1743,39 @@
       }
     }
 
-    function addFoodToHeroToday(foodItem, scrollToRing = false) {
-      heroExtraEntries.unshift({
+    async function addFoodToHeroToday(foodItem, scrollToRing = false) {
+      const payload = {
         nama: foodItem.nama,
         urtJumlah: foodItem.urtJumlah,
         urtSatuan: foodItem.urtSatuan,
         kalori: foodItem.kalori,
         karbo: foodItem.karbo,
         protein: foodItem.protein,
-        lemak: foodItem.lemak
-      });
+        lemak: foodItem.lemak,
+        logDate: getLocalDateStr(),
+      };
+
+      if (currentUser) {
+        try {
+          const res = await fetch('/api/daily-logs', {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+          });
+          const data = await res.json().catch(() => ({}));
+          if (res.ok && data.entry) {
+            heroExtraEntries.unshift(data.entry);
+          } else {
+            heroExtraEntries.unshift(payload);
+          }
+        } catch (err) {
+          heroExtraEntries.unshift(payload);
+        }
+      } else {
+        heroExtraEntries.unshift(payload);
+      }
+
       updateHeroCalorieRing(true);
       if (scrollToRing) {
         const ringEl = document.getElementById('hero-ring-wrapper');
@@ -1795,19 +1783,36 @@
       }
     }
 
-    function removeHeroExtraEntry(index) {
+    async function removeHeroExtraEntry(index) {
+      const entry = heroExtraEntries[index];
+      if (currentUser && entry && entry.id) {
+        try {
+          await fetch(`/api/daily-logs/${entry.id}`, {
+            method: 'DELETE',
+            credentials: 'same-origin',
+          });
+        } catch (err) {}
+      }
       heroExtraEntries.splice(index, 1);
       updateHeroCalorieRing(true);
     }
 
-    function resetHeroJournal() {
+    async function resetHeroJournal() {
+      if (currentUser) {
+        try {
+          await fetch(`/api/daily-logs?date=${encodeURIComponent(getLocalDateStr())}`, {
+            method: 'DELETE',
+            credentials: 'same-origin',
+          });
+        } catch (err) {}
+      }
       heroExtraEntries = [];
       if (heroSnackAdded) {
         toggleHeroSnack();
       } else {
         updateHeroCalorieRing(true);
       }
-      showToast('Tambahan kalori simulasi hari ini telah direset.');
+      showToast('Catatan jurnal hari ini telah direset.');
     }
 
     function toggleHeroSnack() {
@@ -1868,14 +1873,10 @@
     const mobileMenuBtn = document.getElementById('mobile-menu-btn');
     const mobileMenu = document.getElementById('mobile-menu');
     if (mobileMenuBtn && mobileMenu) {
-      mobileMenuBtn.addEventListener('click', () => {
-        mobileMenu.classList.toggle('hidden');
-      });
+      mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
     }
     function closeMobileMenu() {
-      if (mobileMenu) {
-        mobileMenu.classList.add('hidden');
-      }
+      if (mobileMenu) mobileMenu.classList.add('hidden');
     }
 
     // ==================== SANDBOX TABS ====================
@@ -1907,14 +1908,10 @@
       const currentVal = preferredSourceId || sourceSelect.value || 'm1';
 
       sourceSelect.innerHTML = INDONESIAN_FOODS.map(f =>
-        `<option value="${f.id}">${f.isCustom ? '★ ' : ''}${f.nama} (${f.gram}${f.unitSatuan || 'g'} • ${f.urtJumlah} ${f.urtSatuan})</option>`
+        `<option value="${f.id}">${f.isCustom ? '★ ' : ''}${escapeHtml(f.nama)} (${f.gram}${f.unitSatuan || 'g'} • ${f.urtJumlah} ${escapeHtml(f.urtSatuan)})</option>`
       ).join('');
 
-      if (INDONESIAN_FOODS.some(f => f.id === currentVal)) {
-        sourceSelect.value = currentVal;
-      } else {
-        sourceSelect.value = 'm1'; // Nasi Rames default
-      }
+      sourceSelect.value = INDONESIAN_FOODS.some(f => f.id === currentVal) ? currentVal : 'm1';
       onSourceFoodChange();
     }
 
@@ -1925,19 +1922,17 @@
 
       document.getElementById('swap-dbmp-badge').textContent = sourceFood.isCustom ? 'Menu Kustom Anda' : sourceFood.dbmpLabel;
 
-      // Populate compatible target foods (same DBMP group prioritized, plus others)
       const targetSelect = document.getElementById('swap-target-food');
       const sameGroup = INDONESIAN_FOODS.filter(f => f.dbmp === sourceFood.dbmp && f.id !== sourceFood.id);
       const otherGroup = INDONESIAN_FOODS.filter(f => f.dbmp !== sourceFood.dbmp && f.id !== sourceFood.id);
 
       let optionsHtml = `<optgroup label="Rekomendasi Satu Golongan (${sourceFood.dbmpLabel})">`;
-      optionsHtml += sameGroup.map(f => `<option value="${f.id}">${f.isCustom ? '★ ' : ''}${f.nama} (${fmtInt(f.kalori)} kkal / ${f.gram}${f.unitSatuan || 'g'})</option>`).join('');
+      optionsHtml += sameGroup.map(f => `<option value="${f.id}">${f.isCustom ? '★ ' : ''}${escapeHtml(f.nama)} (${fmtInt(f.kalori)} kkal / ${f.gram}${f.unitSatuan || 'g'})</option>`).join('');
       optionsHtml += `</optgroup><optgroup label="Pilihan Pangan Lainnya">`;
-      optionsHtml += otherGroup.map(f => `<option value="${f.id}">${f.isCustom ? '★ ' : ''}${f.nama} (${fmtInt(f.kalori)} kkal / ${f.gram}${f.unitSatuan || 'g'})</option>`).join('');
+      optionsHtml += otherGroup.map(f => `<option value="${f.id}">${f.isCustom ? '★ ' : ''}${escapeHtml(f.nama)} (${fmtInt(f.kalori)} kkal / ${f.gram}${f.unitSatuan || 'g'})</option>`).join('');
       optionsHtml += `</optgroup>`;
 
       targetSelect.innerHTML = optionsHtml;
-      // Default to Aneka Nasi Goreng if Nasi Rames is selected
       if (sourceFood.id === 'm1' && sameGroup.some(f => f.id === 'm15')) {
         targetSelect.value = 'm15';
       } else if (sameGroup.length > 0) {
@@ -1951,11 +1946,9 @@
       swapMultiplier = mult;
       document.querySelectorAll('.mult-btn').forEach(btn => {
         const val = parseFloat(btn.getAttribute('data-mult'));
-        if (val === mult) {
-          btn.className = 'mult-btn py-2.5 rounded-xl border-2 border-blue-600 bg-blue-50 text-sm font-bold text-blue-800 transition-colors';
-        } else {
-          btn.className = 'mult-btn py-2.5 rounded-xl border border-slate-200 text-sm font-bold text-slate-700 hover:border-blue-400 transition-colors';
-        }
+        btn.className = val === mult
+          ? 'mult-btn py-2.5 rounded-xl border-2 border-blue-600 bg-blue-50 text-sm font-bold text-blue-800 transition-colors'
+          : 'mult-btn py-2.5 rounded-xl border border-slate-200 text-sm font-bold text-slate-700 hover:border-blue-400 transition-colors';
       });
       calculateSwap();
     }
@@ -1964,29 +1957,85 @@
       swapCriteria = crit;
       ['kalori', 'karbo', 'protein'].forEach(c => {
         const btn = document.getElementById(`crit-${c}`);
-        if (c === crit) {
-          btn.className = 'crit-btn py-2.5 px-3 rounded-xl border-2 border-blue-600 bg-blue-50 text-xs sm:text-sm font-bold text-blue-800 transition-all';
-        } else {
-          btn.className = 'crit-btn py-2.5 px-3 rounded-xl border border-slate-200 text-xs sm:text-sm font-bold text-slate-700 hover:border-blue-400 transition-all';
-        }
+        btn.className = c === crit
+          ? 'crit-btn py-2.5 px-3 rounded-xl border-2 border-blue-600 bg-blue-50 text-xs sm:text-sm font-bold text-blue-800 transition-all'
+          : 'crit-btn py-2.5 px-3 rounded-xl border border-slate-200 text-xs sm:text-sm font-bold text-slate-700 hover:border-blue-400 transition-all';
       });
       calculateSwap();
     }
 
-    function setSwapCriteria(crit) {
-      swapCriteria = crit;
-      ['kalori', 'karbo', 'protein'].forEach(c => {
-        const btn = document.getElementById(`crit-${c}`);
-        if (c === crit) {
-          btn.className = 'crit-btn py-2.5 px-3 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-xs sm:text-sm font-bold text-emerald-800 transition-all';
-        } else {
-          btn.className = 'crit-btn py-2.5 px-3 rounded-xl border border-slate-200 text-xs sm:text-sm font-bold text-slate-700 hover:border-emerald-400 transition-all';
-        }
-      });
-      calculateSwap();
+    function renderSwapOutput(f1, f2, w1, urt1, res) {
+      const unit1 = f1.unitSatuan || 'g';
+      const unit2 = f2.unitSatuan || 'g';
+      const hintEl = document.getElementById('swap-criteria-hint');
+      hintEl.classList.add('hidden');
+
+      if (swapCriteria !== res.kriteria_digunakan) {
+        const label = swapCriteria === 'karbo' ? 'karbohidrat' : 'protein';
+        hintEl.textContent = `Catatan: ${f2.nama} mengandung ${label} < 1g, otomatis dialihkan ke Setara Kalori.`;
+        hintEl.classList.remove('hidden');
+      }
+
+      const criteriaText = res.kriteria_digunakan === 'karbo'
+        ? 'kesetaraan karbohidrat'
+        : (res.kriteria_digunakan === 'protein' ? 'kesetaraan protein' : 'kesetaraan kalori');
+
+      const urt2Formatted = res.urt_pengganti % 1 === 0
+        ? res.urt_pengganti.toString()
+        : res.urt_pengganti.toLocaleString('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+      document.getElementById('res-source-label').textContent = `${fmtInt(w1)} ${unit1} ${f1.nama}`;
+      document.getElementById('res-source-urt').textContent = `≈ ${fmtDec(urt1, urt1 % 1 === 0 ? 0 : 1)} ${f1.urtSatuan}`;
+      document.getElementById('res-target-label').textContent = `${fmtInt(res.berat_pengganti)} ${unit2} ${f2.nama}`;
+      document.getElementById('res-target-urt').textContent = `≈ ${urt2Formatted} ${f2.urtSatuan}`;
+      document.getElementById('res-formula-caption').innerHTML =
+        `Dihitung menggunakan rumus ${criteriaText}: <span class="font-semibold text-slate-700">${fmtInt(res.asal.kalori)} kkal ↔ ${fmtInt(res.pengganti.kalori)} kkal</span>.`;
+
+      const dCal = Math.round(res.pengganti.kalori - res.asal.kalori);
+      const dCarb = res.pengganti.karbo - res.asal.karbo;
+      const dProt = res.pengganti.protein - res.asal.protein;
+      const dFat = res.pengganti.lemak - res.asal.lemak;
+
+      document.getElementById('delta-cal-vals').textContent = `${fmtInt(res.asal.kalori)} → ${fmtInt(res.pengganti.kalori)} kkal`;
+      document.getElementById('delta-cal-badge').textContent = `${dCal > 0 ? '+' : ''}${fmtInt(dCal)} kkal`;
+
+      document.getElementById('delta-carb-vals').textContent = `${fmtDec(res.asal.karbo)} → ${fmtDec(res.pengganti.karbo)} g`;
+      document.getElementById('delta-carb-badge').textContent = `${dCarb > 0.05 ? '+' : ''}${fmtDec(dCarb)} g`;
+
+      document.getElementById('delta-prot-vals').textContent = `${fmtDec(res.asal.protein)} → ${fmtDec(res.pengganti.protein)} g`;
+      document.getElementById('delta-prot-badge').textContent = `${dProt > 0.05 ? '+' : ''}${fmtDec(dProt)} g`;
+
+      document.getElementById('delta-fat-vals').textContent = `${fmtDec(res.asal.lemak)} → ${fmtDec(res.pengganti.lemak)} g`;
+      document.getElementById('delta-fat-badge').textContent = `${dFat > 0.05 ? '+' : ''}${fmtDec(dFat)} g`;
+
+      const maxCal = Math.max(res.asal.kalori, res.pengganti.kalori, 1);
+      document.getElementById('bar-cal-1').style.width = `${(res.asal.kalori / maxCal) * 90}%`;
+      document.getElementById('bar-cal-2').style.width = `${(res.pengganti.kalori / maxCal) * 90}%`;
+
+      const maxCarb = Math.max(res.asal.karbo, res.pengganti.karbo, 1);
+      document.getElementById('bar-carb-1').style.width = `${(res.asal.karbo / maxCarb) * 90}%`;
+      document.getElementById('bar-carb-2').style.width = `${(res.pengganti.karbo / maxCarb) * 90}%`;
+
+      const maxProt = Math.max(res.asal.protein, res.pengganti.protein, 1);
+      document.getElementById('bar-prot-1').style.width = `${(res.asal.protein / maxProt) * 90}%`;
+      document.getElementById('bar-prot-2').style.width = `${(res.pengganti.protein / maxProt) * 90}%`;
+
+      const maxFat = Math.max(res.asal.lemak, res.pengganti.lemak, 1);
+      document.getElementById('bar-fat-1').style.width = `${(res.asal.lemak / maxFat) * 90}%`;
+      document.getElementById('bar-fat-2').style.width = `${(res.pengganti.lemak / maxFat) * 90}%`;
+
+      lastSwappedFoodItem = {
+        nama: `${f2.nama} (${fmtInt(res.berat_pengganti)} ${unit2})`,
+        urtJumlah: res.urt_pengganti,
+        urtSatuan: f2.urtSatuan,
+        kalori: res.pengganti.kalori,
+        karbo: res.pengganti.karbo,
+        protein: res.pengganti.protein,
+        lemak: res.pengganti.lemak,
+      };
     }
 
-    function calculateSwap() {
+    async function calculateSwap() {
       const sourceId = document.getElementById('swap-source-food').value;
       const targetId = document.getElementById('swap-target-food').value;
       const f1 = INDONESIAN_FOODS.find(f => f.id === sourceId);
@@ -1996,95 +2045,56 @@
       const w1 = f1.gram * swapMultiplier;
       const urt1 = f1.urtJumlah * swapMultiplier;
       const unit1 = f1.unitSatuan || 'g';
-      const unit2 = f2.unitSatuan || 'g';
       document.getElementById('swap-source-summary').textContent = `${fmtInt(w1)} ${unit1} (${fmtDec(urt1, urt1 % 1 === 0 ? 0 : 1)} ${f1.urtSatuan})`;
-      const cal1 = f1.kalori * swapMultiplier;
-      const carb1 = f1.karbo * swapMultiplier;
-      const prot1 = f1.protein * swapMultiplier;
-      const fat1 = f1.lemak * swapMultiplier;
 
-      // Check PRD disabled edge cases (< 1g carb or < 1g protein)
-      const hintEl = document.getElementById('swap-criteria-hint');
+      // Hitung cepat lokal terlebih dahulu agar responsif, lalu sinkronkan dengan backend Python (/api/penukar-dbmp)
       let effectiveCriteria = swapCriteria;
-      hintEl.classList.add('hidden');
+      if (swapCriteria === 'karbo' && f2.karbo < 1.0) effectiveCriteria = 'kalori';
+      if (swapCriteria === 'protein' && f2.protein < 1.0) effectiveCriteria = 'kalori';
 
-      if (swapCriteria === 'karbo' && f2.karbo < 1.0) {
-        effectiveCriteria = 'kalori';
-        hintEl.textContent = `Catatan: ${f2.nama} mengandung karbohidrat < 1g, otomatis dialihkan ke Setara Kalori.`;
-        hintEl.classList.remove('hidden');
-      } else if (swapCriteria === 'protein' && f2.protein < 1.0) {
-        effectiveCriteria = 'kalori';
-        hintEl.textContent = `Catatan: ${f2.nama} mengandung protein < 1g, otomatis dialihkan ke Setara Kalori.`;
-        hintEl.classList.remove('hidden');
-      }
-
-      // PRD Equivalence Formula: W2 = W1 * (Metric_F1 / Metric_F2)
       let w2 = w1;
-      let criteriaText = 'kesetaraan kalori';
-      if (effectiveCriteria === 'kalori') {
-        w2 = w1 * (f1.kalori / f2.kalori);
-        criteriaText = 'kesetaraan kalori';
-      } else if (effectiveCriteria === 'karbo') {
-        w2 = w1 * (f1.karbo / f2.karbo);
-        criteriaText = 'kesetaraan karbohidrat';
-      } else if (effectiveCriteria === 'protein') {
-        w2 = w1 * (f1.protein / f2.protein);
-        criteriaText = 'kesetaraan protein';
-      }
+      if (effectiveCriteria === 'karbo') w2 = w1 * (f1.karbo / f2.karbo);
+      else if (effectiveCriteria === 'protein') w2 = w1 * (f1.protein / f2.protein);
+      else w2 = w1 * (f1.kalori / f2.kalori);
 
       const ratio2 = w2 / f2.gram;
-      // Round URT to nearest 0.25 unit per PRD Section 4.3
-      const rawUrt2 = ratio2 * f2.urtJumlah;
-      const roundedUrt2 = Math.max(0.25, Math.round(rawUrt2 * 4) / 4);
-      const urt2Formatted = roundedUrt2 % 1 === 0 ? roundedUrt2.toString() : roundedUrt2.toLocaleString('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const localResult = {
+        kriteria_digunakan: effectiveCriteria,
+        berat_asal: Math.round(w1),
+        berat_pengganti: Math.round(w2),
+        urt_pengganti: Math.max(0.25, Math.round(ratio2 * f2.urtJumlah * 4) / 4),
+        asal: {
+          kalori: Math.round(f1.kalori * swapMultiplier),
+          karbo: Number((f1.karbo * swapMultiplier).toFixed(1)),
+          protein: Number((f1.protein * swapMultiplier).toFixed(1)),
+          lemak: Number((f1.lemak * swapMultiplier).toFixed(1)),
+        },
+        pengganti: {
+          kalori: Math.round(f2.kalori * ratio2),
+          karbo: Number((f2.karbo * ratio2).toFixed(1)),
+          protein: Number((f2.protein * ratio2).toFixed(1)),
+          lemak: Number((f2.lemak * ratio2).toFixed(1)),
+        },
+      };
+      renderSwapOutput(f1, f2, w1, urt1, localResult);
 
-      const cal2 = f2.kalori * ratio2;
-      const carb2 = f2.karbo * ratio2;
-      const prot2 = f2.protein * ratio2;
-      const fat2 = f2.lemak * ratio2;
+      try {
+        const res = await fetch('/api/penukar-dbmp', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ f1, f2, multiplier: swapMultiplier, kriteria: swapCriteria }),
+        });
+        const json = await res.json().catch(() => ({}));
+        if (res.ok && json.status === 'success' && json.data) {
+          renderSwapOutput(f1, f2, w1, urt1, json.data);
+        }
+      } catch (err) {}
+    }
 
-      // Update Result Labels
-      document.getElementById('res-source-label').textContent = `${fmtInt(w1)} ${unit1} ${f1.nama}`;
-      document.getElementById('res-source-urt').textContent = `≈ ${fmtDec(urt1, urt1 % 1 === 0 ? 0 : 1)} ${f1.urtSatuan}`;
-      document.getElementById('res-target-label').textContent = `${fmtInt(w2)} ${unit2} ${f2.nama}`;
-      document.getElementById('res-target-urt').textContent = `≈ ${urt2Formatted} ${f2.urtSatuan}`;
-      document.getElementById('res-formula-caption').innerHTML =
-        `Dihitung menggunakan rumus ${criteriaText}: <span class="font-semibold text-slate-700">${fmtInt(cal1)} kkal ↔ ${fmtInt(cal2)} kkal</span>.`;
-
-      // Update Delta Comparison Values & Badges
-      const dCal = Math.round(cal2 - cal1);
-      const dCarb = carb2 - carb1;
-      const dProt = prot2 - prot1;
-      const dFat = fat2 - fat1;
-
-      document.getElementById('delta-cal-vals').textContent = `${fmtInt(cal1)} → ${fmtInt(cal2)} kkal`;
-      document.getElementById('delta-cal-badge').textContent = `${dCal > 0 ? '+' : ''}${fmtInt(dCal)} kkal`;
-
-      document.getElementById('delta-carb-vals').textContent = `${fmtDec(carb1)} → ${fmtDec(carb2)} g`;
-      document.getElementById('delta-carb-badge').textContent = `${dCarb > 0.05 ? '+' : ''}${fmtDec(dCarb)} g`;
-
-      document.getElementById('delta-prot-vals').textContent = `${fmtDec(prot1)} → ${fmtDec(prot2)} g`;
-      document.getElementById('delta-prot-badge').textContent = `${dProt > 0.05 ? '+' : ''}${fmtDec(dProt)} g`;
-
-      document.getElementById('delta-fat-vals').textContent = `${fmtDec(fat1)} → ${fmtDec(fat2)} g`;
-      document.getElementById('delta-fat-badge').textContent = `${dFat > 0.05 ? '+' : ''}${fmtDec(dFat)} g`;
-
-      // Proportional Bar Widths
-      const maxCal = Math.max(cal1, cal2, 1);
-      document.getElementById('bar-cal-1').style.width = `${(cal1 / maxCal) * 90}%`;
-      document.getElementById('bar-cal-2').style.width = `${(cal2 / maxCal) * 90}%`;
-
-      const maxCarb = Math.max(carb1, carb2, 1);
-      document.getElementById('bar-carb-1').style.width = `${(carb1 / maxCarb) * 90}%`;
-      document.getElementById('bar-carb-2').style.width = `${(carb2 / maxCarb) * 90}%`;
-
-      const maxProt = Math.max(prot1, prot2, 1);
-      document.getElementById('bar-prot-1').style.width = `${(prot1 / maxProt) * 90}%`;
-      document.getElementById('bar-prot-2').style.width = `${(prot2 / maxProt) * 90}%`;
-
-      const maxFat = Math.max(fat1, fat2, 1);
-      document.getElementById('bar-fat-1').style.width = `${(fat1 / maxFat) * 90}%`;
-      document.getElementById('bar-fat-2').style.width = `${(fat2 / maxFat) * 90}%`;
+    async function logSwappedFoodToToday() {
+      if (!lastSwappedFoodItem) return;
+      await addFoodToHeroToday(lastSwappedFoodItem, true);
+      showToast(`+${fmtInt(lastSwappedFoodItem.kalori)} kkal (${lastSwappedFoodItem.nama}) dicatat ke jurnal!`);
     }
 
     // ==================== TAB B: KALKULATOR IMT & KALORI (KEMENKES RI) ====================
@@ -2108,11 +2118,9 @@
     function setGoal(goal) {
       userGoal = goal;
       document.querySelectorAll('.goal-btn').forEach(btn => {
-        if (btn.getAttribute('data-goal') === goal) {
-          btn.className = 'goal-btn py-2.5 px-2 rounded-xl border-2 border-blue-600 bg-blue-50 text-xs sm:text-sm font-bold text-blue-800';
-        } else {
-          btn.className = 'goal-btn py-2.5 px-2 rounded-xl border border-slate-200 text-xs sm:text-sm font-bold text-slate-700 hover:border-blue-400';
-        }
+        btn.className = btn.getAttribute('data-goal') === goal
+          ? 'goal-btn py-2.5 px-2 rounded-xl border-2 border-blue-600 bg-blue-50 text-xs sm:text-sm font-bold text-blue-800'
+          : 'goal-btn py-2.5 px-2 rounded-xl border border-slate-200 text-xs sm:text-sm font-bold text-slate-700 hover:border-blue-400';
       });
       calculateKemenkesGizi();
     }
@@ -2124,15 +2132,13 @@
       const mult = parseFloat(document.getElementById('calc-aktivitas').value);
       const valMsg = document.getElementById('calc-validation-msg');
 
-      // PRD Section 4.1 Input Validation Rules
       if (isNaN(usia) || usia < 15 || usia > 100 || isNaN(bb) || bb < 30 || bb > 250 || isNaN(tb) || tb < 120 || tb > 230) {
         valMsg.textContent = 'Mohon masukkan rentang valid: Usia 15–100 tahun, Berat Badan 30–250 kg, Tinggi Badan 120–230 cm.';
         valMsg.classList.remove('hidden');
-        return;
+        return null;
       }
       valMsg.classList.add('hidden');
 
-      // 1. IMT Kemenkes RI
       const tbMeter = tb / 100;
       const imt = bb / (tbMeter * tbMeter);
       document.getElementById('res-imt-val').textContent = fmtDec(imt, 1);
@@ -2155,28 +2161,69 @@
         badge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-red-100 text-red-800';
       }
 
-      // 2. BMR Mifflin-St Jeor
-      let bmr = (10 * bb) + (6.25 * tb) - (5 * usia) + (userGender === 'laki-laki' ? 5 : -161);
+      const bmr = (10 * bb) + (6.25 * tb) - (5 * usia) + (userGender === 'laki-laki' ? 5 : -161);
       const tdee = bmr * mult;
 
-      // 3. Goal Adjustment (floor at 1.200 kkal)
       let targetKalori = tdee;
-      if (userGoal === 'turun_bb') {
-        targetKalori = Math.max(1200, tdee - 500);
-      } else if (userGoal === 'naik_bb') {
-        targetKalori = tdee + 300;
-      }
+      if (userGoal === 'turun_bb') targetKalori = Math.max(1200, tdee - 500);
+      else if (userGoal === 'naik_bb') targetKalori = tdee + 300;
 
-      // 4. Macro Gram Conversion (50% Karbo, 20% Protein, 30% Lemak)
-      const carbG = (targetKalori * 0.50) / 4;
-      const protG = (targetKalori * 0.20) / 4;
-      const fatG = (targetKalori * 0.30) / 9;
+      const carbG = Math.round((targetKalori * 0.50) / 4);
+      const protG = Math.round((targetKalori * 0.20) / 4);
+      const fatG = Math.round((targetKalori * 0.30) / 9);
 
       document.getElementById('res-target-kkal').textContent = fmtInt(targetKalori);
       document.getElementById('res-bmr-tdee').textContent = `BMR: ${fmtInt(bmr)} kkal • TDEE: ${fmtInt(tdee)} kkal`;
       document.getElementById('res-macro-carb').textContent = `${fmtInt(carbG)} g`;
       document.getElementById('res-macro-prot').textContent = `${fmtInt(protG)} g`;
       document.getElementById('res-macro-fat').textContent = `${fmtInt(fatG)} g`;
+
+      return {
+        usia: Math.round(usia),
+        bb,
+        tb,
+        gender: userGender,
+        aktivitas: mult,
+        tujuan: userGoal,
+        target_kalori: Math.round(targetKalori),
+        karbo_g: carbG,
+        protein_g: protG,
+        lemak_g: fatG,
+      };
+    }
+
+    async function saveCalculatorToAccount() {
+      const calcData = calculateKemenkesGizi();
+      if (!calcData) return;
+
+      if (!currentUser) {
+        heroTargetKkal = calcData.target_kalori;
+        heroTargetMacros = { carb: calcData.karbo_g, prot: calcData.protein_g, fat: calcData.lemak_g };
+        updateHeroCalorieRing(true);
+        showToast(`Target ${fmtInt(calcData.target_kalori)} kkal diterapkan. Silakan masuk untuk menyimpan permanen.`);
+        openAuthModal('login');
+        return;
+      }
+
+      try {
+        const res = await fetch('/api/profile', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(calcData),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.profile) {
+          applyUserProfile(data.profile);
+          showToast(`Target ${fmtInt(data.profile.target_kalori)} kkal/hari berhasil disimpan ke akun Anda!`);
+          const ringEl = document.getElementById('hero-ring-wrapper');
+          if (ringEl) ringEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        } else {
+          showToast(data.message || data.error || 'Gagal menyimpan profil gizi.');
+        }
+      } catch (err) {
+        showToast('Tidak dapat terhubung ke server.');
+      }
     }
 
     // ==================== CURATED DATABASE FILTERING ====================
@@ -2185,11 +2232,9 @@
     function setFoodCategory(cat) {
       selectedFoodCategory = cat;
       document.querySelectorAll('.cat-pill').forEach(pill => {
-        if (pill.getAttribute('data-cat') === cat) {
-          pill.className = 'cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-blue-600 text-white whitespace-nowrap transition-colors';
-        } else {
-          pill.className = 'cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-blue-400 whitespace-nowrap transition-colors';
-        }
+        pill.className = pill.getAttribute('data-cat') === cat
+          ? 'cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-blue-600 text-white whitespace-nowrap transition-colors'
+          : 'cat-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-blue-400 whitespace-nowrap transition-colors';
       });
       filterFoodDatabase();
     }
@@ -2220,17 +2265,17 @@
           <div>
             <div class="flex items-center justify-between gap-2 mb-2">
               <div class="flex items-center gap-1.5 flex-wrap">
-                <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-slate-100 text-slate-600">${item.kategori}</span>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-slate-100 text-slate-600">${escapeHtml(item.kategori)}</span>
                 ${item.isCustom ? '<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-red-100 text-red-800 border border-red-200">Menu Kustom</span>' : ''}
               </div>
               <div class="flex items-center gap-1.5">
                 <span class="font-display font-extrabold text-sm text-blue-600 whitespace-nowrap">${fmtInt(item.kalori)} kkal</span>
-                ${item.isCustom ? `<button type="button" onclick="deleteCustomFood('${item.id}')" title="Hapus Menu Kustom" aria-label="Hapus ${item.nama}" class="p-1 rounded-md text-slate-400 hover:text-red-600 hover:bg-red-50 transition-colors"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>` : ''}
+                ${item.isCustom ? `<button type="button" onclick="deleteCustomFood('${item.id}')" title="Hapus Menu Kustom" aria-label="Hapus ${escapeHtml(item.nama)}" class="p-1 rounded-md text-slate-400 hover:text-red-600 hover:bg-red-50 transition-colors"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>` : ''}
               </div>
             </div>
-            <h3 class="font-display font-bold text-base text-slate-900 leading-snug">${item.nama}</h3>
+            <h3 class="font-display font-bold text-base text-slate-900 leading-snug">${escapeHtml(item.nama)}</h3>
             <p class="text-xs text-slate-500 mt-1 flex items-center gap-1">
-              <span class="font-semibold text-slate-700">${item.urtJumlah % 1 === 0 ? item.urtJumlah : fmtDec(item.urtJumlah, 1)} ${item.urtSatuan}</span>
+              <span class="font-semibold text-slate-700">${item.urtJumlah % 1 === 0 ? item.urtJumlah : fmtDec(item.urtJumlah, 1)} ${escapeHtml(item.urtSatuan)}</span>
               <span>(${item.gram} ${item.unitSatuan || 'g'})</span>
             </p>
           </div>
@@ -2265,20 +2310,18 @@
       lucide.createIcons();
     }
 
-    function logFoodCardToToday(foodId) {
+    async function logFoodCardToToday(foodId) {
       const food = INDONESIAN_FOODS.find(f => f.id === foodId);
       if (!food) return;
-      addFoodToHeroToday(food, true);
-      showToast(`+${fmtInt(food.kalori)} kkal (${food.nama}) ditambahkan ke diagram hari ini!`);
+      await addFoodToHeroToday(food, true);
+      showToast(`+${fmtInt(food.kalori)} kkal (${food.nama}) ditambahkan ke jurnal hari ini!`);
     }
 
     function sendFoodToSwapper(foodId) {
       switchSandboxTab('penukar');
       initSwapper(foodId);
       const section = document.getElementById('simulasi-penukar');
-      if (section) {
-        section.scrollIntoView({ behavior: 'smooth' });
-      }
+      if (section) section.scrollIntoView({ behavior: 'smooth' });
     }
 
     // ==================== CUSTOM FOOD BUILDER LOGIC ====================
@@ -2333,12 +2376,10 @@
       toast.classList.remove('hidden');
       lucide.createIcons();
       clearTimeout(window._nutriToastTimer);
-      window._nutriToastTimer = setTimeout(() => {
-        toast.classList.add('hidden');
-      }, 3500);
+      window._nutriToastTimer = setTimeout(() => toast.classList.add('hidden'), 3500);
     }
 
-    function handleCustomFoodSubmit(e) {
+    async function handleCustomFoodSubmit(e) {
       e.preventDefault();
       const nama = document.getElementById('cf-nama').value.trim();
       const kategori = document.getElementById('cf-kategori').value;
@@ -2355,7 +2396,7 @@
       const dbmpMeta = CATEGORY_TO_DBMP[kategori] || CATEGORY_TO_DBMP['Makanan Pokok'];
       const isDrink = kategori === 'Minuman & Camilan' && /gelas|cup|kaleng|botol/i.test(urtSatuan);
 
-      const newItem = {
+      let newItem = {
         id: 'custom_' + Date.now(),
         nama,
         kategori,
@@ -2372,26 +2413,55 @@
         isCustom: true
       };
 
-      customFoods.unshift(newItem);
-      saveCustomFoods();
+      if (currentUser) {
+        try {
+          const res = await fetch('/api/custom-foods', {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(newItem),
+          });
+          const data = await res.json().catch(() => ({}));
+          if (res.ok && data.item) newItem = data.item;
+        } catch (err) {}
+      }
 
-      // Refresh all dependent UI modules & immediately add to today's animated calorie ring
+      customFoods.unshift(newItem);
+      if (currentUser) {
+        INDONESIAN_FOODS = [...customFoods, ...DEFAULT_INDONESIAN_FOODS];
+      } else {
+        saveLocalCustomFoods();
+      }
+
       filterFoodDatabase();
       initSwapper(newItem.id);
       refreshHeroSnackPreview();
-      addFoodToHeroToday(newItem, true);
+      await addFoodToHeroToday(newItem, true);
 
       document.getElementById('custom-food-form').reset();
       document.getElementById('cf-auto-macro').checked = true;
       toggleAutoMacroInputs();
       closeCustomFoodModal();
 
-      showToast(`"${nama}" (+${fmtInt(kalori)} kkal) ditambahkan ke daftar & diagram hari ini!`);
+      showToast(`"${nama}" (+${fmtInt(kalori)} kkal) ditambahkan ke daftar & jurnal hari ini!`);
     }
 
-    function deleteCustomFood(id) {
+    async function deleteCustomFood(id) {
+      const target = customFoods.find(item => item.id === id);
+      if (currentUser && target && target.db_id) {
+        try {
+          await fetch(`/api/custom-foods/${target.db_id}`, {
+            method: 'DELETE',
+            credentials: 'same-origin',
+          });
+        } catch (err) {}
+      }
       customFoods = customFoods.filter(item => item.id !== id);
-      saveCustomFoods();
+      if (currentUser) {
+        INDONESIAN_FOODS = [...customFoods, ...DEFAULT_INDONESIAN_FOODS];
+      } else {
+        saveLocalCustomFoods();
+      }
       filterFoodDatabase();
       initSwapper();
       refreshHeroSnackPreview();
@@ -2414,11 +2484,29 @@
       });
     }
 
-    // ==================== ONBOARDING MODAL ====================
+    // ==================== ONBOARDING / PROFIL GIZI MODAL ====================
     function openOnboardingModal() {
       const modal = document.getElementById('onboarding-modal');
       document.getElementById('onboarding-form').classList.remove('hidden');
       document.getElementById('onboarding-success').classList.add('hidden');
+
+      if (currentUser) {
+        document.getElementById('modal-nama').value = (userProfile && userProfile.nama_panggilan) || currentUser.nama;
+        document.getElementById('modal-auth-hint').textContent = `Tersambung ke akun ${currentUser.email}. Data akan tersimpan otomatis.`;
+      } else {
+        document.getElementById('modal-auth-hint').textContent = 'Target kalori & makronutrien dihitung sesuai standar Kemenkes RI.';
+      }
+
+      if (userProfile) {
+        document.getElementById('modal-gender').value = userProfile.gender || 'perempuan';
+        document.getElementById('modal-usia').value = userProfile.usia || 20;
+        document.getElementById('modal-bb').value = userProfile.bb || 55;
+        document.getElementById('modal-tb').value = userProfile.tb || 160;
+        document.getElementById('modal-aktivitas').value = String(userProfile.aktivitas || '1.55');
+        document.getElementById('modal-tujuan').value = userProfile.tujuan || 'pertahankan_bb';
+        if (userProfile.fokus) document.getElementById('modal-fokus').value = userProfile.fokus;
+      }
+
       modal.classList.remove('hidden');
     }
 
@@ -2426,16 +2514,83 @@
       document.getElementById('onboarding-modal').classList.add('hidden');
     }
 
-    function handleOnboardingSubmit(e) {
+    function applyUserProfile(profile) {
+      if (!profile) return;
+      userProfile = profile;
+      heroTargetKkal = Number(profile.target_kalori) || 2000;
+      heroTargetMacros = {
+        carb: Number(profile.karbo_g) || Math.round((heroTargetKkal * 0.50) / 4),
+        prot: Number(profile.protein_g) || Math.round((heroTargetKkal * 0.20) / 4),
+        fat: Number(profile.lemak_g) || Math.round((heroTargetKkal * 0.30) / 9),
+      };
+
+      // Sinkronkan juga ke Tab Kalkulator IMT & Kalori
+      document.getElementById('calc-usia').value = profile.usia;
+      document.getElementById('calc-bb').value = profile.bb;
+      document.getElementById('calc-tb').value = profile.tb;
+      document.getElementById('calc-aktivitas').value = String(profile.aktivitas);
+      setGender(profile.gender);
+      setGoal(profile.tujuan);
+      updateHeroCalorieRing(true);
+    }
+
+    async function handleOnboardingSubmit(e) {
       e.preventDefault();
       const nama = document.getElementById('modal-nama').value.trim();
+      const gender = document.getElementById('modal-gender').value;
+      const usia = parseInt(document.getElementById('modal-usia').value, 10);
+      const bb = parseFloat(document.getElementById('modal-bb').value);
+      const tb = parseFloat(document.getElementById('modal-tb').value);
+      const aktivitas = parseFloat(document.getElementById('modal-aktivitas').value);
       const tujuan = document.getElementById('modal-tujuan').value;
       const fokus = document.getElementById('modal-fokus').value;
 
-      document.getElementById('onboarding-form').classList.add('hidden');
-      document.getElementById('onboarding-success-msg').innerHTML =
-        `Halo <strong>${nama}</strong>! Profil target <strong>${tujuan}</strong> dengan preferensi <strong>${fokus}</strong> telah aktif di NutriTrack Fasilkom.`;
-      document.getElementById('onboarding-success').classList.remove('hidden');
+      const payload = { nama_panggilan: nama, gender, usia, bb, tb, aktivitas, tujuan, fokus };
+      const btn = document.getElementById('onboarding-submit-btn');
+      btn.disabled = true;
+
+      try {
+        if (currentUser) {
+          const res = await fetch('/api/profile', {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok || !data.profile) {
+            showToast(data.message || data.error || 'Periksa kembali rentang usia, berat, dan tinggi badan.');
+            return;
+          }
+          applyUserProfile(data.profile);
+          document.getElementById('onboarding-form').classList.add('hidden');
+          document.getElementById('onboarding-login-prompt').classList.add('hidden');
+          document.getElementById('onboarding-success-msg').innerHTML =
+            `Halo <strong>${escapeHtml(nama)}</strong>! IMT Anda <strong>${fmtDec(data.profile.imt, 1)} (${escapeHtml(data.profile.kategori_imt)})</strong> dengan target energi harian <strong>${fmtInt(data.profile.target_kalori)} kkal/hari</strong> (K ${data.profile.karbo_g}g • P ${data.profile.protein_g}g • L ${data.profile.lemak_g}g) telah tersimpan ke akun Anda.`;
+          document.getElementById('onboarding-success').classList.remove('hidden');
+        } else {
+          const res = await fetch('/api/hitung-gizi', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok || !data.data) {
+            showToast(data.message || 'Periksa kembali rentang usia, berat, dan tinggi badan.');
+            return;
+          }
+          applyUserProfile({ ...payload, ...data.data });
+          document.getElementById('onboarding-form').classList.add('hidden');
+          document.getElementById('onboarding-login-prompt').classList.remove('hidden');
+          document.getElementById('onboarding-success-msg').innerHTML =
+            `Halo <strong>${escapeHtml(nama)}</strong>! Target harian Anda adalah <strong>${fmtInt(data.data.target_kalori)} kkal/hari</strong> (IMT ${fmtDec(data.data.imt, 1)} — ${escapeHtml(data.data.kategori_imt)}).`;
+          document.getElementById('onboarding-success').classList.remove('hidden');
+        }
+      } catch (err) {
+        showToast('Tidak dapat terhubung ke server.');
+      } finally {
+        btn.disabled = false;
+      }
     }
 
     // ==================== LOGIN EMAIL: MASUK / DAFTAR ====================
@@ -2466,7 +2621,7 @@
       document.getElementById('auth-password').autocomplete = isRegister ? 'new-password' : 'current-password';
       document.getElementById('auth-title').textContent = isRegister ? 'Buat Akun Baru' : 'Masuk ke Akun Anda';
       document.getElementById('auth-subtitle').textContent = isRegister
-        ? 'Daftar dengan email untuk menyimpan profil gizi Anda.'
+        ? 'Daftar dengan email untuk menyimpan profil gizi, menu kustom, dan jurnal harian Anda.'
         : 'Masuk dengan email dan kata sandi yang sudah terdaftar.';
       document.getElementById('auth-submit').textContent = isRegister ? 'Daftar Sekarang' : 'Masuk';
       setAuthError('');
@@ -2498,11 +2653,14 @@
       submitBtn.disabled = true;
       setAuthError('');
       try {
+        const payload = authMode === 'register'
+          ? { email, password, nama, logDate: getLocalDateStr() }
+          : { email, password, logDate: getLocalDateStr() };
         const res = await fetch(authMode === 'register' ? '/api/register' : '/api/login', {
           method: 'POST',
           credentials: 'same-origin',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(authMode === 'register' ? { email, password, nama } : { email, password })
+          body: JSON.stringify(payload)
         });
         const data = await res.json().catch(() => ({}));
         if (!res.ok) {
@@ -2511,7 +2669,7 @@
         }
         renderAuthState(data);
         closeAuthModal();
-        if (typeof showToast === 'function') showToast(`Selamat datang, ${data.user.nama}!`);
+        showToast(`Selamat datang, ${data.user.nama}!`);
       } catch (err) {
         setAuthError('Tidak dapat terhubung ke server. Coba lagi.');
       } finally {
@@ -2522,25 +2680,43 @@
     async function handleLogout() {
       try {
         await fetch('/api/logout', { method: 'POST', credentials: 'same-origin' });
-      } catch (err) { /* abaikan: tampilan tetap dikembalikan ke keadaan keluar */ }
+      } catch (err) {}
       renderAuthState({ authenticated: false });
+      showToast('Anda telah keluar dari akun.');
     }
 
     function renderAuthState(data) {
       const desktop = document.getElementById('auth-area-desktop');
       const mobile = document.getElementById('auth-area-mobile');
+      const journalOwner = document.getElementById('hero-journal-owner');
+      const syncCaption = document.getElementById('hero-sync-caption');
       if (!desktop || !mobile) return;
 
       if (!data || !data.authenticated) {
+        currentUser = null;
+        userProfile = null;
+        heroTargetKkal = 2000;
+        heroTargetMacros = { carb: 250, prot: 100, fat: 67 };
+        heroExtraEntries = [];
+        loadLocalCustomFoods();
+        filterFoodDatabase();
+        initSwapper();
+
+        if (journalOwner) journalOwner.textContent = 'Jurnal Nutrisi Harian (Mode Simulasi)';
+        if (syncCaption) syncCaption.textContent = 'Masuk dengan email agar target profil gizi & jurnal harian Anda tersimpan otomatis!';
+
         desktop.innerHTML = `
           <button type="button" onclick="openAuthModal('login')" class="px-4 py-2.5 text-sm font-semibold text-blue-700 bg-white border border-blue-200 hover:border-blue-400 hover:bg-blue-50 rounded-xl transition-colors whitespace-nowrap">Masuk</button>`;
         mobile.innerHTML = `
           <button type="button" onclick="closeMobileMenu(); openAuthModal('login');" class="w-full px-4 py-3 text-sm font-semibold text-center text-blue-700 bg-white border border-blue-200 hover:bg-blue-50 rounded-xl">Masuk</button>`;
+        updateHeroCalorieRing(false);
         return;
       }
 
+      currentUser = data.user;
       const nama = escapeHtml(data.user.nama);
       const email = escapeHtml(data.user.email);
+
       desktop.innerHTML = `
         <div class="text-right leading-tight">
           <p class="text-sm font-bold text-slate-900 max-w-[180px] truncate">${nama}</p>
@@ -2553,34 +2729,57 @@
           <p class="text-xs text-slate-500 truncate">${email}</p>
         </div>
         <button type="button" onclick="handleLogout()" class="w-full px-4 py-3 text-sm font-semibold text-center text-red-700 bg-red-50 border border-red-200 hover:bg-red-100 rounded-xl">Keluar</button>`;
+
+      if (journalOwner) journalOwner.textContent = `Jurnal Nutrisi — ${data.user.nama}`;
+      if (syncCaption) syncCaption.textContent = 'Tersimpan otomatis ke akun Anda. Klik "+ Hari Ini" pada menu untuk mencatat asupan.';
+
+      // Hydrate custom foods, daily logs, and saved profile from backend
+      customFoods = Array.isArray(data.custom_foods) ? data.custom_foods : [];
+      INDONESIAN_FOODS = [...customFoods, ...DEFAULT_INDONESIAN_FOODS];
+      heroExtraEntries = Array.isArray(data.daily_logs) ? data.daily_logs : [];
+
+      filterFoodDatabase();
+      initSwapper();
+
+      if (data.profile) {
+        applyUserProfile(data.profile);
+      } else {
+        userProfile = null;
+        heroTargetKkal = 2000;
+        heroTargetMacros = { carb: 250, prot: 100, fat: 67 };
+        updateHeroCalorieRing(true);
+      }
     }
 
     async function loadAuthStatus() {
       try {
-        const res = await fetch('/api/me', { credentials: 'same-origin' });
+        const res = await fetch(`/api/me?date=${encodeURIComponent(getLocalDateStr())}`, { credentials: 'same-origin' });
         if (res.ok) renderAuthState(await res.json());
-      } catch (err) {
-        /* Gagal memuat status login: tombol "Masuk" tetap tampil. */
-      }
+      } catch (err) {}
     }
 
     document.addEventListener('keydown', (ev) => {
-      if (ev.key === 'Escape') closeAuthModal();
+      if (ev.key === 'Escape') {
+        closeAuthModal();
+        closeCustomFoodModal();
+        closeOnboardingModal();
+      }
     });
 
-    // Initialize everything on DOM load
     document.addEventListener('DOMContentLoaded', () => {
-      loadAuthStatus();
-      loadCustomFoods();
+      const dateEl = document.getElementById('hero-journal-date');
+      if (dateEl) dateEl.textContent = `Hari Ini, ${formatTodayDisplay()}`;
+
+      loadLocalCustomFoods();
       lucide.createIcons();
       initSwapper();
       calculateKemenkesGizi();
       filterFoodDatabase();
       refreshHeroSnackPreview();
-      // Open first FAQ by default
+      loadAuthStatus();
+
       document.querySelectorAll('.faq-icon')[0].style.transform = 'rotate(180deg)';
 
-      // Navbar elevation on scroll & smooth section reveal animations
       const navbar = document.getElementById('main-navbar');
       window.addEventListener('scroll', () => {
         if (!navbar) return;
