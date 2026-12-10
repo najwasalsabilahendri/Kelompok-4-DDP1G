@@ -62,9 +62,6 @@ Materi kelas mencakup dasar Python (variabel, kontrol alur, fungsi, list/dict, f
 ├── seed_demo.py           # Isi akun demo + data 30 hari untuk demo/video
 ├── templates/index.html   # Antarmuka (Tailwind + JavaScript)
 ├── tests/                 # Tes pytest (logika, laporan, API)
-├── docs/
-│   ├── ARSITEKTUR.md      # Alur data, skema DB, keputusan desain
-│   └── NASKAH_VIDEO.md    # Rencana video demonstrasi 15 menit
 ├── requirements.txt       # Dependensi runtime
 ├── requirements-dev.txt   # + pytest
 ├── vercel.json            # Konfigurasi deployment
